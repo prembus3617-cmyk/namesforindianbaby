@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "npx --yes tsx --env-file=.env.local scripts/seed-names.ts",
+    "seed:dry": "npx --yes tsx scripts/seed-names.ts --dry",
+    "test:astro": "npx --yes tsx scripts/test-vedic.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
