@@ -1,0 +1,11 @@
+# Meanings flagged as uncertain while writing. Check each, fix it in data/raw/, remove the " ?", rebuild.
+
+Ria (Girl, Sanskrit): Singer   [R.tsv:151]
+Radhya (Girl, Sanskrit): Worshipped   [R.tsv:163]
+Rumana (Girl, Arabic / Urdu): Romantic   [R.tsv:224]
+Sadhil (Boy, Sanskrit): Perfect   [S.tsv:71]
+Saachika (Girl, Sanskrit): Truthful   [S.tsv:238]
+Shazia (Girl, Persian): Fragrant   [S.tsv:282]
+Varish (Boy, Sanskrit): Lord of the rains   [V.tsv:96]
+Vajid (Boy, Arabic / Urdu): Finder   [V.tsv:125]
+Vaidhi (Girl, Sanskrit): Lawful   [V.tsv:155]

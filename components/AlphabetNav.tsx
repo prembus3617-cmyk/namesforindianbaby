@@ -10,7 +10,7 @@ export default function AlphabetNav() {
         {alphabet.map((letter) => (
           <Link
             key={letter}
-            href={`/names/${letter.toLowerCase()}`}
+            href={`/names?letter=${letter}`}
             className="w-10 h-10 flex items-center justify-center bg-stone-50 hover:bg-amber-600 hover:text-white border border-stone-200 rounded-lg text-stone-700 font-semibold transition shadow-xs"
           >
             {letter}

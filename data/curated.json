@@ -1,0 +1,2914 @@
+[
+  {
+    "name": "Shivansh",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Part of Lord Shiva",
+    "pronunciation": "/shiv-unsh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 2,
+    "similar": [
+      "Rudra",
+      "Advait"
+    ],
+    "symbol": "om",
+    "newlyAdded": true
+  },
+  {
+    "name": "Atharv",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Knower of the Atharvaveda, wisdom",
+    "pronunciation": "/uh-thurv/",
+    "vibe": "Scholarly & Wise",
+    "rank": 8,
+    "similar": [
+      "Vedant",
+      "Pranav"
+    ],
+    "symbol": "book-open",
+    "newlyAdded": true
+  },
+  {
+    "name": "Yuvraj",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Young prince, crown prince",
+    "pronunciation": "/yoov-raj/",
+    "vibe": "Royal & Classic",
+    "rank": 12,
+    "similar": [
+      "Veer",
+      "Parth"
+    ],
+    "symbol": "crown",
+    "newlyAdded": true
+  },
+  {
+    "name": "Samar",
+    "gender": "Boy",
+    "origin": "Sanskrit / Arabic",
+    "meaning": "Battle, evening conversation",
+    "pronunciation": "/suh-mur/",
+    "vibe": "Traditional & Classic",
+    "rank": 24,
+    "similar": [
+      "Kabir",
+      "Arjun"
+    ],
+    "symbol": "shield-halved",
+    "newlyAdded": true
+  },
+  {
+    "name": "Ojas",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Vital energy, radiance, vigor",
+    "pronunciation": "/oh-jus/",
+    "vibe": "Energetic & Bold",
+    "rank": 31,
+    "similar": [
+      "Tejas",
+      "Pranav"
+    ],
+    "symbol": "bolt",
+    "newlyAdded": false
+  },
+  {
+    "name": "Ariv",
+    "gender": "Boy",
+    "origin": "Sanskrit / Modern",
+    "meaning": "King of wisdom",
+    "pronunciation": "/uh-riv/",
+    "vibe": "Modern & Sleek",
+    "rank": 18,
+    "similar": [
+      "Advik",
+      "Kian"
+    ],
+    "symbol": "crown",
+    "newlyAdded": true
+  },
+  {
+    "name": "Taksh",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "King Bharat's son, sharp",
+    "pronunciation": "/tuksh/",
+    "vibe": "Sharp & Crisp",
+    "rank": 45,
+    "similar": [
+      "Darsh",
+      "Daksh"
+    ],
+    "symbol": "bolt",
+    "newlyAdded": false
+  },
+  {
+    "name": "Rivaan",
+    "gender": "Boy",
+    "origin": "Sanskrit / Modern",
+    "meaning": "Ambitious, star-like",
+    "pronunciation": "/ree-vun/",
+    "vibe": "Luminous & Bright",
+    "rank": 19,
+    "similar": [
+      "Riaan",
+      "Reyansh"
+    ],
+    "symbol": "star",
+    "newlyAdded": true
+  },
+  {
+    "name": "Daksh",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Capable, talented",
+    "pronunciation": "/duksh/",
+    "vibe": "Strong & Grounded",
+    "rank": 20,
+    "similar": [
+      "Samarth",
+      "Parth"
+    ],
+    "symbol": "medal",
+    "newlyAdded": true
+  },
+  {
+    "name": "Eeshan",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Lord Shiva, protector of the universe",
+    "pronunciation": "/ee-shun/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 27,
+    "similar": [
+      "Ishan",
+      "Rudra"
+    ],
+    "symbol": "om",
+    "newlyAdded": false
+  },
+  {
+    "name": "Ekansh",
+    "gender": "Boy",
+    "origin": "Sanskrit / Modern",
+    "meaning": "Whole, complete",
+    "pronunciation": "/ay-kunsh/",
+    "vibe": "Modern & Sleek",
+    "rank": 50,
+    "similar": [
+      "Advay",
+      "Advait"
+    ],
+    "symbol": "infinity",
+    "newlyAdded": false
+  },
+  {
+    "name": "Miransh",
+    "gender": "Boy",
+    "origin": "Sanskrit / Persian",
+    "meaning": "Part of the ocean, sea of light",
+    "pronunciation": "/meer-unsh/",
+    "vibe": "Fluid & Watery",
+    "rank": 63,
+    "similar": [
+      "Arnav",
+      "Riaan"
+    ],
+    "symbol": "water",
+    "newlyAdded": false
+  },
+  {
+    "name": "Hemant",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Early winter, gold",
+    "pronunciation": "/hay-munt/",
+    "vibe": "Traditional & Classic",
+    "rank": 71,
+    "similar": [
+      "Tushar",
+      "Rohan"
+    ],
+    "symbol": "snowflake",
+    "newlyAdded": false
+  },
+  {
+    "name": "Vayun",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Lively, intelligent, the wind",
+    "pronunciation": "/vuh-yoon/",
+    "vibe": "Nature & Elements",
+    "rank": 80,
+    "similar": [
+      "Anil",
+      "Samir"
+    ],
+    "symbol": "wind",
+    "newlyAdded": false
+  },
+  {
+    "name": "Aahan",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Dawn, sunrise",
+    "pronunciation": "/ah-hun/",
+    "vibe": "Modern & Sleek",
+    "rank": 25,
+    "similar": [
+      "Vihaan",
+      "Aarush"
+    ],
+    "symbol": "sun",
+    "newlyAdded": true
+  },
+  {
+    "name": "Kanaav",
+    "gender": "Boy",
+    "origin": "Sanskrit / Modern",
+    "meaning": "Shining gold",
+    "pronunciation": "/kuh-nahv/",
+    "vibe": "Royal & Classic",
+    "rank": 82,
+    "similar": [
+      "Kian",
+      "Rayan"
+    ],
+    "symbol": "coins",
+    "newlyAdded": false
+  },
+  {
+    "name": "Tushar",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Frost, winter snow",
+    "pronunciation": "/too-shur/",
+    "vibe": "Traditional & Classic",
+    "rank": 55,
+    "similar": [
+      "Hemant",
+      "Samar"
+    ],
+    "symbol": "snowflake",
+    "newlyAdded": false
+  },
+  {
+    "name": "Tej",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Light, power, lustrous",
+    "pronunciation": "/tayj/",
+    "vibe": "Modern & Sleek",
+    "rank": 60,
+    "similar": [
+      "Ojas",
+      "Tejas"
+    ],
+    "symbol": "bolt",
+    "newlyAdded": false
+  },
+  {
+    "name": "Veer",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Courageous warrior",
+    "pronunciation": "/veer/",
+    "vibe": "Royal & Classic",
+    "rank": 9,
+    "similar": [
+      "Shaurya",
+      "Rudra"
+    ],
+    "symbol": "shield-halved",
+    "newlyAdded": true
+  },
+  {
+    "name": "Vyom",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Sky, outer space",
+    "pronunciation": "/vyohm/",
+    "vibe": "Nature & Elements",
+    "rank": 76,
+    "similar": [
+      "Akash",
+      "Arnav"
+    ],
+    "symbol": "meteor",
+    "newlyAdded": false
+  },
+  {
+    "name": "Agastya",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Name of an ancient sage",
+    "pronunciation": "/uh-gust-yuh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 33,
+    "similar": [
+      "Ishan",
+      "Rudra"
+    ],
+    "symbol": "om",
+    "newlyAdded": false
+  },
+  {
+    "name": "Advait",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Unique, non-dual philosophy",
+    "pronunciation": "/ud-vyte/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 7,
+    "similar": [
+      "Advay",
+      "Vedant"
+    ],
+    "symbol": "infinity",
+    "newlyAdded": true
+  },
+  {
+    "name": "Akash",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "The open sky",
+    "pronunciation": "/uh-kash/",
+    "vibe": "Nature & Elements",
+    "rank": 42,
+    "similar": [
+      "Vyom",
+      "Anil"
+    ],
+    "symbol": "cloud",
+    "newlyAdded": false
+  },
+  {
+    "name": "Aman",
+    "gender": "Boy",
+    "origin": "Arabic / Traditional",
+    "meaning": "Peace, tranquility",
+    "pronunciation": "/uh-mun/",
+    "vibe": "Traditional & Classic",
+    "rank": 34,
+    "similar": [
+      "Aarav",
+      "Shanti"
+    ],
+    "symbol": "dove",
+    "newlyAdded": false
+  },
+  {
+    "name": "Anay",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Leader, another name for Lord Vishnu",
+    "pronunciation": "/uh-nuy/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 29,
+    "similar": [
+      "Arnav",
+      "Advik"
+    ],
+    "symbol": "om",
+    "newlyAdded": false
+  },
+  {
+    "name": "Arjun",
+    "gender": "Boy",
+    "origin": "Sanskrit / Epic",
+    "meaning": "Bright, shining hero",
+    "pronunciation": "/ur-joon/",
+    "vibe": "Royal & Classic",
+    "rank": 4,
+    "similar": [
+      "Parth",
+      "Kian"
+    ],
+    "symbol": "shield-halved",
+    "newlyAdded": true
+  },
+  {
+    "name": "Bhavin",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Living, existing",
+    "pronunciation": "/vuh-vin/",
+    "vibe": "Traditional & Classic",
+    "rank": 84,
+    "similar": [
+      "Manav",
+      "Jatin"
+    ],
+    "symbol": "seedling",
+    "newlyAdded": false
+  },
+  {
+    "name": "Bharat",
+    "gender": "Boy",
+    "origin": "Sanskrit / Epic",
+    "meaning": "Universal, India",
+    "pronunciation": "/bhu-rut/",
+    "vibe": "Royal & Classic",
+    "rank": 65,
+    "similar": [
+      "Ravan",
+      "Rama"
+    ],
+    "symbol": "earth-asia",
+    "newlyAdded": false
+  },
+  {
+    "name": "Bhavesh",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Lord of emotions",
+    "pronunciation": "/bhuh-vesh/",
+    "vibe": "Traditional & Classic",
+    "rank": 79,
+    "similar": [
+      "Umesh",
+      "Ritesh"
+    ],
+    "symbol": "heart",
+    "newlyAdded": false
+  },
+  {
+    "name": "Bhuvan",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "The world, universe",
+    "pronunciation": "/bhoo-vun/",
+    "vibe": "Nature & Elements",
+    "rank": 68,
+    "similar": [
+      "Lokesh",
+      "Vishwa"
+    ],
+    "symbol": "earth-asia",
+    "newlyAdded": false
+  },
+  {
+    "name": "Chaitanya",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Supreme consciousness",
+    "pronunciation": "/chuy-tun-yuh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 58,
+    "similar": [
+      "Vedant",
+      "Pranav"
+    ],
+    "symbol": "brain",
+    "newlyAdded": false
+  },
+  {
+    "name": "Chirag",
+    "gender": "Boy",
+    "origin": "Persian / Traditional",
+    "meaning": "Lamp, guiding light",
+    "pronunciation": "/chi-rug/",
+    "vibe": "Traditional & Classic",
+    "rank": 38,
+    "similar": [
+      "Diya",
+      "Tej"
+    ],
+    "symbol": "lightbulb",
+    "newlyAdded": false
+  },
+  {
+    "name": "Chiranjeev",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Immortal",
+    "pronunciation": "/chi-run-jeev/",
+    "vibe": "Traditional & Classic",
+    "rank": 88,
+    "similar": [
+      "Avinash",
+      "Amar"
+    ],
+    "symbol": "infinity",
+    "newlyAdded": false
+  },
+  {
+    "name": "Chinmay",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Full of spiritual consciousness",
+    "pronunciation": "/chin-muy/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 52,
+    "similar": [
+      "Pranav",
+      "Shlok"
+    ],
+    "symbol": "om",
+    "newlyAdded": false
+  },
+  {
+    "name": "Divij",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Celestial, born in heaven",
+    "pronunciation": "/di-vij/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 90,
+    "similar": [
+      "Devansh",
+      "Riaan"
+    ],
+    "symbol": "star",
+    "newlyAdded": false
+  },
+  {
+    "name": "Divit",
+    "gender": "Boy",
+    "origin": "Sanskrit / Modern",
+    "meaning": "Heavenly, reaching for the sky",
+    "pronunciation": "/di-vit/",
+    "vibe": "Modern & Sleek",
+    "rank": 86,
+    "similar": [
+      "Divij",
+      "Vihaan"
+    ],
+    "symbol": "cloud-sun",
+    "newlyAdded": false
+  },
+  {
+    "name": "Gaurav",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Pride, honor",
+    "pronunciation": "/gow-ruv/",
+    "vibe": "Traditional & Classic",
+    "rank": 46,
+    "similar": [
+      "Rahul",
+      "Rohit"
+    ],
+    "symbol": "award",
+    "newlyAdded": false
+  },
+  {
+    "name": "Gautam",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Lord Buddha, wise sage",
+    "pronunciation": "/gow-tum/",
+    "vibe": "Traditional & Classic",
+    "rank": 62,
+    "similar": [
+      "Siddharth",
+      "Kabir"
+    ],
+    "symbol": "dharmachakra",
+    "newlyAdded": false
+  },
+  {
+    "name": "Hardik",
+    "gender": "Boy",
+    "origin": "Sanskrit / Modern",
+    "meaning": "Sincere, from the heart",
+    "pronunciation": "/hur-dik/",
+    "vibe": "Modern & Sleek",
+    "rank": 44,
+    "similar": [
+      "Hrishita",
+      "Milan"
+    ],
+    "symbol": "heart",
+    "newlyAdded": false
+  },
+  {
+    "name": "Harsh",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Happiness, joy",
+    "pronunciation": "/hursh/",
+    "vibe": "Traditional & Classic",
+    "rank": 35,
+    "similar": [
+      "Tisha",
+      "Jatin"
+    ],
+    "symbol": "face-smile",
+    "newlyAdded": false
+  },
+  {
+    "name": "Hriday",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "The heart",
+    "pronunciation": "/hri-day/",
+    "vibe": "Traditional & Classic",
+    "rank": 66,
+    "similar": [
+      "Manav",
+      "Jivansh"
+    ],
+    "symbol": "heart",
+    "newlyAdded": false
+  },
+  {
+    "name": "Hrithik",
+    "gender": "Boy",
+    "origin": "Sanskrit / Modern",
+    "meaning": "From the heart",
+    "pronunciation": "/hri-thik/",
+    "vibe": "Modern & Sleek",
+    "rank": 57,
+    "similar": [
+      "Hardik",
+      "Ritvik"
+    ],
+    "symbol": "heart",
+    "newlyAdded": false
+  },
+  {
+    "name": "Jatin",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Saintly, disciplined",
+    "pronunciation": "/juh-tin/",
+    "vibe": "Traditional & Classic",
+    "rank": 48,
+    "similar": [
+      "Yatin",
+      "Jivansh"
+    ],
+    "symbol": "hands-praying",
+    "newlyAdded": false
+  },
+  {
+    "name": "Jayesh",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Winner, victorious",
+    "pronunciation": "/juy-esh/",
+    "vibe": "Royal & Classic",
+    "rank": 69,
+    "similar": [
+      "Vijay",
+      "Ritesh"
+    ],
+    "symbol": "trophy",
+    "newlyAdded": false
+  },
+  {
+    "name": "Karan",
+    "gender": "Boy",
+    "origin": "Sanskrit / Epic",
+    "meaning": "Generous, warrior from the Mahabharata",
+    "pronunciation": "/kuh-run/",
+    "vibe": "Royal & Classic",
+    "rank": 23,
+    "similar": [
+      "Arjun",
+      "Nakul"
+    ],
+    "symbol": "shield-halved",
+    "newlyAdded": true
+  },
+  {
+    "name": "Kartik",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Courageous, Lord Murugan",
+    "pronunciation": "/kur-tik/",
+    "vibe": "Traditional & Classic",
+    "rank": 21,
+    "similar": [
+      "Murugan",
+      "Shaurya"
+    ],
+    "symbol": "shield-halved",
+    "newlyAdded": true
+  },
+  {
+    "name": "Madhav",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Sweet, Lord Krishna",
+    "pronunciation": "/muh-dhuv/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 16,
+    "similar": [
+      "Keshav",
+      "Govind"
+    ],
+    "symbol": "om",
+    "newlyAdded": true
+  },
+  {
+    "name": "Manan",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Contemplation, deep thought",
+    "pronunciation": "/muh-nun/",
+    "vibe": "Traditional & Classic",
+    "rank": 59,
+    "similar": [
+      "Vedant",
+      "Chaitanya"
+    ],
+    "symbol": "brain",
+    "newlyAdded": false
+  },
+  {
+    "name": "Manav",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Human, man",
+    "pronunciation": "/muh-nuv/",
+    "vibe": "Traditional & Classic",
+    "rank": 37,
+    "similar": [
+      "Aryan",
+      "Madhav"
+    ],
+    "symbol": "person",
+    "newlyAdded": false
+  },
+  {
+    "name": "Mihir",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "The sun",
+    "pronunciation": "/mi-hir/",
+    "vibe": "Nature & Elements",
+    "rank": 53,
+    "similar": [
+      "Ishaan",
+      "Ravi"
+    ],
+    "symbol": "sun",
+    "newlyAdded": false
+  },
+  {
+    "name": "Aavya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Modern",
+    "meaning": "First rays of the sun, to live",
+    "pronunciation": "/ahv-yuh/",
+    "vibe": "Modern & Sleek",
+    "rank": 11,
+    "similar": [
+      "Ahana",
+      "Aadhya"
+    ],
+    "symbol": "sun",
+    "newlyAdded": true
+  },
+  {
+    "name": "Inaya",
+    "gender": "Girl",
+    "origin": "Arabic / Urdu",
+    "meaning": "Gift of God, care and concern",
+    "pronunciation": "/i-nuy-uh/",
+    "vibe": "Melodic & Short",
+    "rank": 10,
+    "similar": [
+      "Myra",
+      "Zara"
+    ],
+    "symbol": "gift",
+    "newlyAdded": true
+  },
+  {
+    "name": "Vanya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Gracious gift of God, forest deity",
+    "pronunciation": "/vun-yuh/",
+    "vibe": "Nature & Elements",
+    "rank": 13,
+    "similar": [
+      "Anvi",
+      "Avni"
+    ],
+    "symbol": "tree",
+    "newlyAdded": true
+  },
+  {
+    "name": "Aadhya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "First power, Goddess Durga",
+    "pronunciation": "/ahd-yuh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 1,
+    "similar": [
+      "Saanvi",
+      "Ananya"
+    ],
+    "symbol": "om",
+    "newlyAdded": true
+  },
+  {
+    "name": "Saanvi",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Goddess Lakshmi, knowledge and peace",
+    "pronunciation": "/sun-vee/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 3,
+    "similar": [
+      "Shanvi",
+      "Anvi"
+    ],
+    "symbol": "om",
+    "newlyAdded": true
+  },
+  {
+    "name": "Ridhima",
+    "gender": "Girl",
+    "origin": "Sanskrit / Modern",
+    "meaning": "Full of love, prosperous",
+    "pronunciation": "/rid-hi-muh/",
+    "vibe": "Modern & Sleek",
+    "rank": 28,
+    "similar": [
+      "Riya",
+      "Prisha"
+    ],
+    "symbol": "heart",
+    "newlyAdded": false
+  },
+  {
+    "name": "Kavya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Poetry, literary beauty",
+    "pronunciation": "/kuv-yuh/",
+    "vibe": "Traditional & Classic",
+    "rank": 21,
+    "similar": [
+      "Navya",
+      "Stuti"
+    ],
+    "symbol": "feather-pointed",
+    "newlyAdded": true
+  },
+  {
+    "name": "Ira",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Earth, Goddess Saraswati",
+    "pronunciation": "/ee-ruh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 16,
+    "similar": [
+      "Diya",
+      "Sia"
+    ],
+    "symbol": "earth-asia",
+    "newlyAdded": true
+  },
+  {
+    "name": "Avni",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Earth, the mother",
+    "pronunciation": "/uv-nee/",
+    "vibe": "Nature & Elements",
+    "rank": 18,
+    "similar": [
+      "Avani",
+      "Mahi"
+    ],
+    "symbol": "earth-asia",
+    "newlyAdded": true
+  },
+  {
+    "name": "Aarna",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Goddess Lakshmi, wave of water",
+    "pronunciation": "/ur-nuh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 12,
+    "similar": [
+      "Saanvi",
+      "Myra"
+    ],
+    "symbol": "water",
+    "newlyAdded": true
+  },
+  {
+    "name": "Naavya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Modern",
+    "meaning": "New, praise-worthy",
+    "pronunciation": "/nahv-yuh/",
+    "vibe": "Modern & Sleek",
+    "rank": 36,
+    "similar": [
+      "Navya",
+      "Aavya"
+    ],
+    "symbol": "seedling",
+    "newlyAdded": false
+  },
+  {
+    "name": "Ayra",
+    "gender": "Girl",
+    "origin": "Arabic / Persian",
+    "meaning": "Noble, respectable, worthy",
+    "pronunciation": "/uy-ruh/",
+    "vibe": "Royal & Classic",
+    "rank": 22,
+    "similar": [
+      "Arya",
+      "Zara"
+    ],
+    "symbol": "crown",
+    "newlyAdded": true
+  },
+  {
+    "name": "Vamika",
+    "gender": "Girl",
+    "origin": "Sanskrit / Modern",
+    "meaning": "Goddess Durga",
+    "pronunciation": "/vuh-mi-kuh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 24,
+    "similar": [
+      "Ishani",
+      "Anika"
+    ],
+    "symbol": "om",
+    "newlyAdded": true
+  },
+  {
+    "name": "Ishita",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Desired, greatness",
+    "pronunciation": "/ee-shi-tuh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 32,
+    "similar": [
+      "Akshara",
+      "Disha"
+    ],
+    "symbol": "star",
+    "newlyAdded": false
+  },
+  {
+    "name": "Arya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Noble, goddess",
+    "pronunciation": "/ur-yuh/",
+    "vibe": "Traditional & Classic",
+    "rank": 15,
+    "similar": [
+      "Aanya",
+      "Ayra"
+    ],
+    "symbol": "crown",
+    "newlyAdded": true
+  },
+  {
+    "name": "Nisha",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Night, serene",
+    "pronunciation": "/ni-shuh/",
+    "vibe": "Traditional & Classic",
+    "rank": 41,
+    "similar": [
+      "Rahi",
+      "Diya"
+    ],
+    "symbol": "moon",
+    "newlyAdded": false
+  },
+  {
+    "name": "Naira",
+    "gender": "Girl",
+    "origin": "Arabic / Modern Indian",
+    "meaning": "Sparkling, brilliant",
+    "pronunciation": "/nuy-ruh/",
+    "vibe": "Modern & Sleek",
+    "rank": 5,
+    "similar": [
+      "Nyra",
+      "Myra"
+    ],
+    "symbol": "star",
+    "newlyAdded": true
+  },
+  {
+    "name": "Mishka",
+    "gender": "Girl",
+    "origin": "Russian / Modern Indian",
+    "meaning": "Gift of love",
+    "pronunciation": "/mish-kuh/",
+    "vibe": "Melodic & Short",
+    "rank": 29,
+    "similar": [
+      "Jiah",
+      "Tisha"
+    ],
+    "symbol": "gift",
+    "newlyAdded": false
+  },
+  {
+    "name": "Nandini",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Delightful, sacred cow",
+    "pronunciation": "/nun-di-nee/",
+    "vibe": "Traditional & Classic",
+    "rank": 54,
+    "similar": [
+      "Sneha",
+      "Pooja"
+    ],
+    "symbol": "cow",
+    "newlyAdded": false
+  },
+  {
+    "name": "Neerja",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Lotus, born of water",
+    "pronunciation": "/neer-juh/",
+    "vibe": "Nature & Elements",
+    "rank": 67,
+    "similar": [
+      "Arvinth",
+      "Kamal"
+    ],
+    "symbol": "spa",
+    "newlyAdded": false
+  },
+  {
+    "name": "Pallavi",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "New leaves, delicate sprout",
+    "pronunciation": "/pul-luh-vee/",
+    "vibe": "Nature & Elements",
+    "rank": 73,
+    "similar": [
+      "Malati",
+      "Sneha"
+    ],
+    "symbol": "leaf",
+    "newlyAdded": false
+  },
+  {
+    "name": "Sanjana",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Gentle, creator",
+    "pronunciation": "/sun-juh-nuh/",
+    "vibe": "Traditional & Classic",
+    "rank": 56,
+    "similar": [
+      "Ananya",
+      "Meher"
+    ],
+    "symbol": "dove",
+    "newlyAdded": false
+  },
+  {
+    "name": "Suhana",
+    "gender": "Girl",
+    "origin": "Urdu / Hindi",
+    "meaning": "Good-looking, pleasant",
+    "pronunciation": "/suh-huh-nuh/",
+    "vibe": "Melodic & Short",
+    "rank": 61,
+    "similar": [
+      "Samira",
+      "Alisha"
+    ],
+    "symbol": "face-smile",
+    "newlyAdded": false
+  },
+  {
+    "name": "Sunaina",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Beautiful eyes",
+    "pronunciation": "/soo-nuy-nuh/",
+    "vibe": "Traditional & Classic",
+    "rank": 78,
+    "similar": [
+      "Naina",
+      "Sunita"
+    ],
+    "symbol": "eye",
+    "newlyAdded": false
+  },
+  {
+    "name": "Veda",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Sacred knowledge, wisdom",
+    "pronunciation": "/vay-duh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 30,
+    "similar": [
+      "Vedika",
+      "Shruti"
+    ],
+    "symbol": "book-open",
+    "newlyAdded": false
+  },
+  {
+    "name": "Tivra",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Active, bright, agile",
+    "pronunciation": "/tiv-ruh/",
+    "vibe": "Modern & Sleek",
+    "rank": 89,
+    "similar": [
+      "Tisha"
+    ],
+    "symbol": "bolt",
+    "newlyAdded": false
+  },
+  {
+    "name": "Advika",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Unique, one of a kind",
+    "pronunciation": "/ud-vee-kuh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 26,
+    "similar": [
+      "Advait",
+      "Ananya"
+    ],
+    "symbol": "gem",
+    "newlyAdded": false
+  },
+  {
+    "name": "Aayat",
+    "gender": "Girl",
+    "origin": "Arabic / Quranic",
+    "meaning": "God's greatness, verse from the Quran",
+    "pronunciation": "/uy-ut/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 39,
+    "similar": [
+      "Inaya",
+      "Ayra"
+    ],
+    "symbol": "book-quran",
+    "newlyAdded": false
+  },
+  {
+    "name": "Akshara",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Letter, speech",
+    "pronunciation": "/uk-shuh-ruh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 51,
+    "similar": [
+      "Veda",
+      "Akshitha"
+    ],
+    "symbol": "pen-nib",
+    "newlyAdded": false
+  },
+  {
+    "name": "Charvi",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Beautiful lady",
+    "pronunciation": "/chur-vee/",
+    "vibe": "Traditional & Classic",
+    "rank": 64,
+    "similar": [
+      "Tanvi",
+      "Bhavya"
+    ],
+    "symbol": "gem",
+    "newlyAdded": false
+  },
+  {
+    "name": "Dhriti",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Patience, courage",
+    "pronunciation": "/dhri-tee/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 47,
+    "similar": [
+      "Nitara",
+      "Kriti"
+    ],
+    "symbol": "shield-halved",
+    "newlyAdded": false
+  },
+  {
+    "name": "Disha",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Direction",
+    "pronunciation": "/di-shuh/",
+    "vibe": "Traditional & Classic",
+    "rank": 43,
+    "similar": [
+      "Trisha",
+      "Tisha"
+    ],
+    "symbol": "compass",
+    "newlyAdded": false
+  },
+  {
+    "name": "Diva",
+    "gender": "Girl",
+    "origin": "Latin / Modern",
+    "meaning": "Lamp, daytime",
+    "pronunciation": "/dee-vuh/",
+    "vibe": "Modern & Sleek",
+    "rank": 37,
+    "similar": [
+      "Diya",
+      "Ira"
+    ],
+    "symbol": "lightbulb",
+    "newlyAdded": false
+  },
+  {
+    "name": "Drishya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Visible, to be seen",
+    "pronunciation": "/drish-yuh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 81,
+    "similar": [
+      "Darsh",
+      "Drishti"
+    ],
+    "symbol": "eye",
+    "newlyAdded": false
+  },
+  {
+    "name": "Eshana",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Seeking, longing",
+    "pronunciation": "/eh-shuh-nuh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 85,
+    "similar": [
+      "Ishani",
+      "Veda"
+    ],
+    "symbol": "compass",
+    "newlyAdded": false
+  },
+  {
+    "name": "Hamsika",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "A swan",
+    "pronunciation": "/hum-si-kuh/",
+    "vibe": "Traditional & Classic",
+    "rank": 92,
+    "similar": [
+      "Hansa",
+      "Mohini"
+    ],
+    "symbol": "dove",
+    "newlyAdded": false
+  },
+  {
+    "name": "Hrishita",
+    "gender": "Girl",
+    "origin": "Sanskrit / Modern",
+    "meaning": "Pleased, happy",
+    "pronunciation": "/hri-shi-tuh/",
+    "vibe": "Modern & Sleek",
+    "rank": 70,
+    "similar": [
+      "Harshitha",
+      "Trisha"
+    ],
+    "symbol": "face-smile",
+    "newlyAdded": false
+  },
+  {
+    "name": "Jaisvi",
+    "gender": "Girl",
+    "origin": "Modern / Sanskrit",
+    "meaning": "Victorious",
+    "pronunciation": "/juy-svee/",
+    "vibe": "Modern & Sleek",
+    "rank": 83,
+    "similar": [
+      "Jayesh",
+      "Tejas"
+    ],
+    "symbol": "trophy",
+    "newlyAdded": false
+  },
+  {
+    "name": "Jhanvi",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "The river Ganga",
+    "pronunciation": "/jhun-vee/",
+    "vibe": "Traditional & Classic",
+    "rank": 20,
+    "similar": [
+      "Jahnvi",
+      "Riva"
+    ],
+    "symbol": "water",
+    "newlyAdded": true
+  },
+  {
+    "name": "Jivika",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Source of life",
+    "pronunciation": "/ji-vi-kuh/",
+    "vibe": "Traditional & Classic",
+    "rank": 75,
+    "similar": [
+      "Jivansh",
+      "Jiah"
+    ],
+    "symbol": "seedling",
+    "newlyAdded": false
+  },
+  {
+    "name": "Keya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Flower",
+    "pronunciation": "/kay-yuh/",
+    "vibe": "Nature & Elements",
+    "rank": 55,
+    "similar": [
+      "Priya",
+      "Maya"
+    ],
+    "symbol": "spa",
+    "newlyAdded": false
+  },
+  {
+    "name": "Khanak",
+    "gender": "Girl",
+    "origin": "Hindi / Modern",
+    "meaning": "Tinkling of bangles",
+    "pronunciation": "/khu-nuk/",
+    "vibe": "Melodic & Short",
+    "rank": 94,
+    "similar": [
+      "Riya",
+      "Jiah"
+    ],
+    "symbol": "bell",
+    "newlyAdded": false
+  },
+  {
+    "name": "Kimaya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Persian",
+    "meaning": "Divine",
+    "pronunciation": "/ki-muy-uh/",
+    "vibe": "Modern & Sleek",
+    "rank": 72,
+    "similar": [
+      "Maya",
+      "Myra"
+    ],
+    "symbol": "om",
+    "newlyAdded": false
+  },
+  {
+    "name": "Lasya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Classical Dance",
+    "meaning": "A gentle form of dance",
+    "pronunciation": "/luht-syuh/",
+    "vibe": "Traditional & Classic",
+    "rank": 49,
+    "similar": [
+      "Aarohi",
+      "Natya"
+    ],
+    "symbol": "music",
+    "newlyAdded": false
+  },
+  {
+    "name": "Lavanya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Beauty or grace",
+    "pronunciation": "/lu-vun-yuh/",
+    "vibe": "Traditional & Classic",
+    "rank": 33,
+    "similar": [
+      "Ananya",
+      "Tanvi"
+    ],
+    "symbol": "gem",
+    "newlyAdded": false
+  },
+  {
+    "name": "Mahika",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Dew drops, frost",
+    "pronunciation": "/muh-hi-kuh/",
+    "vibe": "Nature & Elements",
+    "rank": 53,
+    "similar": [
+      "Ahana",
+      "Avani"
+    ],
+    "symbol": "droplet",
+    "newlyAdded": false
+  },
+  {
+    "name": "Maitreyi",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Friendship",
+    "pronunciation": "/muy-tray-yee/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 87,
+    "similar": [
+      "Veda",
+      "Gargi"
+    ],
+    "symbol": "handshake",
+    "newlyAdded": false
+  },
+  {
+    "name": "Mannat",
+    "gender": "Girl",
+    "origin": "Urdu / Punjabi",
+    "meaning": "Fervent prayer or wish",
+    "pronunciation": "/mun-nut/",
+    "vibe": "Melodic & Short",
+    "rank": 40,
+    "similar": [
+      "Prisha",
+      "Meher"
+    ],
+    "symbol": "hands-praying",
+    "newlyAdded": false
+  },
+  {
+    "name": "Miraya",
+    "gender": "Girl",
+    "origin": "Sanskrit / Modern",
+    "meaning": "Devotee of Lord Krishna",
+    "pronunciation": "/mi-ruy-uh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 35,
+    "similar": [
+      "Meera",
+      "Mira"
+    ],
+    "symbol": "om",
+    "newlyAdded": false
+  },
+  {
+    "name": "Nakshatra",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Star, constellation",
+    "pronunciation": "/nuk-shuh-truh/",
+    "vibe": "Nature & Elements",
+    "rank": 74,
+    "similar": [
+      "Tara",
+      "Nova"
+    ],
+    "symbol": "star",
+    "newlyAdded": false
+  },
+  {
+    "name": "Ilakkiya",
+    "gender": "Girl",
+    "origin": "Tamil / South Indian",
+    "meaning": "Literature, classical poetry",
+    "pronunciation": "/i-luk-ki-yuh/",
+    "vibe": "Traditional & Classic",
+    "rank": 58,
+    "similar": [
+      "Yazhini",
+      "Kavya"
+    ],
+    "symbol": "book-open",
+    "newlyAdded": false
+  },
+  {
+    "name": "Kayal",
+    "gender": "Girl",
+    "origin": "Tamil / South Indian",
+    "meaning": "Fish; a symbol of beautiful eyes",
+    "pronunciation": "/kuh-yul/",
+    "vibe": "Nature & Elements",
+    "rank": 66,
+    "similar": [
+      "Nila",
+      "Yazhini"
+    ],
+    "symbol": "fish",
+    "newlyAdded": false
+  },
+  {
+    "name": "Mugilan",
+    "gender": "Boy",
+    "origin": "Tamil / South Indian",
+    "meaning": "Cloud, one who brings rain",
+    "pronunciation": "/moo-gi-lun/",
+    "vibe": "Nature & Elements",
+    "rank": 72,
+    "similar": [
+      "Kathir",
+      "Vyom"
+    ],
+    "symbol": "cloud-rain",
+    "newlyAdded": false
+  },
+  {
+    "name": "Ilango",
+    "gender": "Boy",
+    "origin": "Tamil / South Indian",
+    "meaning": "Young prince; the poet Ilango Adigal",
+    "pronunciation": "/i-lun-go/",
+    "vibe": "Royal & Classic",
+    "rank": 77,
+    "similar": [
+      "Yuvraj",
+      "Senthil"
+    ],
+    "symbol": "crown",
+    "newlyAdded": false
+  },
+  {
+    "name": "Nila",
+    "gender": "Girl",
+    "origin": "Tamil / South Indian",
+    "meaning": "Moon, moonlight",
+    "pronunciation": "/ni-laa/",
+    "vibe": "Nature & Elements",
+    "rank": 34,
+    "similar": [
+      "Kayal",
+      "Ira"
+    ],
+    "symbol": "moon",
+    "newlyAdded": false
+  },
+  {
+    "name": "Kathir",
+    "gender": "Boy",
+    "origin": "Tamil / South Indian",
+    "meaning": "Ray of light, sunbeam",
+    "pronunciation": "/kuh-thir/",
+    "vibe": "Nature & Elements",
+    "rank": 48,
+    "similar": [
+      "Mihir",
+      "Mugilan"
+    ],
+    "symbol": "sun",
+    "newlyAdded": false
+  },
+  {
+    "name": "Yazhini",
+    "gender": "Girl",
+    "origin": "Tamil / South Indian",
+    "meaning": "Melody of the yazh, the ancient Tamil harp",
+    "pronunciation": "/yaa-zhi-nee/",
+    "vibe": "Melodic & Short",
+    "rank": 44,
+    "similar": [
+      "Ilakkiya",
+      "Nila"
+    ],
+    "symbol": "music",
+    "newlyAdded": false
+  },
+  {
+    "name": "Senthil",
+    "gender": "Boy",
+    "origin": "Tamil / South Indian",
+    "meaning": "Lord Murugan",
+    "pronunciation": "/sen-thil/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 61,
+    "similar": [
+      "Kartik",
+      "Ilango"
+    ],
+    "symbol": "om",
+    "newlyAdded": false
+  },
+  {
+    "name": "Anirban",
+    "gender": "Boy",
+    "origin": "Bengali",
+    "meaning": "Eternal flame, one that never goes out",
+    "pronunciation": "/o-nir-baan/",
+    "vibe": "Traditional & Classic",
+    "rank": 52,
+    "similar": [
+      "Debanjan",
+      "Sourav"
+    ],
+    "symbol": "fire",
+    "newlyAdded": false
+  },
+  {
+    "name": "Debanjan",
+    "gender": "Boy",
+    "origin": "Bengali",
+    "meaning": "Kohl of the gods, blessed by the divine",
+    "pronunciation": "/deb-un-jun/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 79,
+    "similar": [
+      "Anirban",
+      "Shubhro"
+    ],
+    "symbol": "om",
+    "newlyAdded": false
+  },
+  {
+    "name": "Ishani",
+    "gender": "Girl",
+    "origin": "Bengali",
+    "meaning": "Goddess Durga",
+    "pronunciation": "/ee-shaa-nee/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 38,
+    "similar": [
+      "Vamika",
+      "Oindrila"
+    ],
+    "symbol": "om",
+    "newlyAdded": false
+  },
+  {
+    "name": "Rupsha",
+    "gender": "Girl",
+    "origin": "Bengali",
+    "meaning": "Beautiful, graceful",
+    "pronunciation": "/roop-shaa/",
+    "vibe": "Modern & Sleek",
+    "rank": 63,
+    "similar": [
+      "Trina",
+      "Ishani"
+    ],
+    "symbol": "gem",
+    "newlyAdded": false
+  },
+  {
+    "name": "Trina",
+    "gender": "Girl",
+    "origin": "Bengali",
+    "meaning": "Blade of grass, humble and fresh",
+    "pronunciation": "/tri-naa/",
+    "vibe": "Nature & Elements",
+    "rank": 85,
+    "similar": [
+      "Rupsha",
+      "Keya"
+    ],
+    "symbol": "leaf",
+    "newlyAdded": false
+  },
+  {
+    "name": "Sourav",
+    "gender": "Boy",
+    "origin": "Bengali",
+    "meaning": "Fragrance, divine aroma",
+    "pronunciation": "/shou-rov/",
+    "vibe": "Traditional & Classic",
+    "rank": 57,
+    "similar": [
+      "Anirban",
+      "Shubhro"
+    ],
+    "symbol": "spa",
+    "newlyAdded": false
+  },
+  {
+    "name": "Oindrila",
+    "gender": "Girl",
+    "origin": "Bengali",
+    "meaning": "Daughter of Indra",
+    "pronunciation": "/oin-dri-laa/",
+    "vibe": "Royal & Classic",
+    "rank": 81,
+    "similar": [
+      "Ishani",
+      "Rupsha"
+    ],
+    "symbol": "crown",
+    "newlyAdded": false
+  },
+  {
+    "name": "Shubhro",
+    "gender": "Boy",
+    "origin": "Bengali",
+    "meaning": "Pure white, radiant",
+    "pronunciation": "/shoob-hro/",
+    "vibe": "Modern & Sleek",
+    "rank": 74,
+    "similar": [
+      "Sourav",
+      "Debanjan"
+    ],
+    "symbol": "snowflake",
+    "newlyAdded": false
+  },
+  {
+    "name": "Simran",
+    "gender": "Girl",
+    "origin": "Punjabi / Sikh",
+    "meaning": "Remembrance of God, meditation",
+    "pronunciation": "/sim-run/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 39,
+    "similar": [
+      "Harleen",
+      "Mannat"
+    ],
+    "symbol": "khanda",
+    "newlyAdded": false
+  },
+  {
+    "name": "Gurpreet",
+    "gender": "Unisex",
+    "origin": "Punjabi / Sikh",
+    "meaning": "One who loves the Guru",
+    "pronunciation": "/gur-preet/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 67,
+    "similar": [
+      "Jaspreet",
+      "Navneet"
+    ],
+    "symbol": "khanda",
+    "newlyAdded": false
+  },
+  {
+    "name": "Jaspreet",
+    "gender": "Unisex",
+    "origin": "Punjabi / Sikh",
+    "meaning": "One who loves to sing God's praise",
+    "pronunciation": "/jus-preet/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 70,
+    "similar": [
+      "Gurpreet",
+      "Harleen"
+    ],
+    "symbol": "khanda",
+    "newlyAdded": false
+  },
+  {
+    "name": "Harleen",
+    "gender": "Girl",
+    "origin": "Punjabi / Sikh",
+    "meaning": "Absorbed in God's love",
+    "pronunciation": "/hur-leen/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 46,
+    "similar": [
+      "Simran",
+      "Mannat"
+    ],
+    "symbol": "khanda",
+    "newlyAdded": false
+  },
+  {
+    "name": "Fateh",
+    "gender": "Boy",
+    "origin": "Punjabi / Sikh",
+    "meaning": "Victory",
+    "pronunciation": "/fuh-tay/",
+    "vibe": "Royal & Classic",
+    "rank": 54,
+    "similar": [
+      "Veer",
+      "Gurpreet"
+    ],
+    "symbol": "trophy",
+    "newlyAdded": false
+  },
+  {
+    "name": "Navneet",
+    "gender": "Unisex",
+    "origin": "Punjabi / Sikh",
+    "meaning": "Ever new, always fresh",
+    "pronunciation": "/nuv-neet/",
+    "vibe": "Modern & Sleek",
+    "rank": 76,
+    "similar": [
+      "Jaspreet",
+      "Simran"
+    ],
+    "symbol": "seedling",
+    "newlyAdded": false
+  },
+  {
+    "name": "Likitha",
+    "gender": "Girl",
+    "origin": "Sanskrit / Telugu",
+    "meaning": "Written, inscribed",
+    "pronunciation": "/li-ki-thaa/",
+    "vibe": "Traditional & Classic",
+    "rank": 64,
+    "similar": [
+      "Sahithi",
+      "Akshara"
+    ],
+    "symbol": "pen-nib",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Telugu",
+      "Kannada"
+    ]
+  },
+  {
+    "name": "Sahithi",
+    "gender": "Girl",
+    "origin": "Sanskrit / Telugu",
+    "meaning": "Literature, literary grace",
+    "pronunciation": "/saa-hi-thee/",
+    "vibe": "Traditional & Classic",
+    "rank": 71,
+    "similar": [
+      "Likitha",
+      "Kavya"
+    ],
+    "symbol": "book-open",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Telugu"
+    ]
+  },
+  {
+    "name": "Charan",
+    "gender": "Boy",
+    "origin": "Sanskrit / Telugu",
+    "meaning": "Feet of the Lord; humble devotion",
+    "pronunciation": "/chuh-run/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 59,
+    "similar": [
+      "Srikar",
+      "Madhav"
+    ],
+    "symbol": "shoe-prints",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Telugu",
+      "Kannada"
+    ]
+  },
+  {
+    "name": "Srikar",
+    "gender": "Boy",
+    "origin": "Sanskrit / Telugu",
+    "meaning": "One who brings prosperity; Lord Vishnu",
+    "pronunciation": "/shree-kur/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 83,
+    "similar": [
+      "Charan",
+      "Sreehari"
+    ],
+    "symbol": "om",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Telugu"
+    ]
+  },
+  {
+    "name": "Harshitha",
+    "gender": "Girl",
+    "origin": "Sanskrit / Telugu",
+    "meaning": "Joyful, full of happiness",
+    "pronunciation": "/hur-shi-thaa/",
+    "vibe": "Modern & Sleek",
+    "rank": 49,
+    "similar": [
+      "Hrishita",
+      "Likitha"
+    ],
+    "symbol": "face-smile",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Telugu",
+      "Kannada"
+    ]
+  },
+  {
+    "name": "Kavana",
+    "gender": "Girl",
+    "origin": "Kannada / South Indian",
+    "meaning": "Poem, poetic composition",
+    "pronunciation": "/kuh-vuh-naa/",
+    "vibe": "Traditional & Classic",
+    "rank": 88,
+    "similar": [
+      "Kavya",
+      "Spoorthi"
+    ],
+    "symbol": "feather-pointed",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Kannada"
+    ]
+  },
+  {
+    "name": "Spoorthi",
+    "gender": "Girl",
+    "origin": "Sanskrit / Kannada",
+    "meaning": "Inspiration, enthusiasm",
+    "pronunciation": "/spoor-thee/",
+    "vibe": "Modern & Sleek",
+    "rank": 78,
+    "similar": [
+      "Kavana",
+      "Sahithi"
+    ],
+    "symbol": "lightbulb",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Kannada",
+      "Telugu"
+    ]
+  },
+  {
+    "name": "Ullas",
+    "gender": "Boy",
+    "origin": "Sanskrit / Kannada",
+    "meaning": "Joy, delight, brightness",
+    "pronunciation": "/ool-laas/",
+    "vibe": "Modern & Sleek",
+    "rank": 91,
+    "similar": [
+      "Harsh",
+      "Basava"
+    ],
+    "symbol": "face-smile",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Kannada",
+      "Malayalam"
+    ]
+  },
+  {
+    "name": "Basava",
+    "gender": "Boy",
+    "origin": "Kannada / Sanskrit",
+    "meaning": "Sacred bull; honours the 12th-century saint-poet Basavanna",
+    "pronunciation": "/bus-uh-vuh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 95,
+    "similar": [
+      "Ullas",
+      "Charan"
+    ],
+    "symbol": "cow",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Kannada"
+    ]
+  },
+  {
+    "name": "Aathira",
+    "gender": "Girl",
+    "origin": "Malayalam / Sanskrit",
+    "meaning": "The Thiruvathira (Ardra) birth star",
+    "pronunciation": "/aa-thi-ruh/",
+    "vibe": "Nature & Elements",
+    "rank": 47,
+    "similar": [
+      "Anaswara",
+      "Nakshatra"
+    ],
+    "symbol": "star",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Malayalam"
+    ]
+  },
+  {
+    "name": "Anaswara",
+    "gender": "Girl",
+    "origin": "Sanskrit / Malayalam",
+    "meaning": "Imperishable, everlasting",
+    "pronunciation": "/uh-nus-wuh-ruh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 68,
+    "similar": [
+      "Aathira",
+      "Malavika"
+    ],
+    "symbol": "infinity",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Malayalam"
+    ]
+  },
+  {
+    "name": "Unni",
+    "gender": "Boy",
+    "origin": "Malayalam",
+    "meaning": "Little one; an affectionate name for young Krishna",
+    "pronunciation": "/oon-nee/",
+    "vibe": "Melodic & Short",
+    "rank": 86,
+    "similar": [
+      "Sreehari",
+      "Madhav"
+    ],
+    "symbol": "baby",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Malayalam"
+    ]
+  },
+  {
+    "name": "Sreehari",
+    "gender": "Boy",
+    "origin": "Sanskrit / Malayalam",
+    "meaning": "Lord Vishnu",
+    "pronunciation": "/shree-huh-ree/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 73,
+    "similar": [
+      "Srikar",
+      "Unni"
+    ],
+    "symbol": "om",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Malayalam",
+      "Telugu"
+    ]
+  },
+  {
+    "name": "Malavika",
+    "gender": "Girl",
+    "origin": "Sanskrit / Malayalam",
+    "meaning": "Princess of Malwa; heroine of Kalidasa's play",
+    "pronunciation": "/maa-luh-vi-kaa/",
+    "vibe": "Royal & Classic",
+    "rank": 42,
+    "similar": [
+      "Anaswara",
+      "Oindrila"
+    ],
+    "symbol": "crown",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Malayalam",
+      "Kannada"
+    ]
+  },
+  {
+    "name": "Tanmay",
+    "gender": "Boy",
+    "origin": "Sanskrit / Marathi",
+    "meaning": "Absorbed, engrossed in devotion",
+    "pronunciation": "/tun-may/",
+    "vibe": "Traditional & Classic",
+    "rank": 41,
+    "similar": [
+      "Chinmay",
+      "Manan"
+    ],
+    "symbol": "hands-praying",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Marathi"
+    ]
+  },
+  {
+    "name": "Rutuja",
+    "gender": "Girl",
+    "origin": "Sanskrit / Marathi",
+    "meaning": "Born of the seasons",
+    "pronunciation": "/ru-tu-jaa/",
+    "vibe": "Nature & Elements",
+    "rank": 62,
+    "similar": [
+      "Mrunal",
+      "Avni"
+    ],
+    "symbol": "cloud-sun",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Marathi"
+    ]
+  },
+  {
+    "name": "Mrunal",
+    "gender": "Unisex",
+    "origin": "Sanskrit / Marathi",
+    "meaning": "Lotus stem",
+    "pronunciation": "/mru-naal/",
+    "vibe": "Nature & Elements",
+    "rank": 69,
+    "similar": [
+      "Rutuja",
+      "Neerja"
+    ],
+    "symbol": "spa",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Marathi"
+    ]
+  },
+  {
+    "name": "Shardul",
+    "gender": "Boy",
+    "origin": "Sanskrit / Marathi",
+    "meaning": "Tiger",
+    "pronunciation": "/shaar-dool/",
+    "vibe": "Royal & Classic",
+    "rank": 84,
+    "similar": [
+      "Veer",
+      "Tanmay"
+    ],
+    "symbol": "paw",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Marathi"
+    ]
+  },
+  {
+    "name": "Hetvi",
+    "gender": "Girl",
+    "origin": "Gujarati / Sanskrit",
+    "meaning": "Loving, affectionate",
+    "pronunciation": "/het-vee/",
+    "vibe": "Melodic & Short",
+    "rank": 66,
+    "similar": [
+      "Kinjal",
+      "Ira"
+    ],
+    "symbol": "heart",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu",
+      "Jain"
+    ],
+    "regions": [
+      "Gujarati"
+    ]
+  },
+  {
+    "name": "Kinjal",
+    "gender": "Girl",
+    "origin": "Sanskrit / Gujarati",
+    "meaning": "River bank",
+    "pronunciation": "/kin-jul/",
+    "vibe": "Nature & Elements",
+    "rank": 80,
+    "similar": [
+      "Hetvi",
+      "Jhanvi"
+    ],
+    "symbol": "water",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu",
+      "Jain"
+    ],
+    "regions": [
+      "Gujarati"
+    ]
+  },
+  {
+    "name": "Nirav",
+    "gender": "Boy",
+    "origin": "Sanskrit / Gujarati",
+    "meaning": "Quiet, calm, serene",
+    "pronunciation": "/nee-ruv/",
+    "vibe": "Modern & Sleek",
+    "rank": 57,
+    "similar": [
+      "Jignesh",
+      "Manan"
+    ],
+    "symbol": "dove",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu",
+      "Jain"
+    ],
+    "regions": [
+      "Gujarati"
+    ]
+  },
+  {
+    "name": "Jignesh",
+    "gender": "Boy",
+    "origin": "Sanskrit / Gujarati",
+    "meaning": "Seeker of knowledge, curious mind",
+    "pronunciation": "/jig-naysh/",
+    "vibe": "Traditional & Classic",
+    "rank": 93,
+    "similar": [
+      "Nirav",
+      "Bhavesh"
+    ],
+    "symbol": "magnifying-glass",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu",
+      "Jain"
+    ],
+    "regions": [
+      "Gujarati"
+    ]
+  },
+  {
+    "name": "Aaron",
+    "gender": "Boy",
+    "origin": "Hebrew / Biblical",
+    "meaning": "Exalted, mountain of strength",
+    "pronunciation": "/air-un/",
+    "vibe": "Traditional & Classic",
+    "rank": 45,
+    "similar": [
+      "Joel",
+      "Sharon"
+    ],
+    "symbol": "mountain",
+    "newlyAdded": false,
+    "religions": [
+      "Christian"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Malayalam"
+    ]
+  },
+  {
+    "name": "Joel",
+    "gender": "Boy",
+    "origin": "Hebrew / Biblical",
+    "meaning": "The Lord is God",
+    "pronunciation": "/joh-ul/",
+    "vibe": "Melodic & Short",
+    "rank": 77,
+    "similar": [
+      "Aaron",
+      "Elsa"
+    ],
+    "symbol": "hands-praying",
+    "newlyAdded": false,
+    "religions": [
+      "Christian"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Malayalam"
+    ]
+  },
+  {
+    "name": "Anna",
+    "gender": "Girl",
+    "origin": "Hebrew / Biblical",
+    "meaning": "Grace, favour",
+    "pronunciation": "/un-naa/",
+    "vibe": "Melodic & Short",
+    "rank": 60,
+    "similar": [
+      "Elsa",
+      "Sharon"
+    ],
+    "symbol": "dove",
+    "newlyAdded": false,
+    "religions": [
+      "Christian"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Malayalam"
+    ]
+  },
+  {
+    "name": "Elsa",
+    "gender": "Girl",
+    "origin": "Hebrew / Biblical",
+    "meaning": "Pledged to God",
+    "pronunciation": "/el-suh/",
+    "vibe": "Modern & Sleek",
+    "rank": 75,
+    "similar": [
+      "Anna",
+      "Joel"
+    ],
+    "symbol": "hands-praying",
+    "newlyAdded": false,
+    "religions": [
+      "Christian"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Malayalam"
+    ]
+  },
+  {
+    "name": "Sharon",
+    "gender": "Unisex",
+    "origin": "Hebrew / Biblical",
+    "meaning": "A fertile plain; the Rose of Sharon",
+    "pronunciation": "/shuh-ron/",
+    "vibe": "Nature & Elements",
+    "rank": 90,
+    "similar": [
+      "Aaron",
+      "Anna"
+    ],
+    "symbol": "spa",
+    "newlyAdded": false,
+    "religions": [
+      "Christian"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Malayalam"
+    ]
+  },
+  {
+    "name": "Rishabh",
+    "gender": "Boy",
+    "origin": "Sanskrit / Jain",
+    "meaning": "Excellent, superior; Rishabhdev, the first Tirthankara",
+    "pronunciation": "/ri-shubh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 32,
+    "similar": [
+      "Mahavir",
+      "Parshva"
+    ],
+    "symbol": "hand",
+    "newlyAdded": false,
+    "religions": [
+      "Jain",
+      "Hindu"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Gujarati"
+    ]
+  },
+  {
+    "name": "Parshva",
+    "gender": "Boy",
+    "origin": "Sanskrit / Jain",
+    "meaning": "Honours Parshvanath, the 23rd Tirthankara",
+    "pronunciation": "/paarsh-vuh/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 87,
+    "similar": [
+      "Rishabh",
+      "Mahavir"
+    ],
+    "symbol": "hand",
+    "newlyAdded": false,
+    "religions": [
+      "Jain"
+    ],
+    "regions": [
+      "Gujarati",
+      "Pan-Indian"
+    ]
+  },
+  {
+    "name": "Mahavir",
+    "gender": "Boy",
+    "origin": "Sanskrit / Jain",
+    "meaning": "Great hero; Lord Mahavira, the 24th Tirthankara",
+    "pronunciation": "/muh-haa-veer/",
+    "vibe": "Royal & Classic",
+    "rank": 81,
+    "similar": [
+      "Veer",
+      "Rishabh"
+    ],
+    "symbol": "hand",
+    "newlyAdded": false,
+    "religions": [
+      "Jain",
+      "Hindu"
+    ],
+    "regions": [
+      "Pan-Indian"
+    ]
+  },
+  {
+    "name": "Trishala",
+    "gender": "Girl",
+    "origin": "Sanskrit / Jain",
+    "meaning": "Mother of Lord Mahavira",
+    "pronunciation": "/tri-shuh-laa/",
+    "vibe": "Royal & Classic",
+    "rank": 92,
+    "similar": [
+      "Siddhi",
+      "Maitreyi"
+    ],
+    "symbol": "hand",
+    "newlyAdded": false,
+    "religions": [
+      "Jain"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Gujarati"
+    ]
+  },
+  {
+    "name": "Siddhi",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Accomplishment, spiritual attainment",
+    "pronunciation": "/sid-dhee/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 39,
+    "similar": [
+      "Trishala",
+      "Ridhima"
+    ],
+    "symbol": "om",
+    "newlyAdded": false,
+    "religions": [
+      "Jain",
+      "Hindu"
+    ],
+    "regions": [
+      "Pan-Indian"
+    ]
+  },
+  {
+    "name": "Ayaan",
+    "gender": "Boy",
+    "origin": "Arabic / Urdu",
+    "meaning": "Gift of God",
+    "pronunciation": "/uh-yaan/",
+    "vibe": "Modern & Sleek",
+    "rank": 14,
+    "similar": [
+      "Kabir",
+      "Rehan"
+    ],
+    "symbol": "gift",
+    "newlyAdded": false,
+    "religions": [
+      "Muslim",
+      "Pan-Indian"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Hindi"
+    ]
+  },
+  {
+    "name": "Zoya",
+    "gender": "Girl",
+    "origin": "Arabic / Persian",
+    "meaning": "Alive, full of life",
+    "pronunciation": "/zoh-yaa/",
+    "vibe": "Melodic & Short",
+    "rank": 26,
+    "similar": [
+      "Inaya",
+      "Ayra"
+    ],
+    "symbol": "seedling",
+    "newlyAdded": false,
+    "religions": [
+      "Muslim",
+      "Pan-Indian"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Hindi"
+    ]
+  },
+  {
+    "name": "Rehan",
+    "gender": "Boy",
+    "origin": "Arabic / Persian",
+    "meaning": "Sweet basil, fragrant",
+    "pronunciation": "/ray-haan/",
+    "vibe": "Nature & Elements",
+    "rank": 53,
+    "similar": [
+      "Ayaan",
+      "Kabir"
+    ],
+    "symbol": "leaf",
+    "newlyAdded": false,
+    "religions": [
+      "Muslim",
+      "Pan-Indian"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Hindi"
+    ]
+  },
+  {
+    "name": "Kabir",
+    "gender": "Boy",
+    "origin": "Arabic / Persian",
+    "meaning": "Great; the 15th-century saint-poet Kabir",
+    "pronunciation": "/kuh-beer/",
+    "vibe": "Traditional & Classic",
+    "rank": 17,
+    "similar": [
+      "Ayaan",
+      "Arjun"
+    ],
+    "symbol": "feather-pointed",
+    "newlyAdded": false,
+    "religions": [
+      "Pan-Indian",
+      "Hindu",
+      "Muslim",
+      "Sikh"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Hindi"
+    ]
+  },
+  {
+    "name": "Kunal",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Lotus; a bird with beautiful eyes",
+    "pronunciation": "/koo-naal/",
+    "vibe": "Traditional & Classic",
+    "rank": 43,
+    "similar": [
+      "Kush",
+      "Hardik"
+    ],
+    "symbol": "spa",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Hindi"
+    ]
+  },
+  {
+    "name": "Kush",
+    "gender": "Boy",
+    "origin": "Sanskrit / Epic",
+    "meaning": "Son of Lord Rama and Sita; sacred kusha grass",
+    "pronunciation": "/koosh/",
+    "vibe": "Royal & Classic",
+    "rank": 48,
+    "similar": [
+      "Kunal",
+      "Arjun"
+    ],
+    "symbol": "leaf",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Pan-Indian"
+    ]
+  },
+  {
+    "name": "Kumud",
+    "gender": "Girl",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Lotus, night-blooming water lily",
+    "pronunciation": "/ku-mud/",
+    "vibe": "Nature & Elements",
+    "rank": 79,
+    "similar": [
+      "Neerja",
+      "Keya"
+    ],
+    "symbol": "spa",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Pan-Indian"
+    ]
+  },
+  {
+    "name": "Ghanshyam",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Dark as a rain cloud; Lord Krishna",
+    "pronunciation": "/ghun-shyaam/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 89,
+    "similar": [
+      "Madhav",
+      "Mohan"
+    ],
+    "symbol": "cloud-rain",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Gujarati",
+      "Hindi"
+    ]
+  },
+  {
+    "name": "Chhavi",
+    "gender": "Girl",
+    "origin": "Sanskrit / Hindi",
+    "meaning": "Radiance, reflection, beauty",
+    "pronunciation": "/chhuh-vee/",
+    "vibe": "Modern & Sleek",
+    "rank": 58,
+    "similar": [
+      "Kimaya",
+      "Ira"
+    ],
+    "symbol": "gem",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Hindi"
+    ]
+  },
+  {
+    "name": "Dimple",
+    "gender": "Girl",
+    "origin": "English / Modern Indian",
+    "meaning": "A charming dimple; a sweet smile",
+    "pronunciation": "/dim-pul/",
+    "vibe": "Melodic & Short",
+    "rank": 82,
+    "similar": [
+      "Dolly",
+      "Daisy"
+    ],
+    "symbol": "face-smile",
+    "newlyAdded": false,
+    "religions": [
+      "Pan-Indian",
+      "Hindu",
+      "Sikh"
+    ],
+    "regions": [
+      "Punjabi",
+      "Hindi"
+    ],
+    "rashi": "Kark",
+    "nakshatra": "Ashlesha",
+    "etymology": "Dimple is an English word that has long been used as a girl's name in India, especially in Punjabi and Hindi-speaking families. Written डिंपल, it begins with the retroflex “Ḍi” sound, which the traditional naming chart places in Ashlesha nakshatra (Kark rashi), not the dental “Di” of names such as Divya."
+  },
+  {
+    "name": "Daisy",
+    "gender": "Girl",
+    "origin": "English / Modern Indian",
+    "meaning": "Daisy flower; “day's eye”",
+    "pronunciation": "/day-zee/",
+    "vibe": "Nature & Elements",
+    "rank": 85,
+    "similar": [
+      "Dimple",
+      "Keya"
+    ],
+    "symbol": "spa",
+    "newlyAdded": false,
+    "religions": [
+      "Christian",
+      "Pan-Indian"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Malayalam"
+    ],
+    "rashi": "Kark",
+    "nakshatra": "Ashlesha",
+    "etymology": "Daisy comes from the Old English “day's eye”, after the flower that opens at dawn, and is popular with Indian Christian families. Written डेज़ी, it begins with the retroflex “Ḍe” sound of Ashlesha nakshatra (Kark rashi)."
+  },
+  {
+    "name": "Dolly",
+    "gender": "Girl",
+    "origin": "English / Modern Indian",
+    "meaning": "Cheerful, beloved; a pet form of Dorothy, “gift of God”",
+    "pronunciation": "/dol-lee/",
+    "vibe": "Melodic & Short",
+    "rank": 94,
+    "similar": [
+      "Dimple",
+      "Daisy"
+    ],
+    "symbol": "heart",
+    "newlyAdded": false,
+    "religions": [
+      "Pan-Indian",
+      "Hindu",
+      "Sikh"
+    ],
+    "regions": [
+      "Punjabi",
+      "Hindi"
+    ],
+    "rashi": "Kark",
+    "nakshatra": "Ashlesha",
+    "etymology": "Dolly began as a pet form of Dorothy (Greek, “gift of God”) and became a familiar girl's name across North India. Written डॉली, it begins with the retroflex “Ḍo” sound of Ashlesha nakshatra (Kark rashi)."
+  },
+  {
+    "name": "Mohan",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Charming, enchanting; Lord Krishna",
+    "pronunciation": "/moh-hun/",
+    "vibe": "Traditional & Classic",
+    "rank": 36,
+    "similar": [
+      "Madhav",
+      "Mohini"
+    ],
+    "symbol": "om",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Pan-Indian"
+    ]
+  },
+  {
+    "name": "Mohini",
+    "gender": "Girl",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Enchanting; the divine enchantress form of Lord Vishnu",
+    "pronunciation": "/moh-hi-nee/",
+    "vibe": "Royal & Classic",
+    "rank": 63,
+    "similar": [
+      "Mohan",
+      "Hamsika"
+    ],
+    "symbol": "wand-magic-sparkles",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Pan-Indian"
+    ]
+  },
+  {
+    "name": "Mohit",
+    "gender": "Boy",
+    "origin": "Sanskrit / Traditional",
+    "meaning": "Attracted, enchanted",
+    "pronunciation": "/moh-hit/",
+    "vibe": "Modern & Sleek",
+    "rank": 51,
+    "similar": [
+      "Mohan",
+      "Hardik"
+    ],
+    "symbol": "wand-magic-sparkles",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu"
+    ],
+    "regions": [
+      "Pan-Indian",
+      "Hindi"
+    ]
+  },
+  {
+    "name": "Mokshit",
+    "gender": "Boy",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Liberated, free",
+    "pronunciation": "/mohk-shit/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 74,
+    "similar": [
+      "Moksha",
+      "Advait"
+    ],
+    "symbol": "dove",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu",
+      "Jain"
+    ],
+    "regions": [
+      "Pan-Indian"
+    ]
+  },
+  {
+    "name": "Moksha",
+    "gender": "Unisex",
+    "origin": "Sanskrit / Vedic",
+    "meaning": "Liberation, spiritual freedom",
+    "pronunciation": "/mohk-shaa/",
+    "vibe": "Vedic & Spiritual",
+    "rank": 67,
+    "similar": [
+      "Mokshit",
+      "Veda"
+    ],
+    "symbol": "dove",
+    "newlyAdded": false,
+    "religions": [
+      "Hindu",
+      "Jain"
+    ],
+    "regions": [
+      "Pan-Indian"
+    ]
+  }
+]

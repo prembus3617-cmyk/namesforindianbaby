@@ -43,7 +43,10 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 | `lib/nameRecord.ts` | `prepareNameRecord()`: fills `slug`, `letter`, `rashi`, `nakshatra`, `pada`, `startingSyllable`, `astroSource` and `astroOverrides` |
 | `models/Name.ts` | Mongoose model. A `pre('validate')` hook fills the Vedic fields on create/save unless you set them yourself |
 | `lib/names.ts` | `findNames(filters)` / `getNameBySlug()`. Uses MongoDB when `MONGODB_URI` is set, otherwise `data/names.json` |
-| `data/names.json` | Seed data (171 names) |
+| `data/curated.json` | Hand-written names with full detail (pronunciation, vibe, similar names). These win over bulk entries |
+| `data/raw/<L>.tsv` | Bulk names per letter, one per line: `Name\|B/G/U\|meaning\|origin`. End a meaning with ` ?` to flag it for review |
+| `data/names.json` | **Generated** by `npm run build:names` from the two above (about 4,900 names). Don't edit it by hand |
+| `data/needs-review.txt` | Generated list of meanings flagged as uncertain |
 | `app/names/page.tsx` | Explore Names: search, gender, rashi and nakshatra filters, syllable hint, pagination (`/names?rashi=Mesha&nakshatra=Ashwini`) |
 | `app/names/[slug]/page.tsx` | Name page with Rashi & Nakshatra badges |
 | `components/VedicBadges.tsx` | Badges (`variant="full"`) and the one-line card version (`variant="inline"`) |
@@ -51,6 +54,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ```bash
 cp .env.example .env.local   # add your MONGODB_URI
 npm install
+npm run build:names          # rebuild data/names.json after editing curated.json or data/raw/
 npm run test:astro           # checks the chart and all names
 npm run seed:dry             # preview what the seed writes (no database needed)
 npm run seed                 # upsert data/names.json into MongoDB
