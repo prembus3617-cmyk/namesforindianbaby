@@ -10,8 +10,8 @@ import {
 } from '@/lib/vedicAstrology';
 
 const selectClass =
-    'w-full rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-sm text-stone-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500';
-const labelClass = 'mb-1 block text-xs font-semibold uppercase tracking-wider text-stone-500';
+    'w-full rounded-xl border border-mist bg-white px-3 py-2.5 text-[0.95rem] text-ink focus:border-marigold-400 focus:outline-none focus:ring-2 focus:ring-marigold-300';
+const labelClass = 'mb-1 block text-sm font-medium text-ink-soft';
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 interface Props {
@@ -67,7 +67,7 @@ export default function ExploreFilters({ filters, liveSearch = false }: Props) {
         <form
             role="search"
             onSubmit={(e) => { e.preventDefault(); go({ q: q.trim() || undefined }); }}
-            className="grid grid-cols-1 gap-3 rounded-2xl border border-stone-200 bg-[#FAF7F2] p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.4fr_1.4fr_0.8fr_auto]"
+            className="grid grid-cols-1 gap-3 rounded-2xl border border-mist bg-white p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.4fr_1.4fr_0.8fr_auto]"
             aria-busy={isPending}
         >
             <label className="block">
@@ -125,7 +125,7 @@ export default function ExploreFilters({ filters, liveSearch = false }: Props) {
                     type="button"
                     disabled={!anyFilter}
                     onClick={() => { setQ(''); setSyncedQ(''); startTransition(() => router.push('/names', { scroll: false })); }}
-                    className="w-full rounded-xl px-4 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="w-full rounded-xl px-4 py-2.5 text-[0.95rem] font-medium text-ink-soft hover:bg-night-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     Clear
                 </button>

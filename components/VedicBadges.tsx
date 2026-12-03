@@ -19,9 +19,9 @@ export default function VedicBadges({ rashi, nakshatra, pada, startingSyllable, 
 
     if (variant === 'inline') {
         return (
-            <p className={`flex items-center gap-1.5 text-xs text-stone-500 ${className}`} aria-label={`Rashi ${rashi ?? 'unknown'}, nakshatra ${nakshatra ?? 'unknown'}`}>
-                {info && <span aria-hidden className="text-amber-700">{info.symbol}</span>}
-                <span className="truncate">{[rashi, nakshatra].filter(Boolean).join(' · ')}</span>
+            <p className={`flex items-center gap-1.5 text-sm text-ink-faint ${className}`} aria-label={`Rashi ${rashi ?? 'unknown'}, nakshatra ${nakshatra ?? 'unknown'}`}>
+                {info && <span aria-hidden className="text-marigold-700">{info.symbol}</span>}
+                <span className="truncate">{[rashi, nakshatra].filter(Boolean).join(', ')}</span>
             </p>
         );
     }
@@ -30,25 +30,25 @@ export default function VedicBadges({ rashi, nakshatra, pada, startingSyllable, 
         <div className={className}>
             <ul className="flex flex-wrap gap-2" aria-label="Vedic naming details">
                 {info && (
-                    <li className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-sm text-amber-900">
+                    <li className="inline-flex items-center gap-1.5 rounded-full border border-marigold-100 bg-marigold-50 px-3 py-1 text-sm text-marigold-800">
                         <span aria-hidden className="text-base leading-none">{info.symbol}</span>
-                        <span><span className="font-semibold">{info.key}</span> Rashi <span className="text-amber-700/80">· {info.english}</span></span>
+                        <span><span className="font-semibold">{info.key}</span> Rashi <span className="text-marigold-700">({info.english})</span></span>
                     </li>
                 )}
                 {nakshatra && (
-                    <li className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-sm text-indigo-900">
-                        <span aria-hidden className="leading-none">✦</span>
-                        <span><span className="font-semibold">{nakshatra}</span> Nakshatra{pada ? <span className="text-indigo-700/80"> · Pada {pada}</span> : null}</span>
+                    <li className="inline-flex items-center gap-1.5 rounded-full border border-night-100 bg-night-50 px-3 py-1 text-sm text-night-800">
+                        <span aria-hidden className="leading-none text-marigold-500">✦</span>
+                        <span><span className="font-semibold">{nakshatra}</span> Nakshatra{pada ? <span className="text-night-700">, pada {pada}</span> : null}</span>
                     </li>
                 )}
                 {startingSyllable && (
-                    <li className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-sm text-stone-700">
-                        Starts with <span className="font-semibold">“{startingSyllable}”</span>
+                    <li className="inline-flex items-center gap-1.5 rounded-full border border-mist bg-white px-3 py-1 text-sm text-ink-soft">
+                        Starts with <span className="font-bold text-ink">“{startingSyllable}”</span>
                     </li>
                 )}
             </ul>
             {astroSource && astroSource !== 'manual' && (
-                <p className="mt-2 text-xs text-stone-500">
+                <p className="mt-3 text-sm text-ink-faint">
                     Worked out from the name&apos;s first syllable using the traditional naming chart. Confirm with your family priest or astrologer.
                 </p>
             )}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Mukta, Rozha_One } from "next/font/google";
 import "./globals.css";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -9,14 +9,18 @@ import { Analytics } from "@vercel/analytics/next";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim();
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Rozha One: an Indian-designed high-contrast display face (Latin + Devanagari), used for names and headings.
+const rozha = Rozha_One({
+  variable: "--font-rozha",
+  weight: "400",
+  subsets: ["latin", "devanagari"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Mukta: a calm humanist sans (Latin + Devanagari) for body text and controls.
+const mukta = Mukta({
+  variable: "--font-mukta",
+  weight: ["400", "500", "700"],
+  subsets: ["latin", "devanagari"],
 });
 
 export const metadata: Metadata = {
@@ -58,12 +62,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${rozha.variable} ${mukta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <a
           href="#content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-amber-600 focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-marigold-400 focus:px-4 focus:py-2 focus:text-night-950"
         >
           Skip to content
         </a>

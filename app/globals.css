@@ -1,20 +1,52 @@
 @import "tailwindcss";
 
 /*
- * One warm, light theme. The pages use dark text on light cards, so the site stays light even when the device
- * prefers dark mode (a dark background here would make that text unreadable). Add a real dark theme later.
+ * Visual system: "the night of the naming ceremony".
+ *   night    – deep indigo sky (hero, nakshatra band, footer)
+ *   marigold – genda-flower orange-yellow, the one accent (buttons, highlights, stars)
+ *   kumkum   – vermilion, used sparingly for girl names and small emphasis
+ *   paper    – faintly cool white page; ink – indigo-black text; mist – hairlines
+ * Light theme only: cards use dark text on light surfaces. Add a real dark theme later.
  */
 :root {
-  --background: #fffdf9;
-  --foreground: #1c1917;
+  --background: #f7f6fb;
+  --foreground: #1f1d36;
   color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-night-950: #15132e;
+  --color-night-900: #1e1b45;
+  --color-night-800: #2a2660;
+  --color-night-700: #3b367d;
+  --color-night-300: #a9a4dd;
+  --color-night-100: #e6e4f6;
+  --color-night-50: #f1f0fa;
+
+  --color-marigold-50: #fff6e1;
+  --color-marigold-100: #ffe9b3;
+  --color-marigold-300: #ffc94d;
+  --color-marigold-400: #f8b324;
+  --color-marigold-500: #ee9a0c;
+  --color-marigold-700: #a85f00;
+  --color-marigold-800: #82480a;
+
+  --color-kumkum-50: #fdeef1;
+  --color-kumkum-500: #c8264b;
+  --color-kumkum-700: #9a1636;
+
+  --color-ink: #1f1d36;
+  --color-ink-soft: #55526e;
+  --color-ink-faint: #8a87a0;
+  --color-mist: #e3e0ee;
+  --color-paper: #f7f6fb;
+
+  --font-sans: var(--font-mukta);
+  --font-display: var(--font-rozha);
+  --font-serif: var(--font-rozha);
 }
 
 html {
@@ -24,10 +56,52 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-mukta), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Rozha One has a single weight; never let the browser fake bold on it */
+.font-display,
+.font-serif {
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-marigold-500);
+  outline-offset: 2px;
 }
 
 /* Keep anchor targets (#rashi, #a-z) clear of the sticky header */
 [id] {
   scroll-margin-top: 6rem;
+}
+
+/* A quiet star field for the night sections: two layers of tiny dots */
+.starfield {
+  background-color: var(--color-night-900);
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(1px 1px at 68% 32%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 38% 72%, rgb(255 201 77 / 0.8), transparent 60%),
+    radial-gradient(1px 1px at 86% 82%, rgb(255 255 255 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 24% 52%, rgb(255 255 255 / 0.35), transparent 60%),
+    radial-gradient(1px 1px at 92% 12%, rgb(255 255 255 / 0.5), transparent 60%);
+  background-size: 340px 260px, 420px 300px, 520px 380px, 300px 240px, 260px 220px, 460px 340px;
+}
+
+/* The one orchestrated moment: the hero's nakshatra wheel draws in once on load */
+@keyframes wheel-in {
+  from { opacity: 0; transform: rotate(-12deg) scale(0.96); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+.wheel-in {
+  animation: wheel-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wheel-in { animation: none; }
 }

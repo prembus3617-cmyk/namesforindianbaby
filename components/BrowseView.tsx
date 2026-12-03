@@ -18,27 +18,32 @@ export default function BrowseView({ filters, results, liveSearch = false }: Pro
     const pageHref = (p: number) => exploreHref({ ...filters, page: p });
 
     return (
-        <main className="mx-auto w-full flex-1 max-w-6xl px-4 py-10">
-            <nav aria-label="Breadcrumb" className="mb-4 text-sm text-stone-500">
-                <Link href="/" className="hover:underline">Home</Link> &gt;{' '}
-                <Link href="/names" className="hover:underline">Explore names</Link>
-            </nav>
-            <h1 className="font-serif text-3xl text-stone-900 sm:text-4xl">{browseHeading(filters)}</h1>
+        <main className="flex-1">
+            <div className="starfield text-white">
+                <div className="mx-auto max-w-6xl px-4 pb-20 pt-8">
+                    <nav aria-label="Breadcrumb" className="mb-3 text-sm text-night-300">
+                        <Link href="/" className="hover:text-marigold-300">Home</Link> /{' '}
+                        <Link href="/names" className="hover:text-marigold-300">Explore names</Link>
+                    </nav>
+                    <h1 className="font-display text-4xl leading-tight sm:text-5xl">{browseHeading(filters)}</h1>
+                </div>
+            </div>
 
-            <div className="mt-6">
+            <div className="mx-auto w-full max-w-6xl px-4 pb-10">
+            <div className="-mt-12 shadow-[0_12px_40px_-20px_rgb(30_27_69/0.45)] rounded-2xl">
                 <ExploreFilters filters={filters} liveSearch={liveSearch} />
             </div>
 
             {syllables.length > 0 && (
-                <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 text-sm text-amber-900">
+                <div className="mt-4 rounded-2xl bg-marigold-50 p-4 text-[0.95rem] text-marigold-800 ring-1 ring-marigold-100">
                     <span className="font-semibold">{browseHintLabel(filters)}:</span> names traditionally start with{' '}
                     {syllables.map((s, i) => (
-                        <span key={s + i} className="mx-0.5 inline-block rounded-md bg-white px-2 py-0.5 font-semibold text-amber-800 ring-1 ring-amber-200">{s}</span>
+                        <span key={s + i} className="mx-0.5 inline-block rounded-md bg-white px-2 py-0.5 font-bold text-ink ring-1 ring-marigold-100">{s}</span>
                     ))}
                 </div>
             )}
 
-            <p className="mt-6 text-sm text-stone-500" aria-live="polite">
+            <p className="mt-6 text-sm text-ink-faint" aria-live="polite">
                 {total === 0
                     ? 'No names match these filters yet.'
                     : `Showing ${(page - 1) * PAGE_SIZE + 1}–${(page - 1) * PAGE_SIZE + items.length} of ${total} ${total === 1 ? 'name' : 'names'}`}
@@ -48,19 +53,20 @@ export default function BrowseView({ filters, results, liveSearch = false }: Pro
                 {items.length > 0 ? (
                     <NameGrid names={items} />
                 ) : (
-                    <div className="rounded-2xl border border-dashed border-stone-300 p-10 text-center text-stone-600">
-                        Try another rashi or nakshatra, or <Link href="/names" className="font-medium text-amber-700 underline">clear all filters</Link>.
+                    <div className="rounded-2xl border border-dashed border-mist bg-white p-10 text-center text-ink-soft">
+                        Try another rashi or nakshatra, or <Link href="/names" className="font-bold text-marigold-700 underline">clear all filters</Link>.
                     </div>
                 )}
             </div>
 
             {pages > 1 && (
                 <nav className="mt-8 flex items-center justify-center gap-3 text-sm" aria-label="Pages">
-                    {page > 1 ? <Link href={pageHref(page - 1)} rel="prev" className="rounded-xl border border-stone-200 px-4 py-2 hover:bg-stone-100">← Previous</Link> : <span className="px-4 py-2 text-stone-300">← Previous</span>}
-                    <span className="text-stone-500">Page {page} of {pages}</span>
-                    {page < pages ? <Link href={pageHref(page + 1)} rel="next" className="rounded-xl border border-stone-200 px-4 py-2 hover:bg-stone-100">Next →</Link> : <span className="px-4 py-2 text-stone-300">Next →</span>}
+                    {page > 1 ? <Link href={pageHref(page - 1)} rel="prev" className="rounded-xl border border-mist bg-white px-4 py-2 font-medium text-ink hover:border-marigold-400">Previous</Link> : <span className="px-4 py-2 text-ink-faint/50">Previous</span>}
+                    <span className="text-ink-faint">Page {page} of {pages}</span>
+                    {page < pages ? <Link href={pageHref(page + 1)} rel="next" className="rounded-xl border border-mist bg-white px-4 py-2 font-medium text-ink hover:border-marigold-400">Next</Link> : <span className="px-4 py-2 text-ink-faint/50">Next</span>}
                 </nav>
             )}
+            </div>
         </main>
     );
 }
