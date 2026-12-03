@@ -18,3 +18,17 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_URL).rep
  * (Next.js merges metadata shallowly), so spread this in to keep the site name and locale.
  */
 export const OG_BASE = { siteName: SITE_NAME, locale: 'en_IN' } as const;
+
+/**
+ * Title, description, canonical, Open Graph and Twitter fields for a simple page, so a shared link shows the page's
+ * own title instead of the site-wide one.
+ */
+export function pageMeta(path: string, title: string, description: string) {
+    return {
+        title,
+        description,
+        alternates: { canonical: path },
+        openGraph: { ...OG_BASE, type: 'website' as const, url: path, title, description },
+        twitter: { card: 'summary' as const, title, description },
+    };
+}

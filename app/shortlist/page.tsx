@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ShortlistView from '@/components/ShortlistView';
+import { pageMeta } from '@/lib/site';
 
 export const metadata: Metadata = {
-    title: 'Your shortlist',
-    description: 'The baby names you have saved.',
+    ...pageMeta('/shortlist', 'Your shortlist', 'The baby names you have saved.'),
     // Every visitor's list is different and lives in their own browser, so there's nothing here to index
     robots: { index: false, follow: true },
-    alternates: { canonical: '/shortlist' },
 };
 
 export default function ShortlistPage() {

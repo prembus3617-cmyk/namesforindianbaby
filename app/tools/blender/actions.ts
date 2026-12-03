@@ -31,14 +31,20 @@ export async function blendParents(input: { a: string; b: string; gender: string
     const all = await getAllNamesLite();
     const byName = new Map(all.map((n) => [n.name.toLowerCase(), n]));
 
-    const blends = blendNames(a, b).map((text) => {
-        const hit = byName.get(text.toLowerCase());
-        return { text, real: hit && fits(hit) ? card(hit) : null };
-    });
+    const blends = blendNames(a, b)
+        .map((text) => ({ text, hit: byName.get(text.toLowerCase()) }))
+        // A blend that is already a real name for the other gender ("Sunil" when looking for girls) isn't a fit
+        .filter(({ hit }) => !hit || fits(hit))
+        .map(({ text, hit }) => ({ text, real: hit ? card(hit) : null }));
 
     // Real names that start with one parent's opening sound and carry the other parent's sound somewhere after it
-    const openA = openingSound(a);
-    const openB = openingSound(b);
+    // A lone vowel ("A" from Anil) matches almost everything, so use at least the first two letters
+    const opening = (s: string) => {
+        const o = openingSound(s);
+        return o.length >= 2 ? o : s.toLowerCase().replace(/[^a-z]/g, '').slice(0, 2);
+    };
+    const openA = opening(a);
+    const openB = opening(b);
     const lastA = syllables(a).at(-1) ?? '';
     const lastB = syllables(b).at(-1) ?? '';
     const blendSlugs = new Set(blends.map((x) => x.real?.slug).filter(Boolean));

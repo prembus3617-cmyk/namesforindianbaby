@@ -7,10 +7,16 @@ import { GENDER_DOT } from '@/lib/genderStyle';
 import { useShortlist } from '@/lib/shortlist';
 import { SITE_URL } from '@/lib/site';
 import { whatsAppHref } from './WhatsAppShare';
+import { useSyncExternalStore } from 'react';
+
+const noop = () => () => {};
 
 /** The visitor's saved names, with remove buttons and a way to send the whole list on WhatsApp. */
 export default function ShortlistView() {
     const { items, remove } = useShortlist();
+    // The list lives in this browser, so the server can't know it; show nothing until it's read rather than flash "empty"
+    const hydrated = useSyncExternalStore(noop, () => true, () => false);
+    if (!hydrated) return <div aria-hidden className="h-40" />;
 
     if (items.length === 0) {
         return (

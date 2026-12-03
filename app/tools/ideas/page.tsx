@@ -5,6 +5,7 @@ import ToolPage from '@/components/tools/ToolPage';
 import { IDEA_THEMES, THEME_PATTERNS, isIdeaTheme, ownWordPattern, type IdeaThemeKey } from '@/lib/ideaThemes';
 import type { NameRecord } from '@/lib/nameRecord';
 import { getAllNamesLite, getNameBySlug } from '@/lib/names';
+import { pageMeta } from '@/lib/site';
 import { NAKSHATRA_KEYS, normalizeNakshatra } from '@/lib/vedicAstrology';
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -25,9 +26,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     const p = readParams(await searchParams);
     const searched = p.themes.length > 0 || !!p.word;
     return {
-        title: 'Name Idea Finder: Indian baby names by theme',
-        description: 'Find Indian baby names from the epics, gods and goddesses, nature, light, virtues and music, and narrow them by nakshatra.',
-        alternates: { canonical: '/tools/ideas' },
+        ...pageMeta('/tools/ideas', 'Name Idea Finder: Indian baby names by theme', 'Find Indian baby names from the epics, gods and goddesses, nature, light, virtues and music, and narrow them by nakshatra.'),
         // Every combination of choices is its own address; keep only the plain tool page in search results
         robots: searched ? { index: false, follow: true } : undefined,
     };

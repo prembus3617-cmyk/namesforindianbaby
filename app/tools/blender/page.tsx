@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import NameBlender from '@/components/tools/NameBlender';
 import ToolPage from '@/components/tools/ToolPage';
+import { pageMeta } from '@/lib/site';
 
 export const metadata: Metadata = {
-    title: 'Parent Name Blender: baby names from both parents’ names',
-    description: 'Blend syllables from the mother’s and father’s names into new baby name ideas, and find traditional Indian names that carry a sound from each.',
-    alternates: { canonical: '/tools/blender' },
+    ...pageMeta('/tools/blender', 'Parent Name Blender: baby names from both parents’ names', 'Blend syllables from the mother’s and father’s names into new baby name ideas, and find traditional Indian names that carry a sound from each.'),
 };
 
 export default function BlenderPage() {

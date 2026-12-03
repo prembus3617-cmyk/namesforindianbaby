@@ -1,7 +1,7 @@
 'use client';
 
 import { Volume2 } from 'lucide-react';
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 const noop = () => () => {};
 const isSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
@@ -19,6 +19,17 @@ function pickVoice(): SpeechSynthesisVoice | undefined {
 export default function ListenButton({ name, tone = 'dark' }: { name: string; tone?: 'dark' | 'light' }) {
     const supported = useSyncExternalStore(noop, isSupported, () => false);
     const [speaking, setSpeaking] = useState(false);
+
+    // Browsers load their voice list late; ask for it now so an Indian voice is ready by the first click
+    useEffect(() => {
+        if (!supported) return;
+        const synth = window.speechSynthesis;
+        const load = () => synth.getVoices();
+        load();
+        synth.addEventListener('voiceschanged', load);
+        return () => synth.removeEventListener('voiceschanged', load);
+    }, [supported]);
+
     if (!supported) return null;
 
     function speak() {

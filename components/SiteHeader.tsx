@@ -24,7 +24,7 @@ export default function SiteHeader() {
                     <span className="font-display text-xl leading-none">{SITE_NAME}</span>
                 </Link>
 
-                <nav aria-label="Main" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:overflow-visible lg:px-0">
+                <nav aria-label="Main" className="-mx-4 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,#000_85%,transparent)] lg:mx-0 lg:overflow-visible lg:px-0 lg:[mask-image:none]">
                     <ul className="flex gap-1 whitespace-nowrap text-[0.95rem]">
                         {NAV.map((item) => (
                             <li key={item.href}>

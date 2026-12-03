@@ -2,11 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ToolIcon from '@/components/tools/ToolIcon';
 import { TOOLS } from '@/lib/tools';
+import { pageMeta } from '@/lib/site';
 
 export const metadata: Metadata = {
-    title: 'Baby name tools',
-    description: 'Free tools for choosing an Indian baby name: match names with your partner, blend parents’ names, find name ideas by theme and check domain availability.',
-    alternates: { canonical: '/tools' },
+    ...pageMeta('/tools', 'Baby name tools', 'Free tools for choosing an Indian baby name: match names with your partner, blend parents’ names, find name ideas by theme and check domain availability.'),
 };
 
 export default function ToolsPage() {

@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import DomainCheck from '@/components/tools/DomainCheck';
 import ToolPage from '@/components/tools/ToolPage';
+import { pageMeta } from '@/lib/site';
 
 export const metadata: Metadata = {
-    title: 'Baby name domain and social handle check',
-    description: 'See whether your baby’s name is free as a .com, .in or .co.in web address, and check Instagram, YouTube, X and Facebook handles.',
-    alternates: { canonical: '/tools/domain' },
+    ...pageMeta('/tools/domain', 'Baby name domain and social handle check', 'See whether your baby’s name is free as a .com, .in or .co.in web address, and check Instagram, YouTube, X and Facebook handles.'),
 };
 
 export default function DomainPage() {

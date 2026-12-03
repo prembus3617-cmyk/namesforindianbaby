@@ -4,11 +4,10 @@ import MatchGame from '@/components/tools/MatchGame';
 import ToolPage from '@/components/tools/ToolPage';
 import { DECK_SIZE, buildDeck, isMatchGender, isSeed, newSeed, parseLikes } from '@/lib/matchDeck';
 import { getAllNamesLite } from '@/lib/names';
+import { pageMeta } from '@/lib/site';
 
 export const metadata: Metadata = {
-    title: 'Baby Name Match: swipe names with your partner',
-    description: 'Each of you swipes through the same Indian baby names on your own phone. Send your picks to your partner and see the names you both love.',
-    alternates: { canonical: '/tools/match' },
+    ...pageMeta('/tools/match', 'Baby Name Match: swipe names with your partner', 'Each of you swipes through the same Indian baby names on your own phone. Send your picks to your partner and see the names you both love.'),
 };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;

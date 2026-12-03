@@ -12,6 +12,11 @@ interface Props {
 }
 
 /** Name listing with filters, starting-syllable hint, grid and pagination. Used by clean browse pages and search. */
+/** "Girl names matching “moon”" for a search; other filters show in the filter bar below. */
+function searchHeading(f: NameFilters): string {
+    return `${f.gender ? `${f.gender} names` : 'Names'} matching “${f.q}”`;
+}
+
 export default function BrowseView({ filters, results, liveSearch = false }: Props) {
     const { items, total, page, pages } = results;
     const syllables = browseSyllables(filters);
@@ -25,7 +30,7 @@ export default function BrowseView({ filters, results, liveSearch = false }: Pro
                         <Link href="/" className="hover:text-marigold-300">Home</Link> /{' '}
                         <Link href="/names" className="hover:text-marigold-300">Explore names</Link>
                     </nav>
-                    <h1 className="font-display text-4xl leading-tight sm:text-5xl">{browseHeading(filters)}</h1>
+                    <h1 className="font-display text-4xl leading-tight sm:text-5xl">{filters.q ? searchHeading(filters) : browseHeading(filters)}</h1>
                 </div>
             </div>
 
