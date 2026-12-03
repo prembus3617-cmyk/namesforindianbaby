@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
+/*
+ * One warm, light theme. The pages use dark text on light cards, so the site stays light even when the device
+ * prefers dark mode (a dark background here would make that text unreadable). Add a real dark theme later.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fffdf9;
+  --foreground: #1c1917;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -12,15 +17,17 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Keep anchor targets (#rashi, #a-z) clear of the sticky header */
+[id] {
+  scroll-margin-top: 6rem;
 }

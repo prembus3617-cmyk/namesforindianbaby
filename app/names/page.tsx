@@ -33,7 +33,8 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     if (f.letter) qs.set('letter', f.letter);
     if (f.rashi) qs.set('rashi', f.rashi);
     if (f.nakshatra) qs.set('nakshatra', f.nakshatra);
-    const url = qs.size ? `/names?${qs}` : '/names';
+    // %20 for spaces ("Purva%20Phalguni"), matching the site's links and the sitemap
+    const url = qs.size ? `/names?${qs.toString().replace(/\+/g, '%20')}` : '/names';
 
     return {
         title,
@@ -65,7 +66,7 @@ export default async function ExploreNamesPage({ searchParams }: { searchParams:
     };
 
     return (
-        <main className="mx-auto min-h-screen max-w-6xl px-4 py-10">
+        <main className="mx-auto w-full flex-1 max-w-6xl px-4 py-10">
             <nav className="mb-4 text-sm text-stone-500"><Link href="/" className="hover:underline">Home</Link> &gt; <span className="text-stone-800">Explore names</span></nav>
             <h1 className="font-serif text-3xl capitalize text-stone-900 sm:text-4xl">{headingFor(filters)}</h1>
 

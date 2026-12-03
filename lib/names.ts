@@ -98,8 +98,17 @@ export async function findNames(filters: NameFilters, pageSize = PAGE_SIZE): Pro
         const rx = new RegExp(escapeRegex(filters.q), 'i');
         query.$or = [{ name: rx }, { meaning: rx }, { origin: rx }];
     }
+    // MongoDB sorts missing values first, which would put the ~4,700 unranked names ahead of the ranked ones.
+    // Sort on rank with "no rank" treated as last, matching the JSON fallback above.
     const [docs, total] = await Promise.all([
-        NameModel.find(query).sort({ rank: 1, name: 1 }).skip((page - 1) * pageSize).limit(pageSize).lean(),
+        NameModel.aggregate([
+            { $match: query },
+            { $addFields: { _rankSort: { $ifNull: ['$rank', 9999] } } },
+            { $sort: { _rankSort: 1, name: 1 } },
+            { $skip: (page - 1) * pageSize },
+            { $limit: pageSize },
+            { $project: { _rankSort: 0 } },
+        ]),
         NameModel.countDocuments(query),
     ]);
     return { items: (docs as unknown[]).map((d) => clean(d as Record<string, unknown>)), total, page, pages: Math.max(1, Math.ceil(total / pageSize)) };
@@ -112,4 +121,27 @@ export async function getNameBySlug(slug: string): Promise<NameRecord | null> {
     const { NameModel } = await import('@/models/Name');
     const doc = await NameModel.findOne({ slug: s }).lean();
     return doc ? clean(doc as unknown as Record<string, unknown>) : null;
+}
+
+/** Every name's slug, for the sitemap. */
+export async function getAllNameSlugs(): Promise<string[]> {
+    if (!hasDatabase()) return jsonNames().map((n) => n.slug);
+    await connectToDatabase();
+    const { NameModel } = await import('@/models/Name');
+    const docs = await NameModel.find({}, { slug: 1, _id: 0 }).sort({ slug: 1 }).lean();
+    return (docs as unknown as { slug: string }[]).map((d) => d.slug);
+}
+
+/** How many names start with each letter (only letters that have names), e.g. { A: 512, B: 140, ... }. */
+export async function getLetterCounts(): Promise<Record<string, number>> {
+    const counts: Record<string, number> = {};
+    if (!hasDatabase()) {
+        for (const n of jsonNames()) counts[n.letter] = (counts[n.letter] ?? 0) + 1;
+    } else {
+        await connectToDatabase();
+        const { NameModel } = await import('@/models/Name');
+        const rows = await NameModel.aggregate<{ _id: string; n: number }>([{ $group: { _id: '$letter', n: { $sum: 1 } } }]);
+        for (const r of rows) counts[r._id] = r.n;
+    }
+    return Object.fromEntries(Object.entries(counts).filter(([l]) => /^[A-Z]$/.test(l)).sort(([a], [b]) => a.localeCompare(b)));
 }

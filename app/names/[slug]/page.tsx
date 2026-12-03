@@ -36,7 +36,7 @@ export default async function NameProfilePage({ params }: { params: Params }) {
     if (!data) notFound();
 
     return (
-        <main className="mx-auto min-h-screen max-w-4xl px-4 py-10">
+        <main className="mx-auto w-full flex-1 max-w-4xl px-4 py-10">
             {/* Breadcrumb Navigation */}
             <nav className="mb-6 text-sm text-stone-500">
                 <Link href="/" className="hover:underline">Home</Link> &gt;
