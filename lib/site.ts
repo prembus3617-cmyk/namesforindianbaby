@@ -4,8 +4,14 @@ export const SITE_NAME = 'Names for Indian Baby';
 export const SITE_DESCRIPTION =
     'Find the perfect Indian baby name. Thousands of boy and girl names with meanings, origin, rashi (moon sign) and nakshatra (birth star).';
 
-/** Public address of the site. Set NEXT_PUBLIC_SITE_URL in production; falls back to localhost in development. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+/** The live production address, used when NEXT_PUBLIC_SITE_URL is not set. Change it if you add a custom domain. */
+export const PRODUCTION_URL = 'https://namesforindianbaby.vercel.app';
+
+/**
+ * Public address of the site, used for canonical links, Open Graph URLs, the sitemap and robots.txt.
+ * Set NEXT_PUBLIC_SITE_URL to override it (for example, with a custom domain).
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_URL).replace(/\/+$/, '');
 
 /**
  * Open Graph fields every page shares. A page that sets its own `openGraph` replaces the layout's whole object

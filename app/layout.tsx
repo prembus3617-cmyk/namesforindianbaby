@@ -4,6 +4,10 @@ import "./globals.css";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { OG_BASE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim();
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -45,6 +49,10 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   robots: { index: true, follow: true },
+  // Google Search Console "HTML tag" verification: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION to the content="..." value
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION.trim() },
+  }),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -65,7 +73,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </div>
         <SiteFooter />
+        {/* Vercel Web Analytics: page views are recorded once Analytics is enabled for the project in Vercel */}
+        <Analytics />
       </body>
+      {/* Google Analytics 4 loads only when NEXT_PUBLIC_GA_ID (e.g. G-XXXXXXXXXX) is set */}
+      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }

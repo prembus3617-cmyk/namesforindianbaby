@@ -123,13 +123,25 @@ export async function getNameBySlug(slug: string): Promise<NameRecord | null> {
     return doc ? clean(doc as unknown as Record<string, unknown>) : null;
 }
 
-/** Every name's slug, for the sitemap. */
-export async function getAllNameSlugs(): Promise<string[]> {
-    if (!hasDatabase()) return jsonNames().map((n) => n.slug);
+export interface NameSitemapEntry {
+    slug: string;
+    /** When the record last changed in MongoDB. Missing for the JSON fallback, which has no real dates. */
+    updatedAt?: Date;
+}
+
+/**
+ * Every name's slug and last-change date, for the sitemap. Reads only those two fields, so it stays light even with
+ * thousands of names.
+ */
+export async function getNameSitemapEntries(): Promise<NameSitemapEntry[]> {
+    if (!hasDatabase()) return jsonNames().map((n) => ({ slug: n.slug }));
     await connectToDatabase();
     const { NameModel } = await import('@/models/Name');
-    const docs = await NameModel.find({}, { slug: 1, _id: 0 }).sort({ slug: 1 }).lean();
-    return (docs as unknown as { slug: string }[]).map((d) => d.slug);
+    const docs = await NameModel.find({}, { slug: 1, updatedAt: 1, _id: 0 }).sort({ slug: 1 }).lean();
+    return (docs as unknown as { slug: string; updatedAt?: Date | string }[]).map((d) => ({
+        slug: d.slug,
+        updatedAt: d.updatedAt ? new Date(d.updatedAt) : undefined,
+    }));
 }
 
 /** How many names start with each letter (only letters that have names), e.g. { A: 512, B: 140, ... }. */
