@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { OG_BASE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { ...OG_BASE, type: "website", url: "/" },
+};
 
 export default function Home() {
   return (

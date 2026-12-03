@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import ExploreFilters from '@/components/ExploreFilters';
 import NameGrid from '@/components/NameGrid';
 import { PAGE_SIZE, findNames, parseNameFilters, type NameFilters } from '@/lib/names';
+import { OG_BASE } from '@/lib/site';
 import { getNakshatraInfo, getRashiInfo, syllablesForNakshatra, syllablesForRashi } from '@/lib/vedicAstrology';
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -21,11 +22,26 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     const f = parseNameFilters(await searchParams);
     const title = headingFor(f).replace(/^./, (c) => c.toUpperCase());
     const syllables = f.nakshatra ? syllablesForNakshatra(f.nakshatra) : f.rashi ? syllablesForRashi(f.rashi) : [];
+    const description = syllables.length
+        ? `${title} with meanings. Traditional starting syllables: ${syllables.join(', ')}.`
+        : 'Browse Indian baby names with meanings, filtered by gender, rashi (moon sign) and nakshatra (birth star).';
+
+    // Canonical = the filter combination only. Search text and page numbers point back to it, and search results
+    // stay out of the index so Google doesn't crawl endless near-duplicate pages.
+    const qs = new URLSearchParams();
+    if (f.gender) qs.set('gender', f.gender);
+    if (f.letter) qs.set('letter', f.letter);
+    if (f.rashi) qs.set('rashi', f.rashi);
+    if (f.nakshatra) qs.set('nakshatra', f.nakshatra);
+    const url = qs.size ? `/names?${qs}` : '/names';
+
     return {
-        title: `${title} | Names for Indian Baby`,
-        description: syllables.length
-            ? `${title} with meanings. Traditional starting syllables: ${syllables.join(', ')}.`
-            : 'Browse Indian baby names with meanings, filtered by gender, rashi (moon sign) and nakshatra (birth star).',
+        title,
+        description,
+        alternates: { canonical: url },
+        robots: f.q ? { index: false, follow: true } : undefined,
+        openGraph: { ...OG_BASE, type: 'website', url, title, description },
+        twitter: { title, description },
     };
 }
 

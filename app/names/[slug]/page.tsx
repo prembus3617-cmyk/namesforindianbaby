@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import VedicBadges from '@/components/VedicBadges';
 import { getNameBySlug } from '@/lib/names';
+import { OG_BASE } from '@/lib/site';
 
 type Params = Promise<{ slug: string }>;
 
@@ -11,14 +12,21 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const data = await getNameBySlug(slug);
     if (!data) {
         return {
-            title: 'Name Not Found | Names for Indian Baby',
+            title: 'Name Not Found',
             description: 'The baby name you are looking for does not exist in our directory.',
+            robots: { index: false, follow: true },
         };
     }
     const astro = [data.rashi && `${data.rashi} rashi`, data.nakshatra && `${data.nakshatra} nakshatra`].filter(Boolean).join(', ');
+    const title = `${data.name} – Meaning, Origin, Rashi & Nakshatra`;
+    const description = `${data.name} means "${data.meaning}". ${data.gender} name of ${data.origin} origin${astro ? `, ${astro}` : ''}.`;
+    const url = `/names/${data.slug}`;
     return {
-        title: `${data.name} - Meaning, Origin, Rashi & Nakshatra | Names for Indian Baby`,
-        description: `${data.name} means "${data.meaning}". ${data.gender} name of ${data.origin} origin${astro ? `, ${astro}` : ''}.`,
+        title,
+        description,
+        alternates: { canonical: url },
+        openGraph: { ...OG_BASE, type: 'article', url, title: `${data.name} – ${data.meaning}`, description },
+        twitter: { title: `${data.name} – ${data.meaning}`, description },
     };
 }
 

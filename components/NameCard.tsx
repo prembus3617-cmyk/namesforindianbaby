@@ -1,3 +1,7 @@
+'use client';
+
+import Link from 'next/link';
+import type { MouseEvent } from 'react';
 import type { NameRecord } from '@/lib/nameRecord';
 import VedicBadges from './VedicBadges';
 
@@ -6,14 +10,24 @@ interface Props {
     onOpen: (name: NameRecord) => void;
 }
 
-/** Compact card for the Explore grid. Rashi/Nakshatra sit on one quiet line at the bottom so the card stays clean. */
+/**
+ * Compact card for the Explore grid. It is a real link to the name's own page, so search engines can follow it and
+ * people can open it in a new tab. A plain left click opens the quick-view popup instead.
+ */
 export default function NameCard({ name, onOpen }: Props) {
+    function handleClick(e: MouseEvent<HTMLAnchorElement>) {
+        // Let Ctrl/Cmd/Shift/Alt-click and middle-click behave like a normal link (new tab, new window, etc.)
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        onOpen(name);
+    }
+
     return (
-        <button
-            type="button"
-            onClick={() => onOpen(name)}
+        <Link
+            href={`/names/${name.slug}`}
+            onClick={handleClick}
+            prefetch={false}
             className="group flex h-full w-full flex-col rounded-2xl border border-stone-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-            aria-label={`${name.name}: ${name.meaning}. Open details`}
         >
             <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
                 {name.gender} · {name.origin.split('/')[0].trim()}
@@ -23,6 +37,6 @@ export default function NameCard({ name, onOpen }: Props) {
             <span className="mt-auto pt-3">
                 <VedicBadges variant="inline" rashi={name.rashi} nakshatra={name.nakshatra} />
             </span>
-        </button>
+        </Link>
     );
 }
