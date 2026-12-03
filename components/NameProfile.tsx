@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import FamilyMonogram from '@/components/FamilyMonogram';
 import ListenButton from '@/components/ListenButton';
+import NakshatraCheck from '@/components/NakshatraCheck';
 import NameFacts from '@/components/NameFacts';
+import NameStory from '@/components/NameStory';
+import RelatedNames from '@/components/RelatedNames';
 import ShortlistButton from '@/components/ShortlistButton';
 import VedicBadges from '@/components/VedicBadges';
 import WhatsAppShare from '@/components/WhatsAppShare';
@@ -41,12 +44,8 @@ export default function NameProfile({ data }: { data: NameRecord }) {
             </div>
 
             <div className="mx-auto max-w-4xl space-y-10 px-4 py-12">
-                {data.etymology && (
-                    <section>
-                        <h2 className="font-display text-2xl text-ink">Meaning and significance</h2>
-                        <p className="mt-2 max-w-2xl text-lg leading-relaxed text-ink-soft">{data.etymology}</p>
-                    </section>
-                )}
+                <NameStory data={data} />
+                {data.etymology && <p className="-mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">{data.etymology}</p>}
 
                 <section>
                     <h2 className="font-display text-2xl text-ink">Rashi and nakshatra</h2>
@@ -76,10 +75,29 @@ export default function NameProfile({ data }: { data: NameRecord }) {
                     </div>
                 </section>
 
+                <NakshatraCheck name={data.name} nakshatra={data.nakshatra} rashi={data.rashi} />
+
                 <NameFacts data={data} />
 
                 <FamilyMonogram name={data.name} />
+
+                <DomainLink name={data.name} slug={data.slug} />
+
+                <RelatedNames data={data} />
             </div>
         </main>
+    );
+}
+
+/** Link to the Domain & Social Check with this name filled in. */
+export function DomainLink({ name, slug }: { name: string; slug: string }) {
+    return (
+        <Link href={'/tools/domain?name=' + slug} className="flex items-center justify-between gap-4 rounded-2xl border border-mist bg-white p-5 hover:border-marigold-400">
+            <span>
+                <span className="block font-bold text-ink">Is {name} free online?</span>
+                <span className="block text-sm text-ink-soft">See if {slug}.com and {slug}.in are free, and check social handles.</span>
+            </span>
+            <span className="shrink-0 rounded-full bg-marigold-400 px-4 py-1.5 font-bold text-night-950">Check</span>
+        </Link>
     );
 }

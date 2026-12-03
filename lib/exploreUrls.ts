@@ -12,6 +12,7 @@
  * Anything a clean path can't express (a search, or rashi + nakshatra together) uses the /names search page with
  * query parameters, which is kept out of Google's index.
  */
+import type { RegionKey, ReligionKey, Root, ThemeKey } from './nameFacets';
 import { GENDERS, type Gender } from './nameRecord';
 import {
     NAKSHATRA_KEYS, RASHI_KEYS, getNakshatraInfo, getRashiInfo, syllablesForNakshatra, syllablesForRashi,
@@ -26,7 +27,23 @@ export interface NameFilters {
     /** Single upper-case letter, e.g. "A" */
     letter?: string;
     page?: number;
+    /** Numerology number, 1–9 */
+    num?: number;
+    religion?: ReligionKey;
+    region?: RegionKey;
+    root?: Root;
+    theme?: ThemeKey;
+    /** The sound a name starts with, e.g. "sha" (lower case, letters only) */
+    sound?: string;
+    minLen?: number;
+    maxLen?: number;
+    /** Default order is most popular first */
+    sort?: 'az';
 }
+
+/** The filters beyond gender, rashi, nakshatra and letter. Any of them sends a browse to the search page. */
+export const EXTRA_FILTER_KEYS = ['num', 'religion', 'region', 'root', 'theme', 'sound', 'minLen', 'maxLen', 'sort'] as const;
+export const countExtraFilters = (f: NameFilters) => EXTRA_FILTER_KEYS.filter((k) => f[k] != null && f[k] !== '').length;
 
 const toUrlSlug = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
 const GENDER_BY_SLUG = new Map<string, Gender>(GENDERS.map((g) => [toUrlSlug(g), g]));
@@ -42,7 +59,7 @@ export const nameHref = (slug: string) => `/names/${slug}`;
 
 /** Clean path for these filters, or null when they need the search page (a search, or rashi and nakshatra together). */
 export function browsePath(f: NameFilters): string | null {
-    if (f.q) return null;
+    if (f.q || countExtraFilters(f) > 0) return null;
     if ([f.rashi, f.nakshatra, f.letter].filter(Boolean).length > 1) return null;
     const parts = ['/names'];
     if (f.gender) parts.push(toUrlSlug(f.gender));
@@ -61,6 +78,7 @@ export function searchHref(f: NameFilters): string {
     if (f.rashi) qs.set('rashi', f.rashi);
     if (f.nakshatra) qs.set('nakshatra', f.nakshatra);
     if (f.letter) qs.set('letter', f.letter);
+    for (const k of EXTRA_FILTER_KEYS) if (f[k] != null && f[k] !== '') qs.set(k, String(f[k]));
     if (f.page && f.page > 1) qs.set('page', String(f.page));
     const s = qs.toString().replace(/\+/g, '%20');
     return s ? `/names?${s}` : '/names';

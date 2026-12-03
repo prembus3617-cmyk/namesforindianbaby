@@ -29,6 +29,8 @@ export default function SiteFooter() {
                         <li><Link href="/names/girl" className={linkClass}>Girl names</Link></li>
                         <li><Link href="/names/unisex" className={linkClass}>Unisex names</Link></li>
                         <li><Link href="/#a-z" className={linkClass}>Names A–Z</Link></li>
+                        <li><Link href="/rashi" className={linkClass}>Rashi starting letters chart</Link></li>
+                        <li><Link href="/heritage" className={linkClass}>Naming traditions by region</Link></li>
                     </ul>
                     <p className="mb-3 mt-6 font-bold text-white">Tools</p>
                     <ul className="space-y-1.5">

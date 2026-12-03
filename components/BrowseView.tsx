@@ -2,7 +2,7 @@ import Link from 'next/link';
 import ExploreFilters from '@/components/ExploreFilters';
 import NameGrid from '@/components/NameGrid';
 import { browseHeading, browseHintLabel, browseSyllables, exploreHref, type NameFilters } from '@/lib/exploreUrls';
-import { PAGE_SIZE, type NameResults } from '@/lib/names';
+import { PAGE_SIZE, getFacetCounts, type NameResults } from '@/lib/names';
 
 interface Props {
     filters: NameFilters;
@@ -17,7 +17,8 @@ function searchHeading(f: NameFilters): string {
     return `${f.gender ? `${f.gender} names` : 'Names'} matching “${f.q}”`;
 }
 
-export default function BrowseView({ filters, results, liveSearch = false }: Props) {
+export default async function BrowseView({ filters, results, liveSearch = false }: Props) {
+    const counts = await getFacetCounts();
     const { items, total, page, pages } = results;
     const syllables = browseSyllables(filters);
     const pageHref = (p: number) => exploreHref({ ...filters, page: p });
@@ -36,7 +37,7 @@ export default function BrowseView({ filters, results, liveSearch = false }: Pro
 
             <div className="mx-auto w-full max-w-6xl px-4 pb-10">
             <div className="-mt-12 shadow-[0_12px_40px_-20px_rgb(30_27_69/0.45)] rounded-2xl">
-                <ExploreFilters filters={filters} liveSearch={liveSearch} />
+                <ExploreFilters filters={filters} liveSearch={liveSearch} counts={counts} />
             </div>
 
             {syllables.length > 0 && (

@@ -43,3 +43,16 @@ export function numerologyFor(name: string, stored?: number | null) {
     const planet = NUMBER_PLANETS[n];
     return { number: n, planet, planetShort: planet.split(' ')[0] };
 }
+
+/** The qualities Indian numerology links with each number, in a few plain words. */
+export const NUMBER_TRAITS: Record<number, string> = {
+    1: 'Confident, independent, a natural leader',
+    2: 'Gentle, caring and imaginative',
+    3: 'Wise, cheerful and quick to learn',
+    4: 'Practical, hard-working and original',
+    5: 'Quick-witted, curious and good with words',
+    6: 'Loving, artistic and drawn to beauty',
+    7: 'Thoughtful, intuitive and spiritual',
+    8: 'Patient, disciplined and determined',
+    9: 'Energetic, brave and generous',
+};

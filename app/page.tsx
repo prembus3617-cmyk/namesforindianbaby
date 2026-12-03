@@ -3,7 +3,7 @@ import Link from 'next/link';
 import NakshatraWheel from '@/components/NakshatraWheel';
 import NameGrid from '@/components/NameGrid';
 import { browsePath } from '@/lib/exploreUrls';
-import { findNames, getLetterCounts } from '@/lib/names';
+import { findNames, getFacetCounts, getLetterCounts } from '@/lib/names';
 import { OG_BASE } from '@/lib/site';
 import { NAKSHATRAS, RASHIS, syllablesForRashi } from '@/lib/vedicAstrology';
 
@@ -23,6 +23,42 @@ const GENDER_LINKS = [
     { gender: 'Unisex', label: 'Unisex names' },
 ] as const;
 
+const HERO_TOOLS = [
+    { href: '/tools/match', label: 'Swipe with your partner' },
+    { href: '/tools/blender', label: 'Blend parents’ names' },
+    { href: '/tools/ideas', label: 'Name ideas by theme' },
+    { href: '/names?theme=trending', label: 'Trending names' },
+];
+
+const FAQ = [
+    {
+        q: 'How do I choose a baby name by rashi and nakshatra?',
+        a: 'Find your baby’s birth nakshatra and pada from the birth chart (a priest or astrologer can work it out from the date, time and place of birth). Each pada has a lucky starting syllable, so pick that nakshatra in the filters, or its rashi for a wider choice, and browse the names that begin with those sounds.',
+    },
+    {
+        q: 'How is the rashi of a name worked out?',
+        a: 'From the name’s first syllable. The traditional chart gives each of the 108 nakshatra padas a starting sound, and each pada belongs to one rashi. A name starting with “Shi”, for example, matches Shatabhisha nakshatra, which is in Kumbha rashi. Some sounds can be spelled more than one way in English, so check with your family priest.',
+    },
+    {
+        q: 'What is name numerology?',
+        a: 'Each letter of the name gets a number, the numbers are added up and reduced to a single digit from 1 to 9, and each digit is linked with a planet and with certain qualities. We use the Chaldean system, the one most used for names in India. You can filter names by their number under More filters.',
+    },
+    {
+        q: 'Can I find names for my region or community?',
+        a: 'Yes. Open More filters on any list of names to choose a region or language (such as Tamil, Bengali or Marathi), a religion or culture, or a root language. The naming traditions page also has popular names from each region.',
+    },
+    {
+        q: 'How can I share my shortlist with family?',
+        a: 'Tap the heart on any name to save it to your shortlist. Open Shortlist at the top of the page and choose Share on WhatsApp to send the whole list with meanings. Your list stays in your own browser; we don’t store it.',
+    },
+];
+
+const FAQ_JSON_LD = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
 function SectionHeading({ id, title, children, dark = false }: { id: string; title: string; children?: React.ReactNode; dark?: boolean }) {
     return (
         <div className="mb-8">
@@ -33,7 +69,7 @@ function SectionHeading({ id, title, children, dark = false }: { id: string; tit
 }
 
 export default async function Home() {
-    const [popular, letterCounts] = await Promise.all([findNames({}, 12), getLetterCounts()]);
+    const [popular, letterCounts, facetCounts] = await Promise.all([findNames({}, 12), getLetterCounts(), getFacetCounts()]);
     const total = Object.values(letterCounts).reduce((a, b) => a + b, 0);
 
     return (
@@ -77,6 +113,19 @@ export default async function Home() {
                                 </Link>
                             ))}
                         </div>
+
+                        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+                            <span className="mr-1 text-night-100/70">Or try</span>
+                            {HERO_TOOLS.map((t) => (
+                                <Link
+                                    key={t.href}
+                                    href={t.href}
+                                    className="rounded-full bg-white/10 px-4 py-1.5 font-medium text-marigold-100 hover:bg-white/20 hover:text-marigold-300"
+                                >
+                                    {t.label}
+                                </Link>
+                            ))}
+                        </div>
                     </div>
 
                     <NakshatraWheel className="wheel-in mx-auto hidden w-full max-w-[400px] md:block" />
@@ -115,7 +164,10 @@ export default async function Home() {
                                 </span>
                                 <span className="min-w-0">
                                     <span className="block font-display text-xl leading-tight text-ink">{r.key}</span>
-                                    <span className="block text-sm text-ink-faint">{r.english}</span>
+                                    <span className="block text-sm text-ink-faint">
+                                        {r.english}
+                                        {facetCounts[`rashi|${r.key}`] ? `, ${facetCounts[`rashi|${r.key}`].toLocaleString('en-IN')} names` : ''}
+                                    </span>
                                     <span className="mt-1.5 block text-sm text-ink-soft">
                                         {syllablesForRashi(r.key).join(', ')}
                                     </span>
@@ -124,6 +176,11 @@ export default async function Home() {
                         </li>
                     ))}
                 </ul>
+                <p className="mt-5">
+                    <Link href="/rashi" className="font-bold text-marigold-700 underline hover:text-marigold-800">
+                        See the full rashi and nakshatra starting letters chart
+                    </Link>
+                </p>
             </section>
 
             {/* Nakshatra: the 27 birth stars on the night sky */}
@@ -204,6 +261,26 @@ export default async function Home() {
                         </li>
                     </ol>
                 </div>
+            </section>
+
+            {/* Questions parents ask, also published as FAQ structured data for search engines */}
+            <section aria-labelledby="faq" className="mx-auto max-w-3xl px-4 py-16">
+                <SectionHeading id="faq" title="Questions parents ask" />
+                <div className="divide-y divide-mist overflow-hidden rounded-2xl border border-mist bg-white">
+                    {FAQ.map((f) => (
+                        <details key={f.q} className="group">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-bold text-ink hover:bg-marigold-50 [&::-webkit-details-marker]:hidden">
+                                {f.q}
+                                <span aria-hidden className="text-xl text-marigold-700 transition-transform group-open:rotate-45">+</span>
+                            </summary>
+                            <p className="px-5 pb-5 leading-relaxed text-ink-soft">{f.a}</p>
+                        </details>
+                    ))}
+                </div>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD).replace(/</g, '\\u003c') }}
+                />
             </section>
         </main>
     );

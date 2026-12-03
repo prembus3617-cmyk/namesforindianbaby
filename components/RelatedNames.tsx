@@ -1,0 +1,72 @@
+import Link from 'next/link';
+import { nameHref } from '@/lib/exploreUrls';
+import { GENDER_DOT } from '@/lib/genderStyle';
+import type { NameRecord } from '@/lib/nameRecord';
+import { getNameIndex, type NameIndexEntry } from '@/lib/names';
+
+const LIMIT = 6;
+
+/**
+ * Three short lists under a name: names like it, names that pair well for a brother or sister, and other names with
+ * the same nakshatra. Picked from the cached index, most popular first.
+ */
+export default async function RelatedNames({ data }: { data: NameRecord }) {
+    const all = await getNameIndex();
+    const self = all.find((n) => n.slug === data.slug);
+    if (!self) return null;
+    const others = all.filter((n) => n.slug !== data.slug);
+
+    // Names the record lists as similar first, then the same gender, theme and first letter
+    const byName = new Map(others.map((n) => [n.name.toLowerCase(), n]));
+    const listed = (data.similar ?? []).map((s) => byName.get(s.toLowerCase())).filter((n): n is NameIndexEntry => !!n);
+    const similar = unique([
+        ...listed,
+        ...others.filter((n) => n.gender === self.gender && n.theme === self.theme && n.letter === self.letter),
+        ...others.filter((n) => n.gender === self.gender && n.theme === self.theme),
+    ]).slice(0, LIMIT);
+
+    // A brother or sister: the other gender (both for a unisex name), same feel
+    const siblingGenders = self.gender === 'Boy' ? ['Girl'] : self.gender === 'Girl' ? ['Boy'] : ['Boy', 'Girl'];
+    const siblings = unique([
+        ...others.filter((n) => siblingGenders.includes(n.gender) && n.theme === self.theme && n.region === self.region),
+        ...others.filter((n) => siblingGenders.includes(n.gender) && n.theme === self.theme),
+    ]).slice(0, LIMIT);
+
+    const sameStar = self.nakshatra ? others.filter((n) => n.nakshatra === self.nakshatra).slice(0, LIMIT) : [];
+
+    const lists = [
+        { title: 'Similar names', names: similar },
+        { title: 'Sibling name ideas', names: siblings },
+        { title: self.nakshatra ? `More ${self.nakshatra} names` : '', names: sameStar },
+    ].filter((l) => l.names.length > 0);
+    if (lists.length === 0) return null;
+
+    return (
+        <section aria-label="Related names" className="grid gap-8 md:grid-cols-3">
+            {lists.map((l) => (
+                <div key={l.title}>
+                    <h2 className="font-display text-2xl text-ink">{l.title}</h2>
+                    <ul className="mt-3 divide-y divide-mist overflow-hidden rounded-2xl border border-mist bg-white">
+                        {l.names.map((n) => (
+                            <li key={n.slug}>
+                                <Link href={nameHref(n.slug)} className="block px-4 py-3 hover:bg-marigold-50">
+                                    <span className="flex items-center gap-2">
+                                        <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${GENDER_DOT[n.gender] ?? 'bg-ink-faint'}`} />
+                                        <span className="font-display text-xl text-ink">{n.name}</span>
+                                        <span className="sr-only">, {n.gender}</span>
+                                    </span>
+                                    <span className="block truncate text-sm text-ink-soft">{n.meaning}</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </section>
+    );
+}
+
+function unique(list: NameIndexEntry[]): NameIndexEntry[] {
+    const seen = new Set<string>();
+    return list.filter((n) => (seen.has(n.slug) ? false : (seen.add(n.slug), true)));
+}

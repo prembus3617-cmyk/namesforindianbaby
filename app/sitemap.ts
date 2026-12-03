@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         page('/', 1, 'daily'),
         page('/names', 0.9, 'daily'),
         // Tool pages don't change with the name data, so they carry no lastModified
-        ...['/tools', ...TOOLS.map((t) => t.href)].map((path) => ({ url: `${SITE_URL}${path}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
+        ...['/tools', ...TOOLS.map((t) => t.href), '/rashi', '/heritage'].map((path) => ({ url: `${SITE_URL}${path}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
         ...GENDERS.map((gender) => browse({ gender }, 0.9)),
         ...RASHI_KEYS.map((rashi) => browse({ rashi }, 0.8)),
         ...NAKSHATRA_KEYS.map((nakshatra) => browse({ nakshatra }, 0.8)),

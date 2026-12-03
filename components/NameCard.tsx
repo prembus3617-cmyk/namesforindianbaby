@@ -5,6 +5,7 @@ import type { MouseEvent } from 'react';
 import { nameHref } from '@/lib/exploreUrls';
 import type { NameRecord } from '@/lib/nameRecord';
 import { GENDER_DOT } from '@/lib/genderStyle';
+import { numerologyFor } from '@/lib/numerology';
 import VedicBadges from './VedicBadges';
 
 interface Props {
@@ -24,6 +25,7 @@ export default function NameCard({ name, onOpen }: Props) {
         onOpen(name);
     }
 
+    const num = numerologyFor(name.name, name.numerology);
     return (
         <Link
             href={nameHref(name.slug)}
@@ -34,11 +36,20 @@ export default function NameCard({ name, onOpen }: Props) {
             <span className="flex items-center gap-2 text-sm text-ink-faint">
                 <span aria-hidden className={`h-2 w-2 rounded-full ${GENDER_DOT[name.gender] ?? 'bg-ink-faint'}`} />
                 {name.gender}, {name.origin.split('/')[0].trim()}
+                {name.newlyAdded && <span className="ml-auto rounded-full bg-marigold-100 px-2 py-0.5 text-xs font-bold text-marigold-800">Trending</span>}
             </span>
             <span className="mt-1.5 font-display text-[1.9rem] leading-tight text-ink">{name.name}</span>
+            {name.pronunciation && <span className="text-sm text-ink-faint">{name.pronunciation}</span>}
             <span className="mt-1 line-clamp-2 text-[0.95rem] leading-snug text-ink-soft">{name.meaning}</span>
             <span className="mt-auto border-t border-mist pt-3 group-hover:border-marigold-100">
-                <VedicBadges variant="inline" rashi={name.rashi} nakshatra={name.nakshatra} />
+                <span className="flex items-center justify-between gap-2">
+                    <VedicBadges variant="inline" rashi={name.rashi} nakshatra={name.nakshatra} className="min-w-0" />
+                    {num && (
+                        <span className="shrink-0 rounded-full bg-night-50 px-2 py-0.5 text-xs font-bold text-night-800" title={`Numerology ${num.number}, ruled by ${num.planet}`}>
+                            <span className="sr-only">Numerology </span>{num.number}
+                        </span>
+                    )}
+                </span>
             </span>
         </Link>
     );

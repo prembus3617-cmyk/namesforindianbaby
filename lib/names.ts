@@ -6,7 +6,8 @@
 import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 import namesJson from '@/data/names.json';
-import type { NameFilters } from '@/lib/exploreUrls';
+import { countExtraFilters, type NameFilters } from '@/lib/exploreUrls';
+import { facetsFor, isRegion, isReligion, isRoot, isTheme, type NameFacetValues } from '@/lib/nameFacets';
 import { connectToDatabase, hasDatabase } from '@/lib/mongodb';
 import { GENDERS, prepareNameRecord, type NameInput, type NameRecord } from '@/lib/nameRecord';
 import { normalizeNakshatra, normalizeRashi } from '@/lib/vedicAstrology';
@@ -37,7 +38,21 @@ export function parseNameFilters(params: RawParams): NameFilters {
     const gender = first(params.gender);
     const letter = first(params.letter);
     const page = Number(first(params.page));
+    const int = (v: string | undefined, min: number, max: number) => {
+        const n = Number(v);
+        return Number.isInteger(n) && n >= min && n <= max ? n : undefined;
+    };
+    const sound = first(params.sound)?.toLowerCase().replace(/[^a-z]/g, '').slice(0, 5);
     return {
+        num: int(first(params.num), 1, 9),
+        religion: isReligion(first(params.religion)) ? (first(params.religion) as NameFilters['religion']) : undefined,
+        region: isRegion(first(params.region)) ? (first(params.region) as NameFilters['region']) : undefined,
+        root: isRoot(first(params.root)) ? (first(params.root) as NameFilters['root']) : undefined,
+        theme: isTheme(first(params.theme)) ? (first(params.theme) as NameFilters['theme']) : undefined,
+        sound: sound || undefined,
+        minLen: int(first(params.minLen), 2, 15),
+        maxLen: int(first(params.maxLen), 2, 15),
+        sort: first(params.sort) === 'az' ? 'az' : undefined,
         q: first(params.q)?.slice(0, 60),
         gender: GENDERS.find((g) => g.toLowerCase() === gender?.toLowerCase()),
         rashi: normalizeRashi(first(params.rashi)) ?? undefined,
@@ -78,6 +93,16 @@ function clean<T extends Record<string, unknown>>(doc: T): NameRecord {
 
 async function findNamesUncached(filters: NameFilters, pageSize = PAGE_SIZE): Promise<NameResults> {
     const page = filters.page ?? 1;
+
+    // The extra filters work on the in-memory index, which has the derived region, religion, theme and numerology
+    if (countExtraFilters(filters) > 0) {
+        const hits = (await getNameIndex()).filter((n) => indexMatches(n, filters));
+        if (filters.sort === 'az') hits.sort((a, b) => a.name.localeCompare(b.name));
+        const pages = Math.max(1, Math.ceil(hits.length / pageSize));
+        const slice = hits.slice((page - 1) * pageSize, page * pageSize);
+        const items = (await Promise.all(slice.map((n) => getNameBySlug(n.slug)))).filter((r): r is NameRecord => !!r);
+        return { items, total: hits.length, page, pages };
+    }
 
     if (!hasDatabase()) {
         const all = jsonNames().filter((n) =>
@@ -245,3 +270,81 @@ export const getAllNamesLite = unstable_cache(getAllNamesLiteUncached, ['getAllN
     revalidate: CACHE_SECONDS,
     tags: [NAMES_CACHE_TAG],
 });
+
+// ------------------------------------------------------------------ index with derived facets
+
+/** One row per name with what the filters, related-name lists and facet counts need. */
+export interface NameIndexEntry extends NameFacetValues {
+    slug: string;
+    name: string;
+    gender: string;
+    meaning: string;
+    origin: string;
+    rank?: number;
+    rashi: string | null;
+    nakshatra: string | null;
+    letter: string;
+}
+
+type IndexSource = Pick<NameRecord, 'slug' | 'name' | 'gender' | 'meaning' | 'origin' | 'rank' | 'rashi' | 'nakshatra' | 'letter'
+    | 'vibe' | 'numerology' | 'regions' | 'religions' | 'newlyAdded'>;
+
+function toIndexEntry(n: IndexSource): NameIndexEntry {
+    return {
+        slug: n.slug, name: n.name, gender: n.gender, meaning: n.meaning, origin: n.origin,
+        ...(n.rank != null && { rank: n.rank }),
+        rashi: n.rashi ?? null, nakshatra: n.nakshatra ?? null, letter: n.letter,
+        ...facetsFor(n),
+    };
+}
+
+async function getNameIndexUncached(): Promise<NameIndexEntry[]> {
+    if (!hasDatabase()) return jsonNames().map(toIndexEntry);
+    await connectToDatabase();
+    const { NameModel } = await import('@/models/Name');
+    const fields = { slug: 1, name: 1, gender: 1, meaning: 1, origin: 1, rank: 1, rashi: 1, nakshatra: 1, letter: 1, vibe: 1,
+        numerology: 1, regions: 1, religions: 1, newlyAdded: 1, _id: 0 };
+    const docs = await NameModel.find({}, fields).lean();
+    return (docs as unknown as IndexSource[]).map(toIndexEntry)
+        .sort((a, b) => (a.rank ?? 9999) - (b.rank ?? 9999) || a.name.localeCompare(b.name));
+}
+
+/** Every name with its derived facets, most popular first. Cached for a day. */
+export const getNameIndex = unstable_cache(getNameIndexUncached, ['getNameIndex-v1'], {
+    revalidate: CACHE_SECONDS,
+    tags: [NAMES_CACHE_TAG],
+});
+
+export function indexMatches(n: NameIndexEntry, f: NameFilters): boolean {
+    const len = n.name.replace(/[^a-z]/gi, '').length;
+    return (!f.gender || n.gender === f.gender)
+        && (!f.rashi || n.rashi === f.rashi)
+        && (!f.nakshatra || n.nakshatra === f.nakshatra)
+        && (!f.letter || n.letter === f.letter)
+        && (!f.q || [n.name, n.meaning, n.origin].some((v) => v.toLowerCase().includes(f.q!.toLowerCase())))
+        && (!f.num || n.num === f.num)
+        && (!f.religion || n.religion === f.religion)
+        && (!f.region || n.region === f.region)
+        && (!f.root || n.root === f.root)
+        && (!f.theme || (f.theme === 'trending' ? n.trending : n.theme === f.theme))
+        && (!f.sound || n.name.toLowerCase().startsWith(f.sound))
+        && (!f.minLen || len >= f.minLen)
+        && (!f.maxLen || len <= f.maxLen);
+}
+
+/** How many names have each value of each filter, e.g. { 'num|2': 556, 'region|tamil': 321 }, for the filter menus. */
+export const getFacetCounts = unstable_cache(async (): Promise<Record<string, number>> => {
+    const counts: Record<string, number> = {};
+    const add = (k: string) => { counts[k] = (counts[k] ?? 0) + 1; };
+    for (const n of await getNameIndex()) {
+        if (n.num) add(`num|${n.num}`);
+        add(`region|${n.region}`);
+        add(`religion|${n.religion}`);
+        if (n.root) add(`root|${n.root}`);
+        add(`theme|${n.theme}`);
+        if (n.trending) add('theme|trending');
+        if (n.rashi) add(`rashi|${n.rashi}`);
+        if (n.nakshatra) add(`nakshatra|${n.nakshatra}`);
+    }
+    return counts;
+}, ['getFacetCounts-v1'], { revalidate: CACHE_SECONDS, tags: [NAMES_CACHE_TAG] });

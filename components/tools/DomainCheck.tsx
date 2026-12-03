@@ -19,7 +19,7 @@ const SOCIAL = [
     { site: 'Facebook', url: (h: string) => `https://www.facebook.com/${h}` },
 ];
 
-export default function DomainCheck() {
+export default function DomainCheck({ initialName = '' }: { initialName?: string }) {
     const [result, setResult] = useState<DomainResult | null>(null);
     const [pending, startTransition] = useTransition();
     const results = useRef<HTMLDivElement>(null);
@@ -28,6 +28,11 @@ export default function DomainCheck() {
     useEffect(() => {
         if (result) results.current?.scrollIntoView({ behavior: scrollBehaviour(), block: 'start' });
     }, [result]);
+
+    // Opened from a name's page: check that name right away
+    useEffect(() => {
+        if (initialName) startTransition(async () => setResult(await checkDomains(initialName)));
+    }, [initialName]);
 
     function onSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -45,6 +50,7 @@ export default function DomainCheck() {
                     required
                     maxLength={40}
                     autoComplete="off"
+                    defaultValue={initialName}
                     placeholder="e.g. Shivansh"
                     className="w-full flex-1 rounded-xl px-4 py-3 text-ink placeholder:text-ink-faint focus:outline-none"
                 />
