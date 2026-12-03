@@ -5,7 +5,12 @@ import { useEffect, useRef } from 'react';
 import { browsePath, nameHref } from '@/lib/exploreUrls';
 import type { NameRecord } from '@/lib/nameRecord';
 import { GENDER_DOT } from '@/lib/genderStyle';
+import FamilyMonogram from './FamilyMonogram';
+import ListenButton from './ListenButton';
+import NameFacts from './NameFacts';
+import ShortlistButton from './ShortlistButton';
 import VedicBadges from './VedicBadges';
+import WhatsAppShare from './WhatsAppShare';
 
 interface Props {
     name: NameRecord | null;
@@ -44,7 +49,7 @@ export default function NameDetailModal({ name, onClose }: Props) {
                     ref={closeRef}
                     type="button"
                     onClick={onClose}
-                    className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full z-10 text-2xl text-night-100 hover:bg-white/10"
+                    className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full text-2xl text-night-100 hover:bg-white/10"
                     aria-label="Close"
                 >
                     ×
@@ -56,11 +61,18 @@ export default function NameDetailModal({ name, onClose }: Props) {
                         {name.gender}, {name.origin}
                     </span>
                     <h2 id="name-modal-title" className="mt-2 font-display text-5xl leading-tight">{name.name}</h2>
-                    {name.pronunciation && <p className="mt-1 text-night-300">{name.pronunciation}</p>}
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                        {name.pronunciation && <p className="text-lg text-night-300">{name.pronunciation}</p>}
+                        <ListenButton name={name.name} />
+                    </div>
                 </div>
 
                 <div className="p-6 sm:p-8">
                 <p className="text-lg leading-relaxed text-ink">{name.meaning}</p>
+
+                <div className="mt-5">
+                    <NameFacts data={name} compact />
+                </div>
 
                 <section className="mt-6 border-t border-mist pt-5" aria-label="Rashi and Nakshatra">
                     <h3 className="mb-3 font-bold text-ink">Rashi and nakshatra</h3>
@@ -73,6 +85,10 @@ export default function NameDetailModal({ name, onClose }: Props) {
                     />
                 </section>
 
+                <div className="mt-6">
+                    <FamilyMonogram name={name.name} />
+                </div>
+
                 <div className="mt-6 flex flex-wrap gap-3 border-t border-mist pt-5">
                     <Link href={nameHref(name.slug)} className="rounded-xl bg-marigold-400 px-4 py-2 font-bold text-night-950 hover:bg-marigold-300">
                         Open full page
@@ -83,6 +99,12 @@ export default function NameDetailModal({ name, onClose }: Props) {
                         </Link>
                     )}
                 </div>
+                </div>
+
+                {/* Actions stay in reach at the bottom while the popup scrolls */}
+                <div className="sticky bottom-0 flex flex-wrap gap-2 border-t border-mist bg-white/95 px-6 py-3 backdrop-blur sm:px-8">
+                    <ShortlistButton data={name} />
+                    <WhatsAppShare name={name.name} meaning={name.meaning} slug={name.slug} />
                 </div>
             </div>
         </div>

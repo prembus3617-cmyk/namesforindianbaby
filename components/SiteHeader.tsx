@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SITE_NAME } from '@/lib/site';
+import ShortlistLink from './ShortlistLink';
 
 const NAV = [
     { href: '/names/boy', label: 'Boy names' },
@@ -34,6 +35,7 @@ export default function SiteHeader() {
                                 </Link>
                             </li>
                         ))}
+                        <li><ShortlistLink /></li>
                     </ul>
                 </nav>
             </div>

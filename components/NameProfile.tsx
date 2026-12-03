@@ -1,5 +1,10 @@
 import Link from 'next/link';
+import FamilyMonogram from '@/components/FamilyMonogram';
+import ListenButton from '@/components/ListenButton';
+import NameFacts from '@/components/NameFacts';
+import ShortlistButton from '@/components/ShortlistButton';
 import VedicBadges from '@/components/VedicBadges';
+import WhatsAppShare from '@/components/WhatsAppShare';
 import { browsePath } from '@/lib/exploreUrls';
 import { GENDER_DOT } from '@/lib/genderStyle';
 import type { NameRecord } from '@/lib/nameRecord';
@@ -23,8 +28,15 @@ export default function NameProfile({ data }: { data: NameRecord }) {
                         {data.gender} name, {data.origin}
                     </p>
                     <h1 className="mt-2 break-words font-display text-6xl leading-[1.05] sm:text-8xl">{data.name}</h1>
-                    {data.pronunciation && <p className="mt-3 text-lg text-night-300">{data.pronunciation}</p>}
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                        {data.pronunciation && <p className="text-lg text-night-300">{data.pronunciation}</p>}
+                        <ListenButton name={data.name} />
+                    </div>
                     <p className="mt-6 max-w-2xl text-xl leading-relaxed text-marigold-100 sm:text-2xl">{data.meaning}</p>
+                    <div className="mt-7 flex flex-wrap gap-2">
+                        <ShortlistButton data={data} tone="dark" />
+                        <WhatsAppShare name={data.name} meaning={data.meaning} slug={data.slug} />
+                    </div>
                 </div>
             </div>
 
@@ -64,22 +76,9 @@ export default function NameProfile({ data }: { data: NameRecord }) {
                     </div>
                 </section>
 
-                <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-mist bg-mist md:grid-cols-3">
-                    <div className="bg-white p-5">
-                        <dt className="text-sm text-ink-faint">Origin</dt>
-                        <dd className="mt-0.5 font-display text-xl text-ink">{data.origin}</dd>
-                    </div>
-                    <div className="bg-white p-5">
-                        <dt className="text-sm text-ink-faint">Starts with</dt>
-                        <dd className="mt-0.5 font-display text-xl text-ink">Letter {data.letter}</dd>
-                    </div>
-                    {data.rank != null && (
-                        <div className="bg-white p-5">
-                            <dt className="text-sm text-ink-faint">Popularity rank</dt>
-                            <dd className="mt-0.5 font-display text-xl text-ink">#{data.rank}</dd>
-                        </div>
-                    )}
-                </dl>
+                <NameFacts data={data} />
+
+                <FamilyMonogram name={data.name} />
             </div>
         </main>
     );
