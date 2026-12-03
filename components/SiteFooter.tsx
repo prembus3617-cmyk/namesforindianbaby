@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { browsePath } from '@/lib/exploreUrls';
 import { SITE_NAME } from '@/lib/site';
+import { TOOLS } from '@/lib/tools';
 import { RASHIS } from '@/lib/vedicAstrology';
 
 const linkClass = 'text-night-100/80 hover:text-marigold-300';
@@ -28,6 +29,12 @@ export default function SiteFooter() {
                         <li><Link href="/names/girl" className={linkClass}>Girl names</Link></li>
                         <li><Link href="/names/unisex" className={linkClass}>Unisex names</Link></li>
                         <li><Link href="/#a-z" className={linkClass}>Names A–Z</Link></li>
+                    </ul>
+                    <p className="mb-3 mt-6 font-bold text-white">Tools</p>
+                    <ul className="space-y-1.5">
+                        {TOOLS.map((t) => (
+                            <li key={t.href}><Link href={t.href} className={linkClass}>{t.title}</Link></li>
+                        ))}
                     </ul>
                 </nav>
 

@@ -1,0 +1,54 @@
+'use server';
+
+import { blendNames, openingSound, syllables } from '@/lib/blend';
+import { getAllNamesLite, type NameLite } from '@/lib/names';
+
+export type BlendCard = Pick<NameLite, 'slug' | 'name' | 'gender' | 'meaning'>;
+export interface BlendResult {
+    /** New blends; `real` is set when the blend is already a name on the site. */
+    blends: { text: string; real: BlendCard | null }[];
+    /** Real names on the site that carry a sound from each parent. */
+    related: BlendCard[];
+    error?: string;
+}
+
+const clean = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, 30) : '');
+const card = ({ slug, name, gender, meaning }: NameLite): BlendCard => ({ slug, name, gender, meaning });
+
+/**
+ * Blends two parents' names. Runs on the server (a POST), so the names never appear in a page address or analytics.
+ * Nothing is stored.
+ */
+export async function blendParents(input: { a: string; b: string; gender: string }): Promise<BlendResult> {
+    const a = clean(input.a);
+    const b = clean(input.b);
+    if (!/[a-z]{2}/i.test(a) || !/[a-z]{2}/i.test(b)) {
+        return { blends: [], related: [], error: 'Type both names in English letters, at least two letters each.' };
+    }
+    const gender = ['Boy', 'Girl'].includes(input.gender) ? input.gender : null;
+    const fits = (n: NameLite) => !gender || n.gender === gender || n.gender === 'Unisex';
+
+    const all = await getAllNamesLite();
+    const byName = new Map(all.map((n) => [n.name.toLowerCase(), n]));
+
+    const blends = blendNames(a, b).map((text) => {
+        const hit = byName.get(text.toLowerCase());
+        return { text, real: hit && fits(hit) ? card(hit) : null };
+    });
+
+    // Real names that start with one parent's opening sound and carry the other parent's sound somewhere after it
+    const openA = openingSound(a);
+    const openB = openingSound(b);
+    const lastA = syllables(a).at(-1) ?? '';
+    const lastB = syllables(b).at(-1) ?? '';
+    const blendSlugs = new Set(blends.map((x) => x.real?.slug).filter(Boolean));
+    const parents = new Set([a.toLowerCase(), b.toLowerCase()]);
+    const related = all.filter((n) => {
+        const s = n.name.toLowerCase();
+        if (!fits(n) || parents.has(s) || blendSlugs.has(n.slug)) return false;
+        return (s.startsWith(openA) && (s.slice(openA.length).includes(openB) || (lastB.length > 1 && s.endsWith(lastB))))
+            || (s.startsWith(openB) && (s.slice(openB.length).includes(openA) || (lastA.length > 1 && s.endsWith(lastA))));
+    }).slice(0, 12).map(card);
+
+    return { blends, related };
+}

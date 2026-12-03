@@ -214,3 +214,34 @@ async function getGenderFacetCountsUncached(): Promise<Record<string, number>> {
     }
     return counts;
 }
+
+/** The few fields the interactive tools need about every name. Small enough to hold all ~5,000 in memory. */
+export interface NameLite {
+    slug: string;
+    name: string;
+    gender: string;
+    meaning: string;
+    origin: string;
+    rank?: number;
+    nakshatra: string | null;
+}
+
+async function getAllNamesLiteUncached(): Promise<NameLite[]> {
+    const pick = (n: NameLite): NameLite => ({
+        slug: n.slug, name: n.name, gender: n.gender, meaning: n.meaning, origin: n.origin,
+        ...(n.rank != null && { rank: n.rank }), nakshatra: n.nakshatra ?? null,
+    });
+    if (!hasDatabase()) return jsonNames().map(pick);
+    await connectToDatabase();
+    const { NameModel } = await import('@/models/Name');
+    const docs = await NameModel.find({}, { slug: 1, name: 1, gender: 1, meaning: 1, origin: 1, rank: 1, nakshatra: 1, _id: 0 })
+        .sort({ name: 1 }).lean();
+    return (docs as unknown as NameLite[]).map(pick)
+        .sort((a, b) => (a.rank ?? 9999) - (b.rank ?? 9999) || a.name.localeCompare(b.name));
+}
+
+/** Every name, most popular first, for the Match, Blender and Idea Finder tools. Cached for a day. */
+export const getAllNamesLite = unstable_cache(getAllNamesLiteUncached, ['getAllNamesLite-v1'], {
+    revalidate: CACHE_SECONDS,
+    tags: [NAMES_CACHE_TAG],
+});

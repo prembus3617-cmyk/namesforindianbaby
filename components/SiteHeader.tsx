@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SITE_NAME } from '@/lib/site';
 import ShortlistLink from './ShortlistLink';
+import ToolsMenu from './tools/ToolsMenu';
 
 const NAV = [
     { href: '/names/boy', label: 'Boy names' },
@@ -15,7 +16,7 @@ const NAV = [
 export default function SiteHeader() {
     return (
         <header className="sticky top-0 z-40 border-b border-white/10 bg-night-900/95 text-white backdrop-blur">
-            <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 md:flex-row md:items-center md:justify-between">
+            <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
                 <Link href="/" className="flex items-center gap-2.5 rounded-lg" aria-label={`${SITE_NAME} – home`}>
                     <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-marigold-400 pt-1 font-display text-xl text-night-950">
                         न
@@ -23,7 +24,7 @@ export default function SiteHeader() {
                     <span className="font-display text-xl leading-none">{SITE_NAME}</span>
                 </Link>
 
-                <nav aria-label="Main" className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
+                <nav aria-label="Main" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:overflow-visible lg:px-0">
                     <ul className="flex gap-1 whitespace-nowrap text-[0.95rem]">
                         {NAV.map((item) => (
                             <li key={item.href}>
@@ -35,6 +36,7 @@ export default function SiteHeader() {
                                 </Link>
                             </li>
                         ))}
+                        <li><ToolsMenu /></li>
                         <li><ShortlistLink /></li>
                     </ul>
                 </nav>

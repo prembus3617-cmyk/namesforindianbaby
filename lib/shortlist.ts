@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useMemo } from 'react';
-import type { NameRecord } from './nameRecord';
 import { useStoredValue } from './useStoredValue';
 
 /** What the shortlist keeps about each saved name: enough to list it without asking the server. */
@@ -33,7 +32,7 @@ export function useShortlist() {
     const has = useCallback((slug: string) => items.some((i) => i.slug === slug), [items]);
     const remove = useCallback((slug: string) => save(items.filter((i) => i.slug !== slug)), [items, save]);
     const toggle = useCallback(
-        (n: Pick<NameRecord, 'slug' | 'name' | 'gender' | 'meaning'>) =>
+        (n: ShortlistItem) =>
             has(n.slug)
                 ? remove(n.slug)
                 : save([{ slug: n.slug, name: n.name, gender: n.gender, meaning: n.meaning }, ...items]),
