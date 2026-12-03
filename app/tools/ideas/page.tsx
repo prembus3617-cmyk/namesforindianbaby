@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import NameGrid from '@/components/NameGrid';
+import IdeaForm from '@/components/tools/IdeaForm';
 import ToolPage from '@/components/tools/ToolPage';
 import { IDEA_THEMES, THEME_PATTERNS, isIdeaTheme, ownWordPattern, type IdeaThemeKey } from '@/lib/ideaThemes';
 import type { NameRecord } from '@/lib/nameRecord';
@@ -60,14 +61,32 @@ export default async function IdeasPage({ searchParams }: { searchParams: Search
         <ToolPage
             wide
             title="Name Idea Finder"
-            intro="Pick the themes you love. We'll find names in our list whose meanings match, and you can narrow them to your baby's nakshatra."
+            intro="Tap the themes you love and names with matching meanings appear below. Narrow them to your baby's nakshatra if you know it."
         >
-            <form method="get" className="rounded-2xl border border-mist bg-white p-5 sm:p-6">
+            <IdeaForm className="rounded-2xl border border-mist bg-white p-5 sm:p-6" results={searched ? (
+                <section aria-labelledby="idea-results" className="mt-10">
+                    <h2 id="idea-results" className="font-display text-3xl text-ink">
+                        {total === 0 ? 'No names match yet' : `${total} ${total === 1 ? 'name matches' : 'names match'}`}
+                    </h2>
+                    <p className="mt-1 text-ink-soft">
+                        {total === 0
+                            ? 'Try more themes, a different word, or any nakshatra.'
+                            : total > MAX_RESULTS
+                                ? `Showing the best ${MAX_RESULTS}: names that match more of your themes come first.`
+                                : 'Names that match more of your themes come first.'}
+                    </p>
+                    {results.length > 0 && (
+                        <div className="mt-6">
+                            <NameGrid names={results} />
+                        </div>
+                    )}
+                </section>
+            ) : null}>
                 <fieldset>
                     <legend className="font-bold text-ink">Themes</legend>
                     <div className="mt-3 flex flex-wrap gap-2">
                         {IDEA_THEMES.map((t) => (
-                            <label key={t.key} className="cursor-pointer">
+                            <label key={t.key} title={t.hint} className="cursor-pointer">
                                 <input type="checkbox" name="t" value={t.key} defaultChecked={themes.includes(t.key)} aria-label={`${t.label}: ${t.hint}`} className="peer sr-only" />
                                 <span className={chip}>{t.label}</span>
                             </label>
@@ -99,29 +118,9 @@ export default async function IdeasPage({ searchParams }: { searchParams: Search
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                     <button type="submit" className="rounded-xl bg-marigold-400 px-6 py-3 font-bold text-night-950 hover:bg-marigold-300">Find names</button>
-                    {searched && <Link href="/tools/ideas" className="font-medium text-ink-soft underline">Start over</Link>}
+                    {searched && <Link href="/tools/ideas" data-reset className="font-medium text-ink-soft underline">Start over</Link>}
                 </div>
-            </form>
-
-            {searched && (
-                <section aria-labelledby="idea-results" className="mt-10">
-                    <h2 id="idea-results" className="font-display text-3xl text-ink">
-                        {total === 0 ? 'No names match yet' : `${total} ${total === 1 ? 'name matches' : 'names match'}`}
-                    </h2>
-                    <p className="mt-1 text-ink-soft">
-                        {total === 0
-                            ? 'Try more themes, a different word, or any nakshatra.'
-                            : total > MAX_RESULTS
-                                ? `Showing the best ${MAX_RESULTS}: names that match more of your themes come first.`
-                                : 'Names that match more of your themes come first.'}
-                    </p>
-                    {results.length > 0 && (
-                        <div className="mt-6">
-                            <NameGrid names={results} />
-                        </div>
-                    )}
-                </section>
-            )}
+            </IdeaForm>
         </ToolPage>
     );
 }

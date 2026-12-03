@@ -54,7 +54,7 @@ export default function ToolsMenu() {
                     <ChevronDown aria-hidden className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
                 </button>
                 {open && (
-                    <div id={menuId} className="absolute right-0 top-full z-50 mt-2 w-[22rem] rounded-2xl bg-white p-2 text-ink shadow-[0_20px_50px_-15px_rgb(21_19_46/0.5)] ring-1 ring-mist">
+                    <div id={menuId} className="absolute right-0 top-full z-50 mt-2 w-[22rem] whitespace-normal rounded-2xl bg-white p-2 text-ink shadow-[0_20px_50px_-15px_rgb(21_19_46/0.5)] ring-1 ring-mist">
                         <ul>
                             {TOOLS.map((t) => (
                                 <li key={t.href}>
@@ -68,6 +68,9 @@ export default function ToolsMenu() {
                                 </li>
                             ))}
                         </ul>
+                        <Link href="/tools" className="mt-1 block rounded-xl border-t border-mist px-3 py-2.5 text-center text-sm font-bold text-marigold-700 hover:bg-marigold-50">
+                            See all tools
+                        </Link>
                     </div>
                 )}
             </div>

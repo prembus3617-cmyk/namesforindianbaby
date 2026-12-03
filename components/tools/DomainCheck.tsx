@@ -1,8 +1,9 @@
 'use client';
 
 import { CircleCheck, CircleHelp, CircleX, ExternalLink } from 'lucide-react';
-import { useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { checkDomains, type DomainResult, type DomainStatus } from '@/app/tools/domain/actions';
+import { scrollBehaviour } from '@/lib/motion';
 
 const STATUS: Record<DomainStatus, { label: string; className: string; Icon: typeof CircleCheck }> = {
     available: { label: 'Available', className: 'text-[#1f8f4e]', Icon: CircleCheck },
@@ -21,6 +22,12 @@ const SOCIAL = [
 export default function DomainCheck() {
     const [result, setResult] = useState<DomainResult | null>(null);
     const [pending, startTransition] = useTransition();
+    const results = useRef<HTMLDivElement>(null);
+
+    // On phones the results start below the screen, so bring them into view when they arrive
+    useEffect(() => {
+        if (result) results.current?.scrollIntoView({ behavior: scrollBehaviour(), block: 'start' });
+    }, [result]);
 
     function onSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -49,7 +56,7 @@ export default function DomainCheck() {
             {result?.error && <p role="alert" className="mt-6 rounded-xl bg-kumkum-50 p-4 text-kumkum-700">{result.error}</p>}
 
             {result && !result.error && (
-                <div aria-live="polite" className="mt-8 grid gap-6 md:grid-cols-2">
+                <div ref={results} aria-live="polite" className="mt-8 grid scroll-mt-32 lg:scroll-mt-24 gap-6 md:grid-cols-2">
                     <section className="rounded-2xl border border-mist bg-white p-5 sm:p-6">
                         <h2 className="font-display text-2xl text-ink">Web addresses</h2>
                         <p className="mt-1 text-sm text-ink-faint">Checked just now with the official .com and .in registries.</p>

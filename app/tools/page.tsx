@@ -24,11 +24,12 @@ export default function ToolsPage() {
                 <ul className="grid gap-4 sm:grid-cols-2">
                     {TOOLS.map((t) => (
                         <li key={t.href}>
-                            <Link href={t.href} className="flex h-full items-start gap-4 rounded-2xl border border-mist bg-white p-6 hover:border-marigold-400 hover:bg-marigold-50/40">
+                            <Link href={t.href} className="group flex h-full items-start gap-4 rounded-2xl border border-mist bg-white p-6 hover:border-marigold-400 hover:bg-marigold-50/40">
                                 <ToolIcon name={t.icon} size="lg" />
-                                <span>
+                                <span className="flex h-full flex-col">
                                     <span className="block font-display text-2xl leading-tight text-ink">{t.title}</span>
-                                    <span className="mt-1 block text-ink-soft">{t.description}</span>
+                                    <span className="mt-1 block flex-1 text-ink-soft">{t.description}</span>
+                                    <span className="mt-4 inline-block self-start rounded-full bg-marigold-400 px-4 py-1.5 font-bold text-night-950 group-hover:bg-marigold-300">{t.cta}</span>
                                 </span>
                             </Link>
                         </li>

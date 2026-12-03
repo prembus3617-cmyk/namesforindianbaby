@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Check, Copy, Heart, X } from 'lucide-react';
+import { Check, Copy, Heart, Undo2, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { nameHref } from '@/lib/exploreUrls';
 import { GENDER_DOT } from '@/lib/genderStyle';
@@ -22,22 +22,40 @@ const SWIPE_DISTANCE = 110;
 
 /** The swipe game: one card at a time, then either "send to partner" or "your matches". */
 export default function MatchGame({ deck, gender, seed, partnerLikes }: Props) {
-    const [index, setIndex] = useState(0);
-    const [likes, setLikes] = useState<number[]>([]);
+    // One entry per card answered, in order, so the last answer can be undone
+    const [answers, setAnswers] = useState<boolean[]>([]);
     const [finished, setFinished] = useState(false);
     const [dx, setDx] = useState(0);
     const [dragging, setDragging] = useState(false);
+    const [leaving, setLeaving] = useState<'love' | 'skip' | null>(null);
     const drag = useRef<{ x: number; id: number } | null>(null);
+    const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+    const index = answers.length;
+    const likes = answers.flatMap((love, i) => (love ? [i] : []));
     const done = finished || index >= deck.length;
     const card = deck[index];
 
+    useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+
     const answer = useCallback((love: boolean) => {
-        if (index >= deck.length) return;
-        if (love) setLikes((l) => [...l, index]);
-        setIndex((i) => i + 1);
-        setDx(0);
-    }, [index, deck.length]);
+        if (index >= deck.length || leaving) return;
+        const commit = () => {
+            setAnswers((a) => [...a, love]);
+            setDx(0);
+            setLeaving(null);
+        };
+        // Slide the card off the side it was sent to, unless the visitor prefers less motion
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return commit();
+        setLeaving(love ? 'love' : 'skip');
+        setDx(love ? 600 : -600);
+        timer.current = setTimeout(commit, 200);
+    }, [index, deck.length, leaving]);
+
+    const undo = useCallback(() => {
+        if (leaving) return;
+        setAnswers((a) => a.slice(0, -1));
+    }, [leaving]);
 
     useEffect(() => {
         if (done) return;
@@ -45,10 +63,11 @@ export default function MatchGame({ deck, gender, seed, partnerLikes }: Props) {
             if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select')) return;
             if (e.key === 'ArrowRight') answer(true);
             if (e.key === 'ArrowLeft') answer(false);
+            if (e.key === 'Backspace') undo();
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [answer, done]);
+    }, [answer, undo, done]);
 
     if (done) {
         return partnerLikes
@@ -57,7 +76,7 @@ export default function MatchGame({ deck, gender, seed, partnerLikes }: Props) {
     }
 
     const tilt = Math.max(-12, Math.min(12, dx / 12));
-    const leaning = dx > 40 ? 'love' : dx < -40 ? 'skip' : null;
+    const leaning = leaning_(dx, leaving);
 
     return (
         <div className="mx-auto max-w-md">
@@ -70,57 +89,86 @@ export default function MatchGame({ deck, gender, seed, partnerLikes }: Props) {
             </div>
 
             {/* The card: drag it sideways, or use the buttons or arrow keys */}
-            <div
-                className="starfield relative mt-5 flex min-h-80 cursor-grab touch-pan-y select-none flex-col justify-end rounded-3xl p-7 text-white shadow-[0_20px_50px_-20px_rgb(21_19_46/0.6)] active:cursor-grabbing"
-                style={{ transform: `translateX(${dx}px) rotate(${tilt}deg)`, transition: dragging ? 'none' : 'transform 200ms ease-out' }}
-                onPointerDown={(e) => { drag.current = { x: e.clientX, id: e.pointerId }; setDragging(true); e.currentTarget.setPointerCapture(e.pointerId); }}
-                onPointerMove={(e) => { if (drag.current?.id === e.pointerId) setDx(e.clientX - drag.current.x); }}
-                onPointerUp={() => {
-                    drag.current = null;
-                    setDragging(false);
-                    if (Math.abs(dx) > SWIPE_DISTANCE) answer(dx > 0);
-                    else setDx(0);
-                }}
-                onPointerCancel={() => { drag.current = null; setDragging(false); setDx(0); }}
-            >
-                {leaning && (
-                    <span aria-hidden className={`absolute top-6 rounded-full px-4 py-1 font-bold ${leaning === 'love' ? 'right-6 bg-marigold-400 text-night-950' : 'left-6 bg-white/15 text-white'}`}>
-                        {leaning === 'love' ? 'Love it' : 'Not for us'}
+            <div className="mt-5 overflow-x-clip">
+                <div
+                    key={index}
+                    className="starfield relative flex min-h-80 cursor-grab touch-pan-y select-none flex-col justify-end rounded-3xl p-7 text-white shadow-[0_20px_50px_-20px_rgb(21_19_46/0.6)] active:cursor-grabbing"
+                    style={{ transform: `translateX(${dx}px) rotate(${tilt}deg)`, transition: dragging ? 'none' : leaving ? 'transform 200ms ease-in' : 'transform 200ms ease-out' }}
+                    onPointerDown={(e) => {
+                        if (leaving) return;
+                        drag.current = { x: e.clientX, id: e.pointerId };
+                        setDragging(true);
+                        e.currentTarget.setPointerCapture(e.pointerId);
+                    }}
+                    onPointerMove={(e) => { if (drag.current?.id === e.pointerId) setDx(e.clientX - drag.current.x); }}
+                    onPointerUp={() => {
+                        if (!drag.current) return;
+                        drag.current = null;
+                        setDragging(false);
+                        if (Math.abs(dx) > SWIPE_DISTANCE) answer(dx > 0);
+                        else setDx(0);
+                    }}
+                    onPointerCancel={() => { drag.current = null; setDragging(false); setDx(0); }}
+                >
+                    {leaning && (
+                        <span aria-hidden className={`absolute top-6 rounded-full px-4 py-1 font-bold ${leaning === 'love' ? 'right-6 bg-marigold-400 text-night-950' : 'left-6 bg-white/15 text-white'}`}>
+                            {leaning === 'love' ? 'Love it' : 'Not for us'}
+                        </span>
+                    )}
+                    <span className="flex items-center gap-2 text-night-100/80">
+                        <span aria-hidden className={`h-2 w-2 rounded-full ${GENDER_DOT[card.gender] ?? 'bg-night-300'}`} />
+                        {card.gender}, {card.origin}
                     </span>
-                )}
-                <span className="flex items-center gap-2 text-night-100/80">
-                    <span aria-hidden className={`h-2 w-2 rounded-full ${GENDER_DOT[card.gender] ?? 'bg-night-300'}`} />
-                    {card.gender}, {card.origin}
-                </span>
-                <h2 className="mt-1 break-words font-display text-5xl leading-tight sm:text-6xl">{card.name}</h2>
-                <p className="mt-2 text-lg text-marigold-100">{card.meaning}</p>
+                    <h2 className="mt-1 break-words font-display text-5xl leading-tight sm:text-6xl">{card.name}</h2>
+                    <p className="mt-2 text-lg text-marigold-100">{card.meaning}</p>
+                </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-center gap-5">
-                <button
-                    type="button"
-                    onClick={() => answer(false)}
-                    aria-label={`Not for us: ${card.name}`}
-                    className="flex h-16 w-16 items-center justify-center rounded-full border border-mist bg-white text-ink-soft hover:border-ink-faint hover:text-ink"
-                >
+            <div className="mt-6 grid grid-cols-3 items-end justify-items-center">
+                <RoundButton label="Undo" onClick={undo} disabled={index === 0} aria-label="Undo last answer" size="sm">
+                    <Undo2 aria-hidden className="h-5 w-5" />
+                </RoundButton>
+                <RoundButton label="Not for us" onClick={() => answer(false)} aria-label={`Not for us: ${card.name}`} size="md">
                     <X aria-hidden className="h-7 w-7" />
-                </button>
-                <button
-                    type="button"
-                    onClick={() => answer(true)}
-                    aria-label={`Love it: ${card.name}`}
-                    className="flex h-20 w-20 items-center justify-center rounded-full bg-marigold-400 text-night-950 shadow-[0_10px_30px_-10px_rgb(238_154_12/0.8)] hover:bg-marigold-300"
-                >
+                </RoundButton>
+                <RoundButton label="Love it" onClick={() => answer(true)} aria-label={`Love it: ${card.name}`} size="lg">
                     <Heart aria-hidden className="h-9 w-9" />
-                </button>
+                </RoundButton>
             </div>
-            <p className="mt-4 text-center text-sm text-ink-faint">
-                Tip: drag the card, or use the ← and → keys.
-                {index > 0 && (
-                    <> <button type="button" onClick={() => setFinished(true)} className="font-medium text-marigold-700 underline">Finish now</button></>
-                )}
+            <p className="mt-6 text-center text-sm text-ink-faint">
+                Drag the card, or use the ← and → keys.
             </p>
+            {index > 0 && (
+                <p className="mt-3 text-center">
+                    <button type="button" onClick={() => setFinished(true)} className="rounded-full border border-mist bg-white px-4 py-2 text-sm font-bold text-ink-soft hover:border-marigold-400 hover:text-ink">
+                        Finish with {likes.length} {likes.length === 1 ? 'pick' : 'picks'}
+                    </button>
+                </p>
+            )}
         </div>
+    );
+}
+
+function leaning_(dx: number, leaving: 'love' | 'skip' | null) {
+    if (leaving) return leaving;
+    return dx > 40 ? 'love' : dx < -40 ? 'skip' : null;
+}
+
+const ROUND = {
+    sm: 'h-12 w-12 border border-mist bg-white text-ink-soft hover:border-ink-faint hover:text-ink',
+    md: 'h-16 w-16 border border-mist bg-white text-ink-soft hover:border-ink-faint hover:text-ink',
+    lg: 'h-20 w-20 bg-marigold-400 text-night-950 shadow-[0_10px_30px_-10px_rgb(238_154_12/0.8)] hover:bg-marigold-300',
+};
+
+/** A round answer button with its name written underneath, so nobody has to guess what an icon means. */
+function RoundButton({ label, size, children, ...props }: { label: string; size: keyof typeof ROUND } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+    return (
+        <span className="flex flex-col items-center gap-2">
+            <button type="button" {...props} className={`flex items-center justify-center rounded-full disabled:opacity-40 ${ROUND[size]}`}>
+                {children}
+            </button>
+            <span aria-hidden className={`text-sm font-medium ${props.disabled ? 'text-ink-faint/60' : 'text-ink-soft'}`}>{label}</span>
+        </span>
     );
 }
 
