@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import NameGrid from '@/components/NameGrid';
+import { browsePath } from '@/lib/exploreUrls';
 import { findNames, getLetterCounts } from '@/lib/names';
 import { OG_BASE } from '@/lib/site';
 import { NAKSHATRAS, RASHIS, syllablesForRashi } from '@/lib/vedicAstrology';
@@ -10,13 +11,16 @@ export const metadata: Metadata = {
     openGraph: { ...OG_BASE, type: 'website', url: '/' },
 };
 
+// Rebuilt in the background at most once a day, so popular names and letter counts stay current
+export const revalidate = 86400;
+
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 const GENDER_LINKS = [
     { gender: 'Boy', label: 'Boy names', className: 'bg-sky-50 text-sky-800 ring-sky-200 hover:bg-sky-100' },
     { gender: 'Girl', label: 'Girl names', className: 'bg-rose-50 text-rose-800 ring-rose-200 hover:bg-rose-100' },
     { gender: 'Unisex', label: 'Unisex names', className: 'bg-violet-50 text-violet-800 ring-violet-200 hover:bg-violet-100' },
-];
+] as const;
 
 function SectionHeading({ id, title, children }: { id: string; title: string; children?: React.ReactNode }) {
     return (
@@ -64,7 +68,7 @@ export default async function Home() {
 
                     <div className="mt-5 flex flex-wrap gap-2">
                         {GENDER_LINKS.map((g) => (
-                            <Link key={g.gender} href={`/names?gender=${g.gender}`} className={`rounded-full px-4 py-1.5 text-sm font-medium ring-1 ${g.className}`}>
+                            <Link key={g.gender} href={browsePath({ gender: g.gender })!} className={`rounded-full px-4 py-1.5 text-sm font-medium ring-1 ${g.className}`}>
                                 {g.label}
                             </Link>
                         ))}
@@ -95,7 +99,7 @@ export default async function Home() {
                         {RASHIS.map((r) => (
                             <li key={r.key}>
                                 <Link
-                                    href={`/names?rashi=${r.key}`}
+                                    href={browsePath({ rashi: r.key })!}
                                     className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
                                 >
                                     <span className="flex items-baseline gap-2">
@@ -121,7 +125,7 @@ export default async function Home() {
                         {NAKSHATRAS.map((n) => (
                             <li key={n.key}>
                                 <Link
-                                    href={`/names?nakshatra=${encodeURIComponent(n.key)}`}
+                                    href={browsePath({ nakshatra: n.key })!}
                                     className="block rounded-xl border border-stone-200 bg-white px-3 py-2.5 hover:border-indigo-300 hover:bg-indigo-50"
                                 >
                                     <span className="block font-medium text-stone-800">{n.key}</span>
@@ -144,7 +148,7 @@ export default async function Home() {
                                 <li key={l}>
                                     {count > 0 ? (
                                         <Link
-                                            href={`/names?letter=${l}`}
+                                            href={browsePath({ letter: l })!}
                                             className="flex flex-col items-center rounded-xl border border-stone-200 bg-white py-2.5 hover:border-amber-300 hover:bg-amber-50"
                                             aria-label={`Names starting with ${l} (${count})`}
                                         >

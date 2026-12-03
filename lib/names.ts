@@ -3,21 +3,24 @@
  * data/names.json (prepared with the same rules), so the pages work before the database is set up.
  * Only import this from server components, route handlers or scripts.
  */
+import { unstable_cache } from 'next/cache';
+import { cache } from 'react';
 import namesJson from '@/data/names.json';
+import type { NameFilters } from '@/lib/exploreUrls';
 import { connectToDatabase, hasDatabase } from '@/lib/mongodb';
-import { GENDERS, prepareNameRecord, type Gender, type NameInput, type NameRecord } from '@/lib/nameRecord';
-import { normalizeNakshatra, normalizeRashi, type Nakshatra, type Rashi } from '@/lib/vedicAstrology';
+import { GENDERS, prepareNameRecord, type NameInput, type NameRecord } from '@/lib/nameRecord';
+import { normalizeNakshatra, normalizeRashi } from '@/lib/vedicAstrology';
+
+export type { NameFilters };
 
 export const PAGE_SIZE = 48;
 
-export interface NameFilters {
-    q?: string;
-    gender?: Gender;
-    rashi?: Rashi;
-    nakshatra?: Nakshatra;
-    letter?: string;
-    page?: number;
-}
+/**
+ * How long query results stay cached across requests (seconds). Pages are also cached by the routes themselves, so a
+ * name edited in MongoDB appears within a day; call revalidateTag(NAMES_CACHE_TAG) to show it sooner.
+ */
+const CACHE_SECONDS = 86400;
+export const NAMES_CACHE_TAG = 'names';
 
 export interface NameResults {
     items: NameRecord[];
@@ -73,7 +76,7 @@ function clean<T extends Record<string, unknown>>(doc: T): NameRecord {
 
 // ------------------------------------------------------------------ public API
 
-export async function findNames(filters: NameFilters, pageSize = PAGE_SIZE): Promise<NameResults> {
+async function findNamesUncached(filters: NameFilters, pageSize = PAGE_SIZE): Promise<NameResults> {
     const page = filters.page ?? 1;
 
     if (!hasDatabase()) {
@@ -114,7 +117,7 @@ export async function findNames(filters: NameFilters, pageSize = PAGE_SIZE): Pro
     return { items: (docs as unknown[]).map((d) => clean(d as Record<string, unknown>)), total, page, pages: Math.max(1, Math.ceil(total / pageSize)) };
 }
 
-export async function getNameBySlug(slug: string): Promise<NameRecord | null> {
+async function getNameBySlugUncached(slug: string): Promise<NameRecord | null> {
     const s = String(slug).toLowerCase();
     if (!hasDatabase()) return jsonNames().find((n) => n.slug === s) ?? null;
     await connectToDatabase();
@@ -122,6 +125,20 @@ export async function getNameBySlug(slug: string): Promise<NameRecord | null> {
     const doc = await NameModel.findOne({ slug: s }).lean();
     return doc ? clean(doc as unknown as Record<string, unknown>) : null;
 }
+
+/** One page of names matching the filters. Cached across requests for a day (the cache key includes the filters). */
+export const findNames = unstable_cache(findNamesUncached, ['findNames-v1'], {
+    revalidate: CACHE_SECONDS,
+    tags: [NAMES_CACHE_TAG],
+});
+
+/**
+ * One name by its slug. Cached across requests, and React's cache() makes the page and its generateMetadata share a
+ * single lookup within one render.
+ */
+export const getNameBySlug = cache(
+    unstable_cache(getNameBySlugUncached, ['getNameBySlug-v1'], { revalidate: CACHE_SECONDS, tags: [NAMES_CACHE_TAG] }),
+);
 
 export interface NameSitemapEntry {
     slug: string;
@@ -145,7 +162,12 @@ export async function getNameSitemapEntries(): Promise<NameSitemapEntry[]> {
 }
 
 /** How many names start with each letter (only letters that have names), e.g. { A: 512, B: 140, ... }. */
-export async function getLetterCounts(): Promise<Record<string, number>> {
+export const getLetterCounts = unstable_cache(getLetterCountsUncached, ['getLetterCounts-v1'], {
+    revalidate: CACHE_SECONDS,
+    tags: [NAMES_CACHE_TAG],
+});
+
+async function getLetterCountsUncached(): Promise<Record<string, number>> {
     const counts: Record<string, number> = {};
     if (!hasDatabase()) {
         for (const n of jsonNames()) counts[n.letter] = (counts[n.letter] ?? 0) + 1;
@@ -156,4 +178,39 @@ export async function getLetterCounts(): Promise<Record<string, number>> {
         for (const r of rows) counts[r._id] = r.n;
     }
     return Object.fromEntries(Object.entries(counts).filter(([l]) => /^[A-Z]$/.test(l)).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+/** Name counts for each gender combined with a letter, rashi or nakshatra, keyed like "Boy|letter|A". */
+export const getGenderFacetCounts = unstable_cache(getGenderFacetCountsUncached, ['getGenderFacetCounts-v1'], {
+    revalidate: CACHE_SECONDS,
+    tags: [NAMES_CACHE_TAG],
+});
+
+async function getGenderFacetCountsUncached(): Promise<Record<string, number>> {
+    const counts: Record<string, number> = {};
+    const add = (key: string, n = 1) => { counts[key] = (counts[key] ?? 0) + n; };
+    if (!hasDatabase()) {
+        for (const n of jsonNames()) {
+            add(`${n.gender}|letter|${n.letter}`);
+            if (n.rashi) add(`${n.gender}|rashi|${n.rashi}`);
+            if (n.nakshatra) add(`${n.gender}|nakshatra|${n.nakshatra}`);
+        }
+        return counts;
+    }
+    await connectToDatabase();
+    const { NameModel } = await import('@/models/Name');
+    type Row = { _id: { gender: string; v: string | null }; n: number };
+    const [facets] = await NameModel.aggregate<{ letter: Row[]; rashi: Row[]; nakshatra: Row[] }>([
+        {
+            $facet: {
+                letter: [{ $group: { _id: { gender: '$gender', v: '$letter' }, n: { $sum: 1 } } }],
+                rashi: [{ $group: { _id: { gender: '$gender', v: '$rashi' }, n: { $sum: 1 } } }],
+                nakshatra: [{ $group: { _id: { gender: '$gender', v: '$nakshatra' }, n: { $sum: 1 } } }],
+            },
+        },
+    ]);
+    for (const kind of ['letter', 'rashi', 'nakshatra'] as const) {
+        for (const r of facets?.[kind] ?? []) if (r._id.v) add(`${r._id.gender}|${kind}|${r._id.v}`, r.n);
+    }
+    return counts;
 }

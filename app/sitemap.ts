@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
-import { getLetterCounts, getNameSitemapEntries } from '@/lib/names';
+import { browsePath, nameHref, type NameFilters } from '@/lib/exploreUrls';
+import { GENDERS } from '@/lib/nameRecord';
+import { getGenderFacetCounts, getLetterCounts, getNameSitemapEntries } from '@/lib/names';
 import { SITE_URL } from '@/lib/site';
 import { NAKSHATRA_KEYS, RASHI_KEYS } from '@/lib/vedicAstrology';
 
@@ -7,36 +9,50 @@ import { NAKSHATRA_KEYS, RASHI_KEYS } from '@/lib/vedicAstrology';
 export const revalidate = 86400;
 
 /**
- * Home, the Explore pages for each gender / rashi / nakshatra / letter, and every name page.
- * ~5,000 URLs today; one sitemap holds up to 50,000, so split it with generateSitemaps() only past that.
+ * Home, every clean browse page (gender, rashi, nakshatra, letter, and each gender combined with those) and every
+ * name page. Only page 1 of each browse page is listed; Google follows the "Next" links from there. Combinations with
+ * no names are left out. ~5,200 URLs today; one sitemap holds up to 50,000, so split it with generateSitemaps() only
+ * past that.
  *
- * lastModified is a real date, never "now": each name uses its own updatedAt from MongoDB, and listing pages use the
+ * lastModified is a real date, never "now": each name uses its own updatedAt from MongoDB, and browse pages use the
  * newest name's date (they change when any name does). Google ignores lastmod values that change on every fetch,
  * so when no real date is known (the JSON fallback has none) the field is left out instead.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const [names, letterCounts] = await Promise.all([getNameSitemapEntries(), getLetterCounts()]);
+    const [names, letterCounts, genderCounts] = await Promise.all([
+        getNameSitemapEntries(),
+        getLetterCounts(),
+        getGenderFacetCounts(),
+    ]);
 
     const newest = names.reduce<Date | undefined>(
         (max, n) => (n.updatedAt && (!max || n.updatedAt > max) ? n.updatedAt : max),
         undefined,
     );
-    const listing = (path: string, priority: number, changeFrequency: 'daily' | 'weekly' = 'weekly') => ({
+    const page = (path: string, priority: number, changeFrequency: 'daily' | 'weekly' = 'weekly') => ({
         url: `${SITE_URL}${path}`,
         ...(newest && { lastModified: newest }),
         changeFrequency,
         priority,
     });
+    const browse = (f: NameFilters, priority: number) => page(browsePath(f)!, priority);
+    const has = (gender: string, kind: string, value: string) => (genderCounts[`${gender}|${kind}|${value}`] ?? 0) > 0;
+    const letters = Object.keys(letterCounts);
 
     return [
-        listing('/', 1, 'daily'),
-        listing('/names', 0.9, 'daily'),
-        ...['Boy', 'Girl', 'Unisex'].map((g) => listing(`/names?gender=${g}`, 0.9)),
-        ...RASHI_KEYS.map((r) => listing(`/names?rashi=${r}`, 0.8)),
-        ...NAKSHATRA_KEYS.map((n) => listing(`/names?nakshatra=${encodeURIComponent(n)}`, 0.8)),
-        ...Object.keys(letterCounts).map((l) => listing(`/names?letter=${l}`, 0.7)),
+        page('/', 1, 'daily'),
+        page('/names', 0.9, 'daily'),
+        ...GENDERS.map((gender) => browse({ gender }, 0.9)),
+        ...RASHI_KEYS.map((rashi) => browse({ rashi }, 0.8)),
+        ...NAKSHATRA_KEYS.map((nakshatra) => browse({ nakshatra }, 0.8)),
+        ...letters.map((letter) => browse({ letter }, 0.8)),
+        ...GENDERS.flatMap((gender) => [
+            ...letters.filter((l) => has(gender, 'letter', l)).map((letter) => browse({ gender, letter }, 0.7)),
+            ...RASHI_KEYS.filter((r) => has(gender, 'rashi', r)).map((rashi) => browse({ gender, rashi }, 0.7)),
+            ...NAKSHATRA_KEYS.filter((n) => has(gender, 'nakshatra', n)).map((nakshatra) => browse({ gender, nakshatra }, 0.7)),
+        ]),
         ...names.map((n) => ({
-            url: `${SITE_URL}/names/${n.slug}`,
+            url: `${SITE_URL}${nameHref(n.slug)}`,
             ...(n.updatedAt && { lastModified: n.updatedAt }),
             changeFrequency: 'monthly' as const,
             priority: 0.6,

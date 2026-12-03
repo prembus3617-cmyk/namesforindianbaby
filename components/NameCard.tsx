@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import type { MouseEvent } from 'react';
+import { nameHref } from '@/lib/exploreUrls';
 import type { NameRecord } from '@/lib/nameRecord';
 import VedicBadges from './VedicBadges';
 
@@ -24,7 +25,7 @@ export default function NameCard({ name, onOpen }: Props) {
 
     return (
         <Link
-            href={`/names/${name.slug}`}
+            href={nameHref(name.slug)}
             onClick={handleClick}
             prefetch={false}
             className="group flex h-full w-full flex-col rounded-2xl border border-stone-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"

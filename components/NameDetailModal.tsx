@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
+import { browsePath, nameHref } from '@/lib/exploreUrls';
 import type { NameRecord } from '@/lib/nameRecord';
 import VedicBadges from './VedicBadges';
 
@@ -68,11 +69,11 @@ export default function NameDetailModal({ name, onClose }: Props) {
                 </section>
 
                 <div className="mt-6 flex flex-wrap gap-3 border-t border-stone-200 pt-5 text-sm">
-                    <Link href={`/names/${name.slug}`} className="rounded-xl bg-amber-600 px-4 py-2 font-medium text-white hover:bg-amber-700">
+                    <Link href={nameHref(name.slug)} className="rounded-xl bg-amber-600 px-4 py-2 font-medium text-white hover:bg-amber-700">
                         Open full page
                     </Link>
                     {name.rashi && (
-                        <Link href={`/names?rashi=${name.rashi}`} onClick={onClose} className="rounded-xl bg-amber-100 px-4 py-2 font-medium text-amber-800 hover:bg-amber-200">
+                        <Link href={browsePath({ rashi: name.rashi })!} onClick={onClose} className="rounded-xl bg-amber-100 px-4 py-2 font-medium text-amber-800 hover:bg-amber-200">
                             More {name.rashi} names
                         </Link>
                     )}

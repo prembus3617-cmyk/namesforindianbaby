@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { browsePath } from '@/lib/exploreUrls';
 import { SITE_NAME } from '@/lib/site';
 import { RASHIS } from '@/lib/vedicAstrology';
 
@@ -20,9 +21,9 @@ export default function SiteFooter() {
                     <p className="mb-2 font-semibold text-stone-800">Browse</p>
                     <ul className="space-y-1.5">
                         <li><Link href="/names" className={linkClass}>All names</Link></li>
-                        <li><Link href="/names?gender=Boy" className={linkClass}>Boy names</Link></li>
-                        <li><Link href="/names?gender=Girl" className={linkClass}>Girl names</Link></li>
-                        <li><Link href="/names?gender=Unisex" className={linkClass}>Unisex names</Link></li>
+                        <li><Link href="/names/boy" className={linkClass}>Boy names</Link></li>
+                        <li><Link href="/names/girl" className={linkClass}>Girl names</Link></li>
+                        <li><Link href="/names/unisex" className={linkClass}>Unisex names</Link></li>
                         <li><Link href="/#a-z" className={linkClass}>Names A–Z</Link></li>
                     </ul>
                 </nav>
@@ -32,7 +33,7 @@ export default function SiteFooter() {
                     <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3">
                         {RASHIS.map((r) => (
                             <li key={r.key}>
-                                <Link href={`/names?rashi=${r.key}`} className={linkClass}>
+                                <Link href={browsePath({ rashi: r.key })!} className={linkClass}>
                                     {r.key} <span className="text-stone-400">({r.english})</span>
                                 </Link>
                             </li>
