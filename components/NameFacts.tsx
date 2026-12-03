@@ -25,8 +25,13 @@ export default function NameFacts({ data, compact = false }: { data: NameRecord;
     if (!compact) facts.push({ label: 'Starts with', value: `Letter ${data.letter}` });
     if (facts.length === 0) return null;
 
+    // One column per fact, so a name without a popularity rank doesn't leave an empty grey cell
+    const cols = compact
+        ? (facts.length === 1 ? 'grid-cols-1' : 'grid-cols-2')
+        : (facts.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2 md:grid-cols-4');
+
     return (
-        <dl className={`grid gap-px overflow-hidden rounded-2xl border border-mist bg-mist ${compact ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-4'}`}>
+        <dl className={`grid gap-px overflow-hidden rounded-2xl border border-mist bg-mist ${cols}`}>
             {facts.map((f) => (
                 <div key={f.label} className={`bg-white ${compact ? 'px-4 py-3' : 'p-5'}`}>
                     <dt className="text-sm text-ink-faint">{f.label}</dt>
