@@ -25,11 +25,14 @@ export default function FamilyMonogram({ name, bare = false }: { name: string; b
 
     return (
         <section aria-labelledby={bare ? undefined : `${id}-title`} aria-label={bare ? 'Family monogram' : undefined} className={bare ? '' : 'rounded-2xl bg-marigold-50 p-5 ring-1 ring-marigold-100 sm:p-6'}>
-            <div className="flex items-start justify-between gap-4">
-                <div>
-                    {!bare && <h3 id={`${id}-title`} className="font-bold text-ink">Family monogram</h3>}
-                    <p className="mt-0.5 text-sm text-ink-soft">See how {name}&apos;s initials look with your family&apos;s.</p>
-                </div>
+            <div className={`flex items-start gap-4 ${bare ? 'justify-center' : 'justify-between'}`}>
+                {/* In the popup the accordion row already gives the title and this hint */}
+                {!bare && (
+                    <div>
+                        <h3 id={`${id}-title`} className="font-bold text-ink">Family monogram</h3>
+                        <p className="mt-0.5 text-sm text-ink-soft">See how {name}&apos;s initials look with your family&apos;s.</p>
+                    </div>
+                )}
                 {/* The seal: the initials as they would be engraved or embroidered */}
                 <div
                     aria-live="polite"
