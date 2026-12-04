@@ -10,7 +10,6 @@ import { getNakshatraInfo, getRashiInfo, syllablesForRashi } from '@/lib/vedicAs
 import Accordion from './Accordion';
 import FamilyMonogram from './FamilyMonogram';
 import ListenButton from './ListenButton';
-import NakshatraCheck from './NakshatraCheck';
 import ShortlistButton from './ShortlistButton';
 import DomainCheck from './tools/DomainCheck';
 import WhatsAppShare from './WhatsAppShare';
@@ -21,9 +20,9 @@ interface Props {
 }
 
 /** One cell of the quick facts grid. */
-function Fact({ label, children, note }: { label: string; children: React.ReactNode; note?: React.ReactNode }) {
+function Fact({ label, children, note, wide = false }: { label: string; children: React.ReactNode; note?: React.ReactNode; wide?: boolean }) {
     return (
-        <div className="bg-white px-3.5 py-3">
+        <div className={`bg-white px-3.5 py-3 ${wide ? 'col-span-2' : ''}`}>
             <dt className="text-xs font-medium uppercase tracking-wide text-ink-faint">{label}</dt>
             <dd className="mt-0.5 font-display text-lg leading-tight text-ink">{children}</dd>
             {note && <dd className="mt-0.5 text-xs text-ink-faint">{note}</dd>}
@@ -32,9 +31,9 @@ function Fact({ label, children, note }: { label: string; children: React.ReactN
 }
 
 /**
- * Accessible detail popup, kept short for phones: name with its Listen button and meaning, a 2×2 grid of
- * rashi / nakshatra / numerology / lucky syllables (each shown once), the interactive tools folded into
- * accordions, and shortlist + share pinned at the bottom.
+ * Accessible detail popup, kept short for phones: name with its Listen button and meaning, a facts grid of
+ * rashi / numerology / lucky syllables, the best suited nakshatra as badges (each detail shown once), the
+ * other tools folded into accordions, and shortlist + share pinned at the bottom.
  * Escape or the backdrop closes it, focus moves into it, the page behind doesn't scroll.
  */
 export default function NameDetailModal({ name, onClose }: Props) {
@@ -58,7 +57,7 @@ export default function NameDetailModal({ name, onClose }: Props) {
     const rashi = name.rashi ? getRashiInfo(name.rashi) : null;
     const padaSyllable = name.nakshatra && name.pada ? getNakshatraInfo(name.nakshatra).padas[name.pada - 1]?.syllable : null;
     const num = numerologyFor(name.name, name.numerology);
-    const hasFacts = Boolean(rashi || name.nakshatra || num);
+    const hasFacts = Boolean(rashi || num);
 
     return (
         <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="presentation">
@@ -100,13 +99,10 @@ export default function NameDetailModal({ name, onClose }: Props) {
                                 <Fact label="Rashi" note={rashi?.english}>
                                     {rashi ? <><span aria-hidden className="text-marigold-600">{rashi.symbol}</span> {rashi.key}</> : '–'}
                                 </Fact>
-                                <Fact label="Nakshatra" note={name.pada ? `Pada ${name.pada}` : undefined}>
-                                    {name.nakshatra ?? '–'}
-                                </Fact>
                                 <Fact label="Numerology" note={num ? `Ruled by ${num.planet}` : undefined}>
                                     {num ? num.number : '–'}
                                 </Fact>
-                                <Fact label="Lucky syllables" note={name.startingSyllable ? <>Starts with “{name.startingSyllable}”</> : undefined}>
+                                <Fact label={rashi ? `Lucky syllables for ${rashi.key}` : 'Lucky syllables'} wide>
                                     {rashi ? (
                                         <span className="flex flex-wrap gap-x-1.5 font-sans text-sm leading-6">
                                             {syllablesForRashi(rashi.key).map((s, i) => (
@@ -126,9 +122,33 @@ export default function NameDetailModal({ name, onClose }: Props) {
 
                     {/* Tools, folded away until tapped */}
                     <div className="mt-4 border-t border-mist">
-                        <Accordion title="Check your baby's birth nakshatra" hint="Does this name suit the birth star?">
-                            <NakshatraCheck name={name.name} nakshatra={name.nakshatra} rashi={name.rashi} bare />
-                        </Accordion>
+                        {/* Read-only: the star this name's first syllable belongs to, worked out from the chart */}
+                        <section aria-labelledby="best-nakshatra" className="border-b border-mist py-3.5">
+                            <h3 id="best-nakshatra" className="font-bold text-ink">Best suited birth nakshatras</h3>
+                            {name.nakshatra ? (
+                                <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+                                    <li className="inline-flex items-center gap-1.5 rounded-full bg-night-900 px-3 py-1 font-medium text-white">
+                                        <span aria-hidden className="text-marigold-300">✦</span>
+                                        {name.nakshatra}{name.pada ? <span className="text-night-100/80">· Pada {name.pada}</span> : null}
+                                    </li>
+                                    {name.startingSyllable && (
+                                        <li className="inline-flex items-center rounded-full bg-marigold-50 px-3 py-1 text-marigold-800 ring-1 ring-marigold-100">
+                                            Starts with “{name.startingSyllable}”
+                                        </li>
+                                    )}
+                                </ul>
+                            ) : (
+                                <p className="mt-1 text-sm text-ink-soft">This name&apos;s first sound isn&apos;t in the traditional naming chart.</p>
+                            )}
+                            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+                                <Link href="/#nakshatra" onClick={onClose} className="text-marigold-700 underline-offset-4 hover:underline">
+                                    Browse names by Nakshatra →
+                                </Link>
+                                <Link href="/tools/nakshatra" onClick={onClose} className="text-marigold-700 underline-offset-4 hover:underline">
+                                    Find Nakshatra from birth date &amp; time →
+                                </Link>
+                            </p>
+                        </section>
                         <Accordion title="Family monogram" hint={`${name.name}'s initials with your family's`}>
                             <FamilyMonogram name={name.name} bare />
                         </Accordion>

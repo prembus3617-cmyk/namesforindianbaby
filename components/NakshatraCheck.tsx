@@ -12,7 +12,7 @@ import {
  * "Does this name suit my baby's birth star?" Pick the nakshatra from the baby's birth chart and see whether the
  * name's first syllable matches it, matches only its rashi, or doesn't match.
  */
-export default function NakshatraCheck({ name, nakshatra, rashi, bare = false }: { name: string; nakshatra: Nakshatra | null; rashi: Rashi | null; bare?: boolean }) {
+export default function NakshatraCheck({ name, nakshatra, rashi }: { name: string; nakshatra: Nakshatra | null; rashi: Rashi | null }) {
     const [birth, setBirth] = useState<Nakshatra | null>(null);
     const id = useId();
 
@@ -25,13 +25,13 @@ export default function NakshatraCheck({ name, nakshatra, rashi, bare = false }:
     const tones = { good: 'bg-[#e8f5ec] text-[#1a6b3c] ring-[#bfe3cb]', ok: 'bg-marigold-50 text-marigold-800 ring-marigold-100', no: 'bg-kumkum-50 text-kumkum-700 ring-kumkum-500/25' };
 
     return (
-        <div className={bare ? '' : 'rounded-2xl border border-mist bg-white p-4 sm:p-5'}>
-            <label htmlFor={id} className={bare ? 'sr-only' : 'font-bold text-ink'}>Check against your baby&apos;s birth nakshatra</label>
+        <div className="rounded-2xl border border-mist bg-white p-4 sm:p-5">
+            <label htmlFor={id} className="font-bold text-ink">Check against your baby&apos;s birth nakshatra</label>
             <select
                 id={id}
                 value={birth ?? ''}
                 onChange={(e) => setBirth(normalizeNakshatra(e.target.value))}
-                className={`${bare ? '' : 'mt-2 '}w-full rounded-xl border border-mist bg-white px-3 py-2.5 text-ink focus:border-marigold-400 focus:outline-none focus:ring-2 focus:ring-marigold-300`}
+                className="mt-2 w-full rounded-xl border border-mist bg-white px-3 py-2.5 text-ink focus:border-marigold-400 focus:outline-none focus:ring-2 focus:ring-marigold-300"
             >
                 <option value="">Choose the birth nakshatra</option>
                 {NAKSHATRA_KEYS.map((n) => <option key={n} value={n}>{n} ({rashisForNakshatra(n).join(' / ')})</option>)}
