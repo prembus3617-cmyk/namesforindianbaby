@@ -60,7 +60,13 @@ export default function SiteFooter() {
                         Rashi and nakshatra are matched from each name&apos;s first syllable using the traditional naming chart,
                         not from a birth chart. For a naming ceremony, confirm with your family priest or astrologer.
                     </p>
-                    <p className="mt-2">© {new Date().getFullYear()} {SITE_NAME}</p>
+                    <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                        <span>© {new Date().getFullYear()} {SITE_NAME}</span>
+                        <Link href="/about" className={linkClass}>About</Link>
+                        <Link href="/contact" className={linkClass}>Contact</Link>
+                        <Link href="/privacy-policy" className={linkClass}>Privacy policy</Link>
+                        <Link href="/disclaimer" className={linkClass}>Disclaimer</Link>
+                    </p>
                 </div>
             </div>
         </footer>
