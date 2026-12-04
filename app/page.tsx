@@ -109,7 +109,7 @@ export default async function Home() {
                         </form>
 
                         <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
-                            <span className="mr-1 text-night-100/70">Or browse</span>
+                            <span className="w-full text-night-100/70 sm:mr-1 sm:w-auto">Or browse</span>
                             {GENDER_LINKS.map((g) => (
                                 <Link
                                     key={g.gender}
@@ -119,11 +119,16 @@ export default async function Home() {
                                     {g.label}
                                 </Link>
                             ))}
+                        </div>
+
+                        {/* Own row, so the four faiths stay together instead of one wrapping alone onto a new line */}
+                        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+                            <span className="w-full text-night-100/70 sm:mr-1 sm:w-auto">By faith</span>
                             {RELIGION_LINKS.map((r) => (
                                 <Link
                                     key={r.religion}
                                     href={exploreHref({ religion: r.religion })}
-                                    className="rounded-full border border-white/25 px-4 py-1.5 font-medium text-white hover:border-marigold-300 hover:text-marigold-300"
+                                    className="rounded-full border border-white/25 px-3.5 py-1.5 font-medium text-white hover:border-marigold-300 hover:text-marigold-300 sm:px-4"
                                 >
                                     {r.label}
                                 </Link>
@@ -131,7 +136,7 @@ export default async function Home() {
                         </div>
 
                         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                            <span className="mr-1 text-night-100/70">Or try</span>
+                            <span className="w-full text-night-100/70 sm:mr-1 sm:w-auto">Or try</span>
                             {HERO_TOOLS.map((t) => (
                                 <Link
                                     key={t.href}
