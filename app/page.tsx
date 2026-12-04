@@ -235,15 +235,15 @@ export default async function Home() {
                 <SectionHeading id="a-z" title="Names A–Z">
                     Browse every name by its first letter.
                 </SectionHeading>
-                <ul className="grid grid-cols-4 gap-px overflow-hidden rounded-[28px] bg-black/[0.06] shadow-[var(--shadow-card)] sm:grid-cols-7 lg:grid-cols-13">
+                <ul className="grid grid-cols-4 gap-2 sm:grid-cols-7 lg:grid-cols-13">
                     {ALPHABET.map((l) => {
                         const count = letterCounts[l] ?? 0;
                         return (
-                            <li key={l} className="bg-white">
+                            <li key={l} className={count > 0 ? 'rounded-2xl bg-white shadow-[var(--shadow-card)]' : 'rounded-2xl'}>
                                 {count > 0 ? (
                                     <Link
                                         href={browsePath({ letter: l })!}
-                                        className="group flex flex-col items-center py-3 hover:bg-night-900"
+                                        className="press group flex flex-col items-center rounded-2xl py-3 hover:bg-night-900"
                                         aria-label={`Names starting with ${l} (${count})`}
                                     >
                                         <span className="font-display text-3xl leading-none text-ink group-hover:text-marigold-300">{l}</span>

@@ -13,7 +13,7 @@ export default function SiteFooter() {
             <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-[0.95rem] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_2fr]">
                 <div>
                     <p className="flex items-center gap-2.5 font-display text-xl text-white">
-                        <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-marigold-400 pt-1 text-lg text-night-950">न</span>
+                        <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#3a3a3c] to-[#1d1d1f] pt-1 text-lg text-marigold-300 shadow-[inset_0_1px_0_rgb(255_255_255/0.15)]">न</span>
                         {SITE_NAME}
                     </p>
                     <p className="mt-3 max-w-xs leading-relaxed text-night-100/70">
