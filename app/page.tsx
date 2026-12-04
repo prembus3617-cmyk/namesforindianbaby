@@ -86,7 +86,7 @@ export default async function Home() {
             <section className="starfield relative overflow-hidden text-white">
                 <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:pb-20 sm:pt-16 md:grid-cols-[1.25fr_1fr]">
                     <div>
-                        <h1 className="font-display text-[2.6rem] leading-[1.08] sm:text-6xl">
+                        <h1 className="text-gold-gradient font-display text-[2.6rem] leading-[1.04] tracking-[-0.04em] sm:text-6xl">
                             A name to carry for a lifetime
                         </h1>
                         <p className="mt-5 max-w-xl text-lg text-night-100/85">
@@ -95,16 +95,16 @@ export default async function Home() {
                         </p>
 
                         {/* Plain GET form: works without JavaScript and lands on the Explore page with the search filled in */}
-                        <form action="/names" method="get" role="search" className="mt-8 flex max-w-xl flex-col gap-2 rounded-2xl bg-white p-2 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.5)] sm:flex-row">
+                        <form action="/names" method="get" role="search" className="mt-8 flex max-w-xl flex-col gap-2 rounded-[28px] bg-white p-2 shadow-[0_20px_50px_-20px_rgb(226_168_74/0.55)] focus-within:ring-4 focus-within:ring-marigold-300/45 sm:flex-row sm:rounded-full">
                             <label htmlFor="home-search" className="sr-only">Search names</label>
                             <input
                                 id="home-search"
                                 type="search"
                                 name="q"
                                 placeholder="Try “Aarav”, “light” or “Sanskrit”"
-                                className="w-full flex-1 rounded-xl bg-transparent px-4 py-3 text-base text-ink placeholder:text-ink-faint focus:outline-none"
+                                className="w-full flex-1 rounded-full bg-transparent px-4 py-3 text-base text-ink placeholder:text-ink-faint focus:outline-none"
                             />
-                            <button type="submit" className="rounded-xl bg-marigold-400 px-6 py-3 font-bold text-night-950 hover:bg-marigold-300">
+                            <button type="submit" className="press rounded-full bg-ink px-6 py-3 font-semibold text-white hover:bg-black">
                                 Search names
                             </button>
                         </form>
@@ -162,7 +162,7 @@ export default async function Home() {
                     </SectionHeading>
                     <NameGrid names={popular.items} />
                     <div className="mt-8">
-                        <Link href="/names" className="inline-block rounded-xl border-2 border-ink px-5 py-2.5 font-bold text-ink hover:bg-ink hover:text-white">
+                        <Link href="/names" className="press inline-block rounded-full bg-ink px-6 py-3 font-semibold text-white shadow-[0_10px_24px_-12px_rgb(0_0_0/0.6)] hover:bg-black">
                             Explore all names
                         </Link>
                     </div>
@@ -174,14 +174,14 @@ export default async function Home() {
                 <SectionHeading id="rashi" title="Names by rashi">
                     Each rashi (moon sign) has traditional starting syllables. Pick your baby&apos;s rashi to see names that begin with them.
                 </SectionHeading>
-                <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-mist bg-mist sm:grid-cols-3 lg:grid-cols-4">
+                <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[28px] bg-black/[0.06] shadow-[var(--shadow-card)] sm:grid-cols-3 lg:grid-cols-4">
                     {RASHIS.map((r) => (
                         <li key={r.key} className="bg-white">
                             <Link
                                 href={browsePath({ rashi: r.key })!}
-                                className="group flex h-full items-start gap-3 p-4 hover:bg-marigold-50 sm:p-5"
+                                className="group flex h-full items-start gap-3 p-4 transition-colors hover:bg-night-50 sm:p-5"
                             >
-                                <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-night-900 text-xl text-marigold-300 group-hover:bg-marigold-400 group-hover:text-night-950">
+                                <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#3a3a3c] to-black text-xl text-marigold-300 shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] transition-transform duration-500 group-hover:scale-105">
                                     {r.symbol}
                                 </span>
                                 <span className="min-w-0">
@@ -235,7 +235,7 @@ export default async function Home() {
                 <SectionHeading id="a-z" title="Names A–Z">
                     Browse every name by its first letter.
                 </SectionHeading>
-                <ul className="grid grid-cols-4 gap-px overflow-hidden rounded-2xl border border-mist bg-mist sm:grid-cols-7 lg:grid-cols-13">
+                <ul className="grid grid-cols-4 gap-px overflow-hidden rounded-[28px] bg-black/[0.06] shadow-[var(--shadow-card)] sm:grid-cols-7 lg:grid-cols-13">
                     {ALPHABET.map((l) => {
                         const count = letterCounts[l] ?? 0;
                         return (
@@ -263,7 +263,7 @@ export default async function Home() {
 
             {/* How it works: a real three-step sequence, so it is numbered */}
             <section aria-labelledby="how" className="mx-auto max-w-6xl px-4 pb-4">
-                <div className="rounded-3xl bg-marigold-50 p-6 ring-1 ring-marigold-100 sm:p-10">
+                <div className="rounded-[28px] bg-white p-6 shadow-[var(--shadow-card)] sm:p-10">
                     <SectionHeading id="how" title="How names are matched to rashi and nakshatra" />
                     <ol className="grid gap-8 text-ink-soft sm:grid-cols-3">
                         <li>
@@ -288,10 +288,10 @@ export default async function Home() {
             {/* Questions parents ask, also published as FAQ structured data for search engines */}
             <section aria-labelledby="faq" className="mx-auto max-w-3xl px-4 py-16">
                 <SectionHeading id="faq" title="Questions parents ask" />
-                <div className="divide-y divide-mist overflow-hidden rounded-2xl border border-mist bg-white">
+                <div className="divide-y divide-black/[0.06] overflow-hidden rounded-[22px] border border-mist bg-white">
                     {FAQ.map((f) => (
                         <details key={f.q} className="group">
-                            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-bold text-ink hover:bg-marigold-50 [&::-webkit-details-marker]:hidden">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-ink hover:bg-night-50 [&::-webkit-details-marker]:hidden">
                                 {f.q}
                                 <span aria-hidden className="text-xl text-marigold-700 transition-transform group-open:rotate-45">+</span>
                             </summary>

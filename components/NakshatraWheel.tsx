@@ -56,7 +56,7 @@ export default function NakshatraWheel({ className = '' }: { className?: string 
             })}
 
             {/* centre: "naam" (name) in Devanagari */}
-            <text x={C} y={C + 4} textAnchor="middle" dominantBaseline="central" fontSize={40} fill="var(--color-marigold-300)" style={{ fontFamily: 'var(--font-rozha)' }}>
+            <text x={C} y={C + 4} textAnchor="middle" dominantBaseline="central" fontSize={40} fill="var(--color-marigold-300)" style={{ fontFamily: 'var(--font-mukta)', fontWeight: 700 }}>
                 नाम
             </text>
         </svg>
