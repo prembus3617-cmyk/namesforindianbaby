@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     ...pageMeta(
         '/heritage',
         'Indian naming traditions by region and language',
-        'How families across India choose names, from Sanskrit and Vedic roots to Tamil, Punjabi, Bengali, Telugu, Kannada, Marathi and Malayalam traditions, with popular names from each.',
+        'How families across India choose names, from Sanskrit and Vedic roots to Tamil, Punjabi, Bengali, Telugu, Kannada, Marathi and Malayalam traditions, plus Sikh, Muslim and Christian names, with popular names from each.',
     ),
 };
 
@@ -27,7 +27,7 @@ const TRADITIONS: { title: string; filters: NameFilters; text: string }[] = [
     },
     {
         title: 'Punjabi and Sikh',
-        filters: { region: 'punjabi' },
+        filters: { religion: 'sikh' },
         text: 'Sikh names usually come from the Guru Granth Sahib and are often shared by boys and girls, with Singh or Kaur added after the first name.',
     },
     {
@@ -59,6 +59,11 @@ const TRADITIONS: { title: string; filters: NameFilters; text: string }[] = [
         title: 'Muslim and Urdu',
         filters: { religion: 'muslim' },
         text: 'Muslim names in India come mostly from Arabic, Persian and Urdu, often chosen for a meaning from the Quran or after a prophet or companion.',
+    },
+    {
+        title: 'Christian',
+        filters: { religion: 'christian' },
+        text: 'Indian Christian families often choose biblical and saints’ names, and Kerala, Goa and Tamil Nadu each have their own forms, such as Chacko for Jacob or Varghese for George.',
     },
 ];
 

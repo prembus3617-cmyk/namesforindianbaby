@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import NakshatraWheel from '@/components/NakshatraWheel';
 import NameGrid from '@/components/NameGrid';
-import { browsePath } from '@/lib/exploreUrls';
+import { browsePath, exploreHref } from '@/lib/exploreUrls';
 import { findNames, getFacetCounts, getLetterCounts } from '@/lib/names';
 import { OG_BASE } from '@/lib/site';
 import { NAKSHATRAS, RASHIS, syllablesForRashi } from '@/lib/vedicAstrology';
@@ -21,6 +21,13 @@ const GENDER_LINKS = [
     { gender: 'Boy', label: 'Boy names' },
     { gender: 'Girl', label: 'Girl names' },
     { gender: 'Unisex', label: 'Unisex names' },
+] as const;
+
+const RELIGION_LINKS = [
+    { religion: 'hindu', label: 'Hindu' },
+    { religion: 'muslim', label: 'Muslim' },
+    { religion: 'sikh', label: 'Sikh' },
+    { religion: 'christian', label: 'Christian' },
 ] as const;
 
 const HERO_TOOLS = [
@@ -110,6 +117,15 @@ export default async function Home() {
                                     className="rounded-full border border-white/25 px-4 py-1.5 font-medium text-white hover:border-marigold-300 hover:text-marigold-300"
                                 >
                                     {g.label}
+                                </Link>
+                            ))}
+                            {RELIGION_LINKS.map((r) => (
+                                <Link
+                                    key={r.religion}
+                                    href={exploreHref({ religion: r.religion })}
+                                    className="rounded-full border border-white/25 px-4 py-1.5 font-medium text-white hover:border-marigold-300 hover:text-marigold-300"
+                                >
+                                    {r.label}
                                 </Link>
                             ))}
                         </div>
