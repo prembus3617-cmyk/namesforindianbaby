@@ -1,6 +1,13 @@
 /** The interactive tools, used by the header menu, the /tools page and each tool's page heading. */
 export const TOOLS = [
     {
+        href: '/tools/nakshatra',
+        cta: 'Find the birth star',
+        title: 'Birth Nakshatra Finder',
+        description: 'Enter the birth date and time to find the nakshatra, lucky syllable and names.',
+        icon: 'nakshatra',
+    },
+    {
         href: '/tools/match',
         cta: 'Start matching',
         title: 'Baby Name Match',

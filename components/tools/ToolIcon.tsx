@@ -1,7 +1,7 @@
-import { Globe, HeartHandshake, Lightbulb, Shuffle } from 'lucide-react';
+import { Globe, HeartHandshake, Lightbulb, MoonStar, Shuffle } from 'lucide-react';
 import type { ToolIconName } from '@/lib/tools';
 
-const ICONS = { match: HeartHandshake, blender: Shuffle, ideas: Lightbulb, domain: Globe } as const;
+const ICONS = { nakshatra: MoonStar, match: HeartHandshake, blender: Shuffle, ideas: Lightbulb, domain: Globe } as const;
 
 /** The tool's icon in a round marigold badge. */
 export default function ToolIcon({ name, size = 'md' }: { name: ToolIconName; size?: 'md' | 'lg' }) {

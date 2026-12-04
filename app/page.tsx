@@ -31,6 +31,7 @@ const RELIGION_LINKS = [
 ] as const;
 
 const HERO_TOOLS = [
+    { href: '/tools/nakshatra', label: 'Find your baby’s birth star' },
     { href: '/tools/match', label: 'Swipe with your partner' },
     { href: '/tools/blender', label: 'Blend parents’ names' },
     { href: '/tools/ideas', label: 'Name ideas by theme' },

@@ -48,7 +48,9 @@ export default function NakshatraCheck({ name, nakshatra, rashi, bare = false }:
                     )}
                 </div>
             )}
-            <p className="mt-2 text-sm text-ink-faint">Your family priest or astrologer can tell you the birth nakshatra from the date, time and place of birth.</p>
+            <p className="mt-2 text-sm text-ink-faint">
+                Don&apos;t know it? <Link href="/tools/nakshatra" className="font-medium text-marigold-700 underline">Find it from the date and time of birth</Link>.
+            </p>
         </div>
     );
 }

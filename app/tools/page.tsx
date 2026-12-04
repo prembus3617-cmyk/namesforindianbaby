@@ -21,7 +21,7 @@ export default function ToolsPage() {
                 </div>
             </div>
             <div className="mx-auto max-w-6xl px-4 py-10">
-                <ul className="grid gap-4 sm:grid-cols-2">
+                <ul className="grid gap-4 sm:grid-cols-2 sm:[&>li:first-child]:col-span-2">
                     {TOOLS.map((t) => (
                         <li key={t.href}>
                             <Link href={t.href} className="group flex h-full items-start gap-4 rounded-2xl border border-mist bg-white p-6 hover:border-marigold-400 hover:bg-marigold-50/40">

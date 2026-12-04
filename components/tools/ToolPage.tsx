@@ -31,7 +31,7 @@ export default function ToolPage({ title, intro, children, wide = false }: {
             <aside aria-labelledby="more-tools" className="border-t border-mist bg-white/60">
                 <div className="mx-auto max-w-6xl px-4 py-10">
                     <h2 id="more-tools" className="font-display text-2xl text-ink">More ways to find a name</h2>
-                    <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+                    <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         {others.map((t) => (
                             <li key={t.href}>
                                 <Link href={t.href} className="flex h-full items-center gap-3 rounded-2xl border border-mist bg-white p-4 hover:border-marigold-400">
