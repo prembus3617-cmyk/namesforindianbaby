@@ -16,7 +16,7 @@ function pickVoice(): SpeechSynthesisVoice | undefined {
  * Says the name aloud with the browser's built-in speech. Hidden on browsers without speech support.
  * `tone` picks colours for a dark (night) or light background.
  */
-export default function ListenButton({ name, tone = 'dark' }: { name: string; tone?: 'dark' | 'light' }) {
+export default function ListenButton({ name, tone = 'dark', compact = false }: { name: string; tone?: 'dark' | 'light'; compact?: boolean }) {
     const supported = useSyncExternalStore(noop, isSupported, () => false);
     const [speaking, setSpeaking] = useState(false);
 
@@ -54,10 +54,10 @@ export default function ListenButton({ name, tone = 'dark' }: { name: string; to
             type="button"
             onClick={speak}
             aria-label={`Listen to how ${name} sounds`}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-bold ${colours}`}
+            className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-bold ${compact ? 'h-10 w-10' : 'px-4 py-2'} ${colours}`}
         >
             <Volume2 aria-hidden className={`h-5 w-5 ${speaking ? 'animate-pulse' : ''}`} />
-            {speaking ? 'Playing' : 'Listen'}
+            {!compact && (speaking ? 'Playing' : 'Listen')}
         </button>
     );
 }

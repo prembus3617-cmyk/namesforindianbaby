@@ -5,13 +5,14 @@ import { useEffect, useRef } from 'react';
 import { browsePath, nameHref } from '@/lib/exploreUrls';
 import type { NameRecord } from '@/lib/nameRecord';
 import { GENDER_DOT } from '@/lib/genderStyle';
+import { numerologyFor } from '@/lib/numerology';
+import { getNakshatraInfo, getRashiInfo, syllablesForRashi } from '@/lib/vedicAstrology';
+import Accordion from './Accordion';
 import FamilyMonogram from './FamilyMonogram';
 import ListenButton from './ListenButton';
 import NakshatraCheck from './NakshatraCheck';
-import NameFacts from './NameFacts';
-import NameStory from './NameStory';
 import ShortlistButton from './ShortlistButton';
-import VedicBadges from './VedicBadges';
+import DomainCheck from './tools/DomainCheck';
 import WhatsAppShare from './WhatsAppShare';
 
 interface Props {
@@ -19,7 +20,23 @@ interface Props {
     onClose: () => void;
 }
 
-/** Accessible detail popup: Escape or the backdrop closes it, focus moves into it, the page behind doesn't scroll. */
+/** One cell of the quick facts grid. */
+function Fact({ label, children, note }: { label: string; children: React.ReactNode; note?: React.ReactNode }) {
+    return (
+        <div className="bg-white px-3.5 py-3">
+            <dt className="text-xs font-medium uppercase tracking-wide text-ink-faint">{label}</dt>
+            <dd className="mt-0.5 font-display text-lg leading-tight text-ink">{children}</dd>
+            {note && <dd className="mt-0.5 text-xs text-ink-faint">{note}</dd>}
+        </div>
+    );
+}
+
+/**
+ * Accessible detail popup, kept short for phones: name with its Listen button and meaning, a 2×2 grid of
+ * rashi / nakshatra / numerology / lucky syllables (each shown once), the interactive tools folded into
+ * accordions, and shortlist + share pinned at the bottom.
+ * Escape or the backdrop closes it, focus moves into it, the page behind doesn't scroll.
+ */
 export default function NameDetailModal({ name, onClose }: Props) {
     const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -38,6 +55,11 @@ export default function NameDetailModal({ name, onClose }: Props) {
 
     if (!name) return null;
 
+    const rashi = name.rashi ? getRashiInfo(name.rashi) : null;
+    const padaSyllable = name.nakshatra && name.pada ? getNakshatraInfo(name.nakshatra).padas[name.pada - 1]?.syllable : null;
+    const num = numerologyFor(name.name, name.numerology);
+    const hasFacts = Boolean(rashi || name.nakshatra || num);
+
     return (
         <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="presentation">
             <div className="absolute inset-0 bg-night-950/60 backdrop-blur-sm" onClick={onClose} aria-hidden />
@@ -51,73 +73,85 @@ export default function NameDetailModal({ name, onClose }: Props) {
                     ref={closeRef}
                     type="button"
                     onClick={onClose}
-                    className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full text-2xl text-night-100 hover:bg-white/10"
+                    className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full text-2xl text-night-100 hover:bg-white/10"
                     aria-label="Close"
                 >
                     ×
                 </button>
 
-                <div className="starfield px-6 pb-6 pt-8 text-white sm:px-8">
-                    <span className="flex items-center gap-2 text-sm text-night-100/80">
+                {/* Compact header: name with Listen beside it, meaning right below */}
+                <div className="starfield px-5 pb-5 pt-6 text-white sm:px-7">
+                    <span className="flex items-center gap-2 pr-10 text-sm text-night-100/80">
                         <span aria-hidden className={`h-2 w-2 rounded-full ${GENDER_DOT[name.gender] ?? 'bg-night-300'}`} />
                         {name.gender}, {name.origin}
                     </span>
-                    <h2 id="name-modal-title" className="mt-2 font-display text-5xl leading-tight">{name.name}</h2>
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                        {name.pronunciation && <p className="text-lg text-night-300">{name.pronunciation}</p>}
-                        <ListenButton name={name.name} />
+                    <div className="mt-1 flex items-center gap-3">
+                        <h2 id="name-modal-title" className="break-words font-display text-4xl leading-tight sm:text-5xl">{name.name}</h2>
+                        <ListenButton name={name.name} compact />
                     </div>
+                    {name.pronunciation && <p className="text-night-300">{name.pronunciation}</p>}
+                    <p className="mt-2 text-lg leading-snug text-marigold-100">{name.meaning}</p>
                 </div>
 
-                <div className="p-6 sm:p-8">
-                <p className="text-lg leading-relaxed text-ink">{name.meaning}</p>
-
-                <div className="mt-5">
-                    <NameFacts data={name} compact />
-                </div>
-
-                <section className="mt-6 border-t border-mist pt-5" aria-label="Rashi and Nakshatra">
-                    <h3 className="mb-3 font-bold text-ink">Rashi and nakshatra</h3>
-                    <VedicBadges
-                        rashi={name.rashi}
-                        nakshatra={name.nakshatra}
-                        pada={name.pada}
-                        startingSyllable={name.startingSyllable}
-                        astroSource={name.astroSource}
-                    />
-                </section>
-
-                <div className="mt-5">
-                    <NakshatraCheck name={name.name} nakshatra={name.nakshatra} rashi={name.rashi} />
-                </div>
-
-                <div className="mt-6 border-t border-mist pt-5">
-                    <NameStory data={name} compact />
-                </div>
-
-                <div className="mt-6">
-                    <FamilyMonogram name={name.name} />
-                </div>
-
-                <Link href={'/tools/domain?name=' + name.slug} className="mt-4 block rounded-2xl border border-mist p-4 hover:border-marigold-400">
-                    <span className="block font-bold text-ink">Is {name.name} free online?</span>
-                    <span className="block text-sm text-ink-soft">Check .com and .in addresses and social handles</span>
-                </Link>
-
-                <div className="mt-6 flex flex-wrap gap-3 border-t border-mist pt-5">
-                    <Link href={nameHref(name.slug)} className="rounded-xl bg-marigold-400 px-4 py-2 font-bold text-night-950 hover:bg-marigold-300">
-                        Open full page
-                    </Link>
-                    {name.rashi && (
-                        <Link href={browsePath({ rashi: name.rashi })!} onClick={onClose} className="rounded-xl border border-mist px-4 py-2 font-medium text-ink hover:border-marigold-400">
-                            More {name.rashi} names
-                        </Link>
+                <div className="px-5 pt-5 sm:px-7">
+                    {hasFacts && (
+                        <>
+                            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-mist bg-mist">
+                                <Fact label="Rashi" note={rashi?.english}>
+                                    {rashi ? <><span aria-hidden className="text-marigold-600">{rashi.symbol}</span> {rashi.key}</> : '–'}
+                                </Fact>
+                                <Fact label="Nakshatra" note={name.pada ? `Pada ${name.pada}` : undefined}>
+                                    {name.nakshatra ?? '–'}
+                                </Fact>
+                                <Fact label="Numerology" note={num ? `Ruled by ${num.planet}` : undefined}>
+                                    {num ? num.number : '–'}
+                                </Fact>
+                                <Fact label="Lucky syllables" note={name.startingSyllable ? <>Starts with “{name.startingSyllable}”</> : undefined}>
+                                    {rashi ? (
+                                        <span className="flex flex-wrap gap-x-1.5 font-sans text-sm leading-6">
+                                            {syllablesForRashi(rashi.key).map((s, i) => (
+                                                <span key={s + i} className={s === padaSyllable ? 'rounded bg-night-900 px-1 font-bold text-white' : 'text-ink-soft'}>
+                                                    {s}
+                                                </span>
+                                            ))}
+                                        </span>
+                                    ) : '–'}
+                                </Fact>
+                            </dl>
+                            <p className="mt-2 text-xs text-ink-faint">
+                                From the name&apos;s first syllable (traditional chart) and Chaldean numerology. Confirm with your family priest.
+                            </p>
+                        </>
                     )}
-                </div>
+
+                    {/* Tools, folded away until tapped */}
+                    <div className="mt-4 border-t border-mist">
+                        <Accordion title="Check your baby's birth nakshatra" hint="Does this name suit the birth star?">
+                            <NakshatraCheck name={name.name} nakshatra={name.nakshatra} rashi={name.rashi} bare />
+                        </Accordion>
+                        <Accordion title="Family monogram" hint={`${name.name}'s initials with your family's`}>
+                            <FamilyMonogram name={name.name} bare />
+                        </Accordion>
+                        <Accordion title={`Is ${name.name} free online?`} hint=".com, .in and social handles">
+                            <DomainCheck initialName={name.name} compact />
+                        </Accordion>
+                    </div>
+
+                    {/* Secondary links: quiet text, not buttons */}
+                    <p className="flex flex-wrap gap-x-5 gap-y-1 py-4 text-sm font-medium">
+                        <Link href={nameHref(name.slug)} className="text-marigold-700 underline-offset-4 hover:underline">
+                            Open full page →
+                        </Link>
+                        {name.rashi && (
+                            <Link href={browsePath({ rashi: name.rashi })!} onClick={onClose} className="text-marigold-700 underline-offset-4 hover:underline">
+                                More {name.rashi} names →
+                            </Link>
+                        )}
+                    </p>
                 </div>
 
-                {/* Actions stay in reach at the bottom while the popup scrolls */}
-                <div className="sticky bottom-0 flex flex-wrap gap-2 border-t border-mist bg-white/95 px-6 py-3 backdrop-blur sm:px-8">
+                {/* Only the two main actions stay pinned at the bottom */}
+                <div className="sticky bottom-0 grid grid-cols-2 gap-2 border-t border-mist bg-white/95 px-5 py-3 backdrop-blur sm:px-7 [&>*]:justify-center [&>*]:whitespace-nowrap [&>*]:px-3 [&>*]:text-sm sm:[&>*]:text-base">
                     <ShortlistButton data={name} />
                     <WhatsAppShare name={name.name} meaning={name.meaning} slug={name.slug} />
                 </div>

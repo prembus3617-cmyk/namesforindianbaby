@@ -19,15 +19,15 @@ const SOCIAL = [
     { site: 'Facebook', url: (h: string) => `https://www.facebook.com/${h}` },
 ];
 
-export default function DomainCheck({ initialName = '' }: { initialName?: string }) {
+export default function DomainCheck({ initialName = '', compact = false }: { initialName?: string; compact?: boolean }) {
     const [result, setResult] = useState<DomainResult | null>(null);
     const [pending, startTransition] = useTransition();
     const results = useRef<HTMLDivElement>(null);
 
     // On phones the results start below the screen, so bring them into view when they arrive
     useEffect(() => {
-        if (result) results.current?.scrollIntoView({ behavior: scrollBehaviour(), block: 'start' });
-    }, [result]);
+        if (result && !compact) results.current?.scrollIntoView({ behavior: scrollBehaviour(), block: 'start' });
+    }, [result, compact]);
 
     // Opened from a name's page: check that name right away
     useEffect(() => {
@@ -42,7 +42,7 @@ export default function DomainCheck({ initialName = '' }: { initialName?: string
 
     return (
         <>
-            <form onSubmit={onSubmit} className="flex flex-col gap-2 rounded-2xl border border-mist bg-white p-2 sm:flex-row">
+            {!compact && <form onSubmit={onSubmit} className="flex flex-col gap-2 rounded-2xl border border-mist bg-white p-2 sm:flex-row">
                 <label htmlFor="domain-name" className="sr-only">Baby name to check</label>
                 <input
                     id="domain-name"
@@ -57,14 +57,15 @@ export default function DomainCheck({ initialName = '' }: { initialName?: string
                 <button type="submit" disabled={pending} className="rounded-xl bg-marigold-400 px-6 py-3 font-bold text-night-950 hover:bg-marigold-300 disabled:opacity-60">
                     {pending ? 'Checking…' : 'Check availability'}
                 </button>
-            </form>
+            </form>}
+            {compact && pending && <p className="text-sm text-ink-faint">Checking…</p>}
 
             {result?.error && <p role="alert" className="mt-6 rounded-xl bg-kumkum-50 p-4 text-kumkum-700">{result.error}</p>}
 
             {result && !result.error && (
-                <div ref={results} aria-live="polite" className="mt-8 grid scroll-mt-32 lg:scroll-mt-24 gap-6 md:grid-cols-2">
-                    <section className="rounded-2xl border border-mist bg-white p-5 sm:p-6">
-                        <h2 className="font-display text-2xl text-ink">Web addresses</h2>
+                <div ref={results} aria-live="polite" className={compact ? 'grid gap-3' : 'mt-8 grid scroll-mt-32 lg:scroll-mt-24 gap-6 md:grid-cols-2'}>
+                    <section className={compact ? 'rounded-xl border border-mist bg-white p-4' : 'rounded-2xl border border-mist bg-white p-5 sm:p-6'}>
+                        <h2 className={compact ? 'font-bold text-ink' : 'font-display text-2xl text-ink'}>Web addresses</h2>
                         <p className="mt-1 text-sm text-ink-faint">Checked just now with the official .com and .in registries.</p>
                         <ul className="mt-4 divide-y divide-mist">
                             {result.domains.map((d) => {
@@ -83,8 +84,8 @@ export default function DomainCheck({ initialName = '' }: { initialName?: string
                         <p className="mt-3 text-sm text-ink-faint">An available address can be bought from any domain registrar.</p>
                     </section>
 
-                    <section className="rounded-2xl border border-mist bg-white p-5 sm:p-6">
-                        <h2 className="font-display text-2xl text-ink">Social handles</h2>
+                    <section className={compact ? 'rounded-xl border border-mist bg-white p-4' : 'rounded-2xl border border-mist bg-white p-5 sm:p-6'}>
+                        <h2 className={compact ? 'font-bold text-ink' : 'font-display text-2xl text-ink'}>Social handles</h2>
                         <p className="mt-1 text-sm text-ink-faint">
                             These sites don&apos;t let others look up handles, so open each one: if the page isn&apos;t found, @{result.handle} is probably free.
                         </p>
