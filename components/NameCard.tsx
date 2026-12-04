@@ -31,7 +31,7 @@ export default function NameCard({ name, onOpen }: Props) {
             href={nameHref(name.slug)}
             onClick={handleClick}
             prefetch={false}
-            className="group flex h-full w-full flex-col rounded-2xl border border-mist bg-white p-5 text-left transition-colors hover:border-marigold-400 hover:bg-marigold-50/40"
+            className="lift group flex h-full w-full flex-col rounded-[22px] border border-mist bg-white p-5 text-left active:scale-[0.985]"
         >
             <span className="flex items-center gap-2 text-sm text-ink-faint">
                 <span aria-hidden className={`h-2 w-2 rounded-full ${GENDER_DOT[name.gender] ?? 'bg-ink-faint'}`} />
@@ -41,7 +41,7 @@ export default function NameCard({ name, onOpen }: Props) {
             <span className="mt-1.5 font-display text-[1.9rem] leading-tight text-ink">{name.name}</span>
             {name.pronunciation && <span className="text-sm text-ink-faint">{name.pronunciation}</span>}
             <span className="mt-1 line-clamp-2 text-[0.95rem] leading-snug text-ink-soft">{name.meaning}</span>
-            <span className="mt-auto border-t border-mist pt-3 group-hover:border-marigold-100">
+            <span className="mt-auto border-t border-black/[0.06] pt-3">
                 <span className="flex items-center justify-between gap-2">
                     <VedicBadges variant="inline" rashi={name.rashi} nakshatra={name.nakshatra} className="min-w-0" />
                     {num && (

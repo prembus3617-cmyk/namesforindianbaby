@@ -8,45 +8,55 @@
  *   paper    – faintly cool white page; ink – indigo-black text; mist – hairlines
  * Light theme only: cards use dark text on light surfaces. Add a real dark theme later.
  */
+/*
+ * Premium ("Pro") pass, Dec 2026: the night is now true black and graphite, marigold is a
+ * champagne temple gold, the page is Apple's light grey, type is the system face
+ * (SF Pro on Apple devices, Inter elsewhere, Mukta for Devanagari). Token names are kept
+ * so every component follows along.
+ */
 :root {
-  --background: #f7f6fb;
-  --foreground: #1f1d36;
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
   color-scheme: light;
+
+  --shadow-card: 0 0 0 0.5px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 10px -2px rgb(0 0 0 / 0.06);
+  --shadow-lift: 0 0 0 0.5px rgb(0 0 0 / 0.04), 0 2px 4px rgb(0 0 0 / 0.04), 0 24px 56px -16px rgb(0 0 0 / 0.22);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --color-night-950: #15132e;
-  --color-night-900: #1e1b45;
-  --color-night-800: #2a2660;
-  --color-night-700: #3b367d;
-  --color-night-300: #a9a4dd;
-  --color-night-100: #e6e4f6;
-  --color-night-50: #f1f0fa;
+  --color-night-950: #000000;
+  --color-night-900: #000000;
+  --color-night-800: #1d1d1f;
+  --color-night-700: #2c2c2e;
+  --color-night-300: #a1a1a6;
+  --color-night-100: #e8e8ed;
+  --color-night-50: #f5f5f7;
 
-  --color-marigold-50: #fff6e1;
-  --color-marigold-100: #ffe9b3;
-  --color-marigold-300: #ffc94d;
-  --color-marigold-400: #f8b324;
-  --color-marigold-500: #ee9a0c;
-  --color-marigold-700: #a85f00;
-  --color-marigold-800: #82480a;
+  --color-marigold-50: #fbf6ec;
+  --color-marigold-100: #f3e3c3;
+  --color-marigold-300: #e9c27a;
+  --color-marigold-400: #dcae5c;
+  --color-marigold-500: #c08a2e;
+  --color-marigold-700: #8f5a0e;
+  --color-marigold-800: #6e4409;
 
   --color-kumkum-50: #fdeef1;
-  --color-kumkum-500: #c8264b;
-  --color-kumkum-700: #9a1636;
+  --color-kumkum-500: #d6295a;
+  --color-kumkum-700: #a3163f;
 
-  --color-ink: #1f1d36;
-  --color-ink-soft: #55526e;
-  --color-ink-faint: #8a87a0;
-  --color-mist: #e3e0ee;
-  --color-paper: #f7f6fb;
+  --color-ink: #1d1d1f;
+  --color-ink-soft: #515154;
+  --color-ink-faint: #86868b;
+  --color-mist: #e5e5ea;
+  --color-paper: #f5f5f7;
 
-  --font-sans: var(--font-mukta);
-  --font-display: var(--font-rozha);
-  --font-serif: var(--font-rozha);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), var(--font-mukta), "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), var(--font-mukta), "Segoe UI", system-ui, sans-serif;
+  --font-serif: var(--font-display);
 }
 
 html {
@@ -56,22 +66,74 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-mukta), system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.6;
+  letter-spacing: -0.011em;
+  font-feature-settings: "kern", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Rozha One has a single weight; never let the browser fake bold on it */
+/* Display type: bold and tight, like Apple's product pages */
 .font-display,
 .font-serif {
-  font-weight: 400;
-  font-synthesis: none;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+::selection {
+  background: var(--color-marigold-100);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-marigold-500);
+  outline: 3px solid rgb(192 138 46 / 0.55);
   outline-offset: 2px;
+}
+
+/*
+ * Surfaces: white cards drawn with a hairline border become soft, layered shadows instead.
+ * Two-class selectors so they win over single Tailwind utilities.
+ */
+.bg-white.border-mist,
+.bg-white.ring-mist {
+  border-color: transparent;
+  box-shadow: var(--shadow-card);
+}
+
+/* Gold gradient type for the big headings on the night sections */
+.text-gold-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 35%, #e9c27a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.06em;
+}
+
+/* Frosted glass, as on iOS bars and sheets */
+.glass-dark {
+  background: rgb(22 22 23 / 0.9);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Press feedback with a spring, for links styled as buttons */
+.press {
+  transition: transform 0.35s var(--ease-spring), background-color 0.2s, color 0.2s, box-shadow 0.35s var(--ease-spring);
+}
+.press:active {
+  transform: scale(0.96);
+}
+.lift {
+  transition: transform 0.45s var(--ease-spring), box-shadow 0.45s var(--ease-spring);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
 }
 
 /* Keep anchor targets (#rashi, #a-z) clear of the sticky header */
@@ -79,17 +141,19 @@ body {
   scroll-margin-top: 6rem;
 }
 
-/* A quiet star field for the night sections: two layers of tiny dots */
+/* A quiet star field for the night sections: tiny dots over black, with a soft gold and violet glow */
 .starfield {
   background-color: var(--color-night-900);
   background-image:
+    radial-gradient(70% 90% at 95% -10%, rgb(214 150 48 / 0.32), transparent 60%),
+    radial-gradient(60% 80% at -5% 110%, rgb(96 72 160 / 0.28), transparent 60%),
     radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.7), transparent 60%),
     radial-gradient(1px 1px at 68% 32%, rgb(255 255 255 / 0.5), transparent 60%),
     radial-gradient(1.5px 1.5px at 38% 72%, rgb(255 201 77 / 0.8), transparent 60%),
     radial-gradient(1px 1px at 86% 82%, rgb(255 255 255 / 0.6), transparent 60%),
     radial-gradient(1px 1px at 24% 52%, rgb(255 255 255 / 0.35), transparent 60%),
     radial-gradient(1px 1px at 92% 12%, rgb(255 255 255 / 0.5), transparent 60%);
-  background-size: 340px 260px, 420px 300px, 520px 380px, 300px 240px, 260px 220px, 460px 340px;
+  background-size: 100% 100%, 100% 100%, 340px 260px, 420px 300px, 520px 380px, 300px 240px, 260px 220px, 460px 340px;
 }
 
 /* The one orchestrated moment: the hero's nakshatra wheel draws in once on load */
@@ -104,4 +168,23 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .wheel-in { animation: none; }
+}
+
+/* Gold action buttons become pills with spring press feedback, site-wide */
+a.bg-marigold-400,
+button.bg-marigold-400,
+a.bg-ink,
+button.bg-ink,
+button.bg-night-900,
+a.bg-night-900 {
+  border-radius: 9999px;
+  transition: transform 0.35s var(--ease-spring), background-color 0.2s, color 0.2s;
+}
+a.bg-marigold-400:active,
+button.bg-marigold-400:active,
+a.bg-ink:active,
+button.bg-ink:active,
+button.bg-night-900:active,
+a.bg-night-900:active {
+  transform: scale(0.96);
 }

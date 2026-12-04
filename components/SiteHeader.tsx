@@ -15,10 +15,10 @@ const NAV = [
 /** Site-wide top bar on the night-sky colour: logo plus browse links. On small screens the links scroll sideways. */
 export default function SiteHeader() {
     return (
-        <header className="sticky top-0 z-40 border-b border-white/10 bg-night-900/95 text-white backdrop-blur">
+        <header className="glass-dark sticky top-0 z-40 border-b border-white/10 text-white">
             <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
                 <Link href="/" className="flex items-center gap-2.5 rounded-lg" aria-label={`${SITE_NAME} – home`}>
-                    <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-marigold-400 pt-1 font-display text-xl text-night-950">
+                    <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#3a3a3c] to-black pt-1 font-display text-xl text-marigold-300 shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_0.5px_rgb(255_255_255/0.12)]">
                         न
                     </span>
                     <span className="font-display text-xl leading-none">{SITE_NAME}</span>
@@ -30,7 +30,7 @@ export default function SiteHeader() {
                             <li key={item.href}>
                                 <Link
                                     href={item.href}
-                                    className="block rounded-lg px-3 py-1.5 font-medium text-night-100 hover:bg-white/10 hover:text-marigold-300"
+                                    className="press block rounded-full px-3 py-1.5 font-medium text-night-100 hover:bg-white/10 hover:text-white"
                                 >
                                     {item.label}
                                 </Link>

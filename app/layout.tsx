@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mukta, Rozha_One } from "next/font/google";
+import { Inter, Mukta } from "next/font/google";
 import "./globals.css";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -9,14 +9,13 @@ import { Analytics } from "@vercel/analytics/next";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim();
 
-// Rozha One: an Indian-designed high-contrast display face (Latin + Devanagari), used for names and headings.
-const rozha = Rozha_One({
-  variable: "--font-rozha",
-  weight: "400",
-  subsets: ["latin", "devanagari"],
+// Inter: the stand-in for Apple's SF Pro on Windows and Android (Apple devices use SF Pro itself).
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
 });
 
-// Mukta: a calm humanist sans (Latin + Devanagari) for body text and controls.
+// Mukta: fallback for Devanagari text (Inter has no Devanagari).
 const mukta = Mukta({
   variable: "--font-mukta",
   weight: ["400", "500", "700"],
@@ -62,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={`${rozha.variable} ${mukta.variable} h-full antialiased`}
+      className={`${inter.variable} ${mukta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <a
