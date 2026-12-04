@@ -5,7 +5,7 @@ export const SITE_DESCRIPTION =
     'Find the perfect Indian baby name. Thousands of boy and girl names with meanings, origin, rashi (moon sign) and nakshatra (birth star).';
 
 /** The live production address, used when NEXT_PUBLIC_SITE_URL is not set. Change it if you add a custom domain. */
-export const PRODUCTION_URL = 'https://namesforindianbaby.vercel.app';
+export const PRODUCTION_URL = 'https://www.namesforindianbaby.com';
 
 /**
  * Public address of the site, used for canonical links, Open Graph URLs, the sitemap and robots.txt.
