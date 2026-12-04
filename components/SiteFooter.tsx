@@ -65,6 +65,7 @@ export default function SiteFooter() {
                         <Link href="/about" className={linkClass}>About</Link>
                         <Link href="/contact" className={linkClass}>Contact</Link>
                         <Link href="/privacy-policy" className={linkClass}>Privacy policy</Link>
+                        <Link href="/terms" className={linkClass}>Terms of use</Link>
                         <Link href="/disclaimer" className={linkClass}>Disclaimer</Link>
                     </p>
                 </div>

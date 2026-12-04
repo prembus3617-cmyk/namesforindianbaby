@@ -27,9 +27,13 @@ export default function PrivacyPolicyPage() {
 
             <h2>Information stored on your device</h2>
             <p>
-                To remember your choices, the site saves a few items in your browser&apos;s local storage, such as your
-                shortlist and your Baby Name Match picks. They stay on your device and are not sent to us. You can remove them
-                at any time by clearing this site&apos;s data in your browser.
+                To remember your choices, the site saves two items in your browser&apos;s local storage: your shortlist and
+                the father&apos;s initial you type into the family monogram. They stay on your device and are not sent to us.
+                You can remove them at any time by clearing this site&apos;s data in your browser.
+            </p>
+            <p>
+                Baby Name Match keeps your picks in the link you send your partner, not on our servers. Anyone you share that
+                link with can see which names you liked.
             </p>
             <p>
                 The Birth Nakshatra Finder works out the birth star in your browser. The birth date, time and place you enter
@@ -69,6 +73,21 @@ export default function PrivacyPolicyPage() {
                     How Google uses information from sites that use its services
                 </a>
                 . You can also block or delete cookies in your browser settings.
+            </p>
+
+            <h2>If you email us</h2>
+            <p>
+                If you write to us, we receive your email address and whatever you include in the message. We use it only to
+                reply and to fix the site, keep it no longer than needed for that, and never add you to a mailing list.
+            </p>
+
+            <h2>Your rights</h2>
+            <p>
+                Under India&apos;s Digital Personal Data Protection Act, 2023 and similar laws elsewhere, you can ask us what
+                personal data we hold about you, ask us to correct or delete it, and raise a complaint. Because we don&apos;t keep
+                accounts, the only personal data we usually hold is an email you sent us. Write to{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we&apos;ll respond within 30 days. If you&apos;re
+                not satisfied with our answer, you can contact the Data Protection Board of India.
             </p>
 
             <h2>Children</h2>
