@@ -34,10 +34,11 @@ export default function ToolPage({ title, intro, children, wide = false }: {
                     <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         {others.map((t) => (
                             <li key={t.href}>
-                                <Link href={t.href} className="flex h-full items-center gap-3 rounded-2xl border border-mist bg-white p-4 hover:border-marigold-400">
+                                <Link href={t.href} className="flex h-full items-start gap-3 rounded-2xl border border-mist bg-white p-4 hover:border-marigold-400">
                                     <ToolIcon name={t.icon} />
                                     <span>
                                         <span className="block font-bold leading-snug text-ink">{t.title}</span>
+                                        <span className="mt-0.5 block text-sm leading-snug text-ink-soft">{t.description}</span>
                                         <span className="block text-sm text-marigold-700">{t.cta}</span>
                                     </span>
                                 </Link>

@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import NakshatraWheel from '@/components/NakshatraWheel';
 import NameGrid from '@/components/NameGrid';
+import ToolCard from '@/components/tools/ToolCard';
 import { browsePath, exploreHref } from '@/lib/exploreUrls';
 import { findNames, getFacetCounts, getLetterCounts } from '@/lib/names';
 import { OG_BASE } from '@/lib/site';
+import { TOOLS } from '@/lib/tools';
 import { NAKSHATRAS, RASHIS, syllablesForRashi } from '@/lib/vedicAstrology';
 
 export const metadata: Metadata = {
@@ -168,6 +170,24 @@ export default async function Home() {
                     </div>
                 </section>
             )}
+
+            {/* Tools: what each one does, so visitors know what the site can do beyond the list */}
+            <section aria-labelledby="tools" className="mx-auto max-w-6xl px-4 pt-16">
+                <SectionHeading id="tools" title="Free tools to help you choose">
+                    More than a list of names. Here&apos;s what each tool does for you.
+                </SectionHeading>
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {TOOLS.map((t) => (
+                        <li key={t.href}>
+                            <ToolCard tool={t} />
+                        </li>
+                    ))}
+                </ul>
+                <p className="mt-6 text-sm text-ink-soft">
+                    Tap any name to see a family monogram preview and check its domain in one place.{' '}
+                    <Link href="/tools" className="font-medium text-marigold-700 underline-offset-4 hover:underline">All tools →</Link>
+                </p>
+            </section>
 
             {/* Rashi */}
             <section aria-labelledby="rashi" className="mx-auto max-w-6xl px-4 py-16">
