@@ -67,9 +67,9 @@ export default function PrivacyPolicyPage() {
             <p>
                 We may show ads to keep the site free. Ads would be provided by third-party vendors, including Google, who use
                 cookies to serve ads based on your visits to this and other websites. You can opt out of personalised
-                advertising at <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>, and learn more
+                advertising at <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, and learn more
                 at{' '}
-                <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">
+                <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
                     How Google uses information from sites that use its services
                 </a>
                 . You can also block or delete cookies in your browser settings.

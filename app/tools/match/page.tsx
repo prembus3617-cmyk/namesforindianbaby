@@ -14,9 +14,9 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 const START = [
-    { g: 'girl', label: 'Girl names' },
-    { g: 'boy', label: 'Boy names' },
-    { g: 'any', label: 'All names' },
+    { g: 'girl', label: 'Swipe girl names' },
+    { g: 'boy', label: 'Swipe boy names' },
+    { g: 'any', label: 'Swipe all names' },
 ] as const;
 
 export default async function MatchPage({ searchParams }: { searchParams: SearchParams }) {

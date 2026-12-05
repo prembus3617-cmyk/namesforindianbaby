@@ -33,13 +33,22 @@ export function nameImage(slug: string, name: string) {
     return [{ url: `/og/name/${slug}`, width: 1200, height: 630, alt: `${name}: meaning, rashi and nakshatra` }];
 }
 
+/** Search results cut titles at about 60 characters. Under that, the layout adds " | Names for Indian Baby"; past it
+ * the page's own title is used alone, as Google shows the site name separately anyway. */
+export function fitTitle(title: string): string | { absolute: string } {
+    return `${title} | ${SITE_NAME}`.length <= 60 ? title : { absolute: title };
+}
+
+/** Browse pages with fewer names than this are kept out of search results and the sitemap (too thin to be useful). */
+export const MIN_INDEXED_NAMES = 6;
+
 /**
  * Title, description, canonical, Open Graph and Twitter fields for a simple page, so a shared link shows the page's
  * own title instead of the site-wide one.
  */
 export function pageMeta(path: string, title: string, description: string) {
     return {
-        title,
+        title: fitTitle(title),
         description,
         alternates: { canonical: path },
         openGraph: { ...OG_BASE, type: 'website' as const, url: path, title, description, images: pageImage(title, description) },

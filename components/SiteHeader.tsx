@@ -7,7 +7,7 @@ const NAV = [
     { href: '/names/boy', label: 'Boy names' },
     { href: '/names/girl', label: 'Girl names' },
     { href: '/names/unisex', label: 'Unisex' },
-    { href: '/#rashi', label: 'By rashi' },
+    { href: '/rashi', label: 'By rashi' },
     { href: '/#nakshatra', label: 'By nakshatra' },
     { href: '/#a-z', label: 'A–Z' },
 ];

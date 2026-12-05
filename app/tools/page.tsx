@@ -5,7 +5,7 @@ import { TOOLS } from '@/lib/tools';
 import { pageMeta } from '@/lib/site';
 
 export const metadata: Metadata = {
-    ...pageMeta('/tools', 'Baby name tools', 'Free tools for choosing an Indian baby name: find the birth nakshatra and its lucky syllable, match names with your partner, blend parents’ names, find name ideas by theme and check domain availability.'),
+    ...pageMeta('/tools', 'Baby name tools', 'Free baby name tools: find the birth nakshatra and lucky syllable, match names with your partner, blend parents’ names and more.'),
 };
 
 export default function ToolsPage() {

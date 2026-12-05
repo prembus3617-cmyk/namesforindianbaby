@@ -33,12 +33,15 @@ export default async function RelatedNames({ data }: { data: NameRecord }) {
 
     // A brother or sister: the other gender (both for a unisex name), same feel
     const siblingGenders = self.gender === 'Boy' ? ['Girl'] : self.gender === 'Girl' ? ['Boy'] : ['Boy', 'Girl'];
+    const inSimilar = new Set(similar.map((n) => n.slug));
     const siblings = unique([
         ...others.filter((n) => siblingGenders.includes(n.gender) && n.theme === self.theme && n.region === self.region),
         ...others.filter((n) => siblingGenders.includes(n.gender) && n.theme === self.theme),
-    ]).slice(0, LIMIT);
+    ]).filter((n) => !inSimilar.has(n.slug)).slice(0, LIMIT);
 
-    const sameStar = self.nakshatra ? others.filter((n) => n.nakshatra === self.nakshatra).slice(0, LIMIT) : [];
+    // Each name shows in one list only: the star list skips names already suggested above
+    const shown = new Set([...similar, ...siblings].map((n) => n.slug));
+    const sameStar = self.nakshatra ? others.filter((n) => n.nakshatra === self.nakshatra && !shown.has(n.slug)).slice(0, LIMIT) : [];
 
     const lists = [
         { title: 'Similar names', names: similar },

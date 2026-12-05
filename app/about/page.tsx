@@ -7,7 +7,7 @@ import { SITE_NAME, pageMeta } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta(
     '/about',
-    `About ${SITE_NAME}`,
+    'About us',
     `${SITE_NAME} is a free Indian baby name finder with meanings, origins, rashi, nakshatra and numerology.`,
 );
 

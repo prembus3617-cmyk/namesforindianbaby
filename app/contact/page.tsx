@@ -3,7 +3,7 @@ import InfoPage from '@/components/InfoPage';
 import { CONTACT_EMAIL } from '@/lib/contact';
 import { SITE_NAME, pageMeta } from '@/lib/site';
 
-export const metadata: Metadata = pageMeta('/contact', 'Contact us', `How to reach the ${SITE_NAME} team.`);
+export const metadata: Metadata = pageMeta('/contact', 'Contact us', `Contact the ${SITE_NAME} team to suggest a name, correct a meaning or ask a question about the site.`);
 
 export default function ContactPage() {
     return (

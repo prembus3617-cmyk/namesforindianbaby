@@ -6,7 +6,7 @@ import {
     GENDER_SLUGS, browseDescription, browseHeading, browsePath, nameHref, nakshatraSlug, parseNamesPath, rashiSlug,
 } from '@/lib/exploreUrls';
 import { findNames, getLetterCounts, getNameBySlug } from '@/lib/names';
-import { OG_BASE, nameImage, pageImage } from '@/lib/site';
+import { MIN_INDEXED_NAMES, OG_BASE, fitTitle, nameImage, pageImage } from '@/lib/site';
 import { NAKSHATRA_KEYS, RASHI_KEYS } from '@/lib/vedicAstrology';
 
 /**
@@ -51,11 +51,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
             };
         }
         const astro = [data.rashi && `${data.rashi} rashi`, data.nakshatra && `${data.nakshatra} nakshatra`].filter(Boolean).join(', ');
-        const title = `${data.name} – Meaning, Origin, Rashi & Nakshatra`;
+        const title = `${data.name}: Meaning, Origin, Rashi & Nakshatra`;
         const description = `${data.name} means "${data.meaning}". ${data.gender} name of ${data.origin.split('/')[0].trim()} origin${astro ? `, ${astro}` : ''}.`;
         const url = nameHref(data.slug);
         return {
-            title,
+            title: fitTitle(title),
             description,
             alternates: { canonical: url },
             openGraph: { ...OG_BASE, type: 'article', url, title: `${data.name} – ${data.meaning}`, description, images: nameImage(data.slug, data.name) },
@@ -70,11 +70,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const url = browsePath(f)!; // each page (including page 2, 3, ...) is its own canonical URL
     const { total } = await findNames(f); // same cached query the page runs
     return {
-        title,
+        title: fitTitle(title),
         description,
         alternates: { canonical: url },
-        // A valid but empty combination (e.g. a letter with no unisex names) stays usable but out of the index
-        robots: total === 0 ? { index: false, follow: true } : undefined,
+        // A combination with only a handful of names (e.g. unisex names starting with O) stays usable but out of the
+        // index: such thin pages count against the site in search. The sitemap leaves out the same pages.
+        robots: total < MIN_INDEXED_NAMES ? { index: false, follow: true } : undefined,
         openGraph: { ...OG_BASE, type: 'website', url, title, description, images: pageImage(heading, description) },
         twitter: { card: 'summary_large_image', title, description, images: pageImage(heading, description) },
     };

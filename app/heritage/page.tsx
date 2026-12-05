@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     ...pageMeta(
         '/heritage',
         'Indian naming traditions by region and language',
-        'How families across India choose names, from Sanskrit and Vedic roots to Tamil, Punjabi, Bengali, Telugu, Kannada, Marathi and Malayalam traditions, plus Sikh, Muslim and Christian names, with popular names from each.',
+        'How families across India choose names: Sanskrit, Tamil, Punjabi, Bengali, Telugu and other traditions, plus Muslim and Christian names.',
     ),
 };
 

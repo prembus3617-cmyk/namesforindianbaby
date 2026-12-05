@@ -8,7 +8,7 @@ import { NAKSHATRAS, RASHIS, getRashiInfo, nakshatrasForRashi, syllablesForRashi
 export const metadata: Metadata = {
     ...pageMeta(
         '/rashi',
-        'Baby names by rashi: starting letters chart for all 12 rashis',
+        'Rashi starting letters chart for baby names',
         'The traditional starting syllables for each rashi (moon sign) and nakshatra pada, with its ruling planet and the number of boy and girl names that fit.',
     ),
 };

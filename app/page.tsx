@@ -90,8 +90,14 @@ export default async function Home() {
             <section className="starfield relative overflow-hidden text-white">
                 <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:pb-20 sm:pt-16 md:grid-cols-[1.25fr_1fr]">
                     <div>
-                        <h1 className="text-gold-gradient font-display text-[2.6rem] leading-[1.04] tracking-[-0.04em] sm:text-6xl">
-                            A name to carry for a lifetime
+                        {/* The small line says what the site is, for search engines and first-time visitors */}
+                        <h1>
+                            <span className="mb-3 block text-sm font-bold uppercase tracking-[0.14em] text-marigold-300">
+                                Indian baby names with meanings, rashi &amp; nakshatra
+                            </span>
+                            <span className="text-gold-gradient block font-display text-[2.6rem] leading-[1.04] tracking-[-0.04em] sm:text-6xl">
+                                A name to carry for a lifetime
+                            </span>
                         </h1>
                         <p className="mt-5 max-w-xl text-lg text-night-100/85">
                             {total.toLocaleString('en-IN')} Indian baby names with meanings and origins. Search by sound or
