@@ -24,7 +24,7 @@ export default async function AboutPage() {
 
             <h2>What you can do here</h2>
             <ul>
-                <li>Search and filter names by gender, first letter, rashi, nakshatra, starting sound, numerology, religion and region.</li>
+                <li>Search and filter names by gender, first letter, rashi, nakshatra, starting sound, ending, numerology, religion and region.</li>
                 <li>Hear how a name is pronounced and read where it comes from.</li>
                 <li>Save favourites to a shortlist and share it with family on WhatsApp.</li>
                 <li>

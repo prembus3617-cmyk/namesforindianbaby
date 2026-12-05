@@ -28,6 +28,8 @@ interface Props {
 
 const LENGTHS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12];
 const SOUNDS = ['aa', 'ka', 'ki', 'sha', 'shi', 'vi', 'ri', 'ma', 'na', 'pra', 'ha', 'di', 'an', 'ar', 'dev', 'sa', 'ta', 'ya'];
+/** Common Indian name endings, offered as suggestions in the ends-with box */
+const ENDINGS = ['a', 'i', 'an', 'av', 'esh', 'ika', 'ita', 'ini', 'ya', 'raj', 'deep', 'preet', 'veer', 'nath', 'dev'];
 
 /**
  * Search box + Gender / Rashi / Nakshatra / Letter dropdowns. Every change navigates to the matching URL: a clean,
@@ -86,6 +88,17 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
         setSyncedSound(filters.sound ?? '');
         setSound(filters.sound ?? '');
     }
+    const [end, setEnd] = useState(filters.end ?? '');
+    // And the ends-with box
+    const [syncedEnd, setSyncedEnd] = useState(filters.end ?? '');
+    if ((filters.end ?? '') !== syncedEnd) {
+        setSyncedEnd(filters.end ?? '');
+        setEnd(filters.end ?? '');
+    }
+    const applyEnd = () => {
+        const v = end.toLowerCase().replace(/[^a-z]/g, '').slice(0, 5);
+        if (v !== (filters.end ?? '')) go({ end: v || undefined });
+    };
     const count = (key: string) => (counts[key] ? ` (${counts[key].toLocaleString('en-IN')})` : '');
     const applySound = () => {
         const v = sound.toLowerCase().replace(/[^a-z]/g, '').slice(0, 5);
@@ -165,7 +178,7 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
                 <button
                     type="button"
                     disabled={!anyFilter}
-                    onClick={() => { setQ(''); setSyncedQ(''); setSound(''); startTransition(() => router.push('/names', { scroll: false })); }}
+                    onClick={() => { setQ(''); setSyncedQ(''); setSound(''); setEnd(''); startTransition(() => router.push('/names', { scroll: false })); }}
                     className="w-full rounded-xl px-4 py-2.5 text-[0.95rem] font-medium text-ink-soft hover:bg-night-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     Clear
@@ -184,7 +197,7 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
                     {moreOpen ? 'Fewer filters' : 'More filters'}
                     {extras > 0 && <span className="rounded-full bg-marigold-400 px-2 text-xs text-night-950">{extras}</span>}
                 </button>
-                <span className="ml-3 text-sm text-ink-faint">Numerology, theme, religion, region, starting sound, length and sort order</span>
+                <span className="ml-3 text-sm text-ink-faint">Numerology, theme, religion, region, starting sound, ending, length and sort order</span>
             </div>
 
             {moreOpen && (
@@ -231,24 +244,43 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
                             {ROOTS.filter((r) => counts[`root|${r}`]).map((r) => <option key={r} value={r}>{r}{count(`root|${r}`)}</option>)}
                         </select>
                     </label>
-                    <label className="block">
-                        <span className={labelClass}>Starts with the sound</span>
-                        <input
-                            type="text"
-                            list="sound-ideas"
-                            value={sound}
-                            onChange={(e) => setSound(e.target.value)}
-                            onBlur={applySound}
-                            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applySound(); } }}
-                            maxLength={5}
-                            autoComplete="off"
-                            placeholder="e.g. Sha, Pra, Vi"
-                            className={selectClass}
-                        />
+                    <fieldset className="block">
+                        <legend className={labelClass}>Starts with / ends with</legend>
+                        <div className="flex gap-2">
+                            <input
+                                type="text"
+                                aria-label="Starts with the sound"
+                                list="sound-ideas"
+                                value={sound}
+                                onChange={(e) => setSound(e.target.value)}
+                                onBlur={applySound}
+                                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applySound(); } }}
+                                maxLength={5}
+                                autoComplete="off"
+                                placeholder="Sha, Vi"
+                                className={selectClass}
+                            />
+                            <input
+                                type="text"
+                                aria-label="Ends with"
+                                list="end-ideas"
+                                value={end}
+                                onChange={(e) => setEnd(e.target.value)}
+                                onBlur={applyEnd}
+                                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyEnd(); } }}
+                                maxLength={5}
+                                autoComplete="off"
+                                placeholder="ika, an"
+                                className={selectClass}
+                            />
+                        </div>
                         <datalist id="sound-ideas">
                             {SOUNDS.map((s) => <option key={s} value={s.charAt(0).toUpperCase() + s.slice(1)} />)}
                         </datalist>
-                    </label>
+                        <datalist id="end-ideas">
+                            {ENDINGS.map((s) => <option key={s} value={s} />)}
+                        </datalist>
+                    </fieldset>
                     <fieldset className="block">
                         <legend className={labelClass}>Number of letters</legend>
                         <div className="flex gap-2">

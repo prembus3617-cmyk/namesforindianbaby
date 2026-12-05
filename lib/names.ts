@@ -48,6 +48,7 @@ export function parseNameFilters(params: RawParams): NameFilters {
         return Number.isInteger(n) && n >= min && n <= max ? n : undefined;
     };
     const sound = first(params.sound)?.toLowerCase().replace(/[^a-z]/g, '').slice(0, 5);
+    const end = first(params.end)?.toLowerCase().replace(/[^a-z]/g, '').slice(0, 5);
     const f: NameFilters = {
         num: int(first(params.num), 1, 9),
         religion: isReligion(first(params.religion)) ? (first(params.religion) as NameFilters['religion']) : undefined,
@@ -55,6 +56,7 @@ export function parseNameFilters(params: RawParams): NameFilters {
         root: isRoot(first(params.root)) ? (first(params.root) as NameFilters['root']) : undefined,
         theme: isTheme(first(params.theme)) ? (first(params.theme) as NameFilters['theme']) : undefined,
         sound: sound || undefined,
+        end: end || undefined,
         minLen: int(first(params.minLen), 2, 15),
         maxLen: int(first(params.maxLen), 2, 15),
         sort: first(params.sort) === 'az' ? 'az' : undefined,
@@ -369,7 +371,8 @@ export const getNameIndex = unstable_cache(getNameIndexUncached, ['getNameIndex-
 });
 
 export function indexMatches(n: NameIndexEntry, f: NameFilters): boolean {
-    const len = n.name.replace(/[^a-z]/gi, '').length;
+    const letters = n.name.replace(/[^a-z]/gi, '');
+    const len = letters.length;
     return genderMatches(n.gender, f.gender)
         && (!f.rashi || n.rashi === f.rashi)
         && (!f.nakshatra || n.nakshatra === f.nakshatra)
@@ -381,6 +384,7 @@ export function indexMatches(n: NameIndexEntry, f: NameFilters): boolean {
         && (!f.root || n.root === f.root)
         && (!f.theme || (f.theme === 'trending' ? n.trending : n.theme === f.theme))
         && (!f.sound || n.name.toLowerCase().startsWith(f.sound))
+        && (!f.end || letters.toLowerCase().endsWith(f.end))
         && (!f.minLen || len >= Math.min(f.minLen, f.maxLen ?? f.minLen))
         && (!f.maxLen || len <= Math.max(f.maxLen, f.minLen ?? f.maxLen));
 }

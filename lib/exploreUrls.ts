@@ -35,6 +35,8 @@ export interface NameFilters {
     theme?: ThemeKey;
     /** The sound a name starts with, e.g. "sha" (lower case, letters only) */
     sound?: string;
+    /** The letters a name ends with, e.g. "ika" (lower case, letters only) */
+    end?: string;
     minLen?: number;
     maxLen?: number;
     /** Default order is most popular first */
@@ -42,7 +44,7 @@ export interface NameFilters {
 }
 
 /** The filters beyond gender, rashi, nakshatra and letter. Any of them sends a browse to the search page. */
-export const EXTRA_FILTER_KEYS = ['num', 'religion', 'region', 'root', 'theme', 'sound', 'minLen', 'maxLen', 'sort'] as const;
+export const EXTRA_FILTER_KEYS = ['num', 'religion', 'region', 'root', 'theme', 'sound', 'end', 'minLen', 'maxLen', 'sort'] as const;
 export const countExtraFilters = (f: NameFilters) => EXTRA_FILTER_KEYS.filter((k) => f[k] != null && f[k] !== '').length;
 
 const toUrlSlug = (s: string) => s.toLowerCase().replace(/\s+/g, '-');

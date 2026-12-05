@@ -27,6 +27,7 @@ function removableFilters(f: NameFilters): { label: string; href: string }[] {
     if (f.gender) out.push({ label: `${f.gender.toLowerCase()} only`, href: drop({ gender: undefined }) });
     if (f.letter) out.push({ label: `letter ${f.letter}`, href: drop({ letter: undefined }) });
     if (f.sound) out.push({ label: `sound “${f.sound}”`, href: drop({ sound: undefined }) });
+    if (f.end) out.push({ label: `ends with “${f.end}”`, href: drop({ end: undefined }) });
     if (f.nakshatra) out.push({ label: `${f.nakshatra} nakshatra`, href: drop({ nakshatra: undefined }) });
     if (f.rashi) out.push({ label: `${f.rashi} rashi`, href: drop({ rashi: undefined }) });
     if (f.religion) out.push({ label: 'religion', href: drop({ religion: undefined }) });
