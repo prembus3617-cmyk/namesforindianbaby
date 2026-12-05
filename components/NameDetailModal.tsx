@@ -122,7 +122,7 @@ export default function NameDetailModal({ name, onClose }: Props) {
                         </>
                     )}
 
-                    {/* Tools, folded away until tapped */}
+                    {/* Tools: the domain check stays folded away until tapped */}
                     <div className="mt-4 border-t border-mist">
                         {/* Read-only: the star this name's first syllable belongs to, worked out from the chart */}
                         <section aria-labelledby="best-nakshatra" className="border-b border-mist py-3.5">
@@ -151,9 +151,12 @@ export default function NameDetailModal({ name, onClose }: Props) {
                                 </Link>
                             </p>
                         </section>
-                        <Accordion title="Family monogram" hint={`${name.name}'s initials with your family's`}>
+                        {/* Always open: parents enjoy trying their initials, so it shouldn't hide behind a tap */}
+                        <section aria-labelledby="family-monogram" className="border-b border-mist pt-3.5 pb-4">
+                            <h3 id="family-monogram" className="font-bold text-ink">Family monogram</h3>
+                            <p className="mb-3 text-sm text-ink-faint">{name.name}&apos;s initials with your family&apos;s</p>
                             <FamilyMonogram name={name.name} bare />
-                        </Accordion>
+                        </section>
                         <Accordion title={`Is ${name.name} free online?`} hint=".com, .in and social handles">
                             <DomainCheck initialName={name.name} compact />
                         </Accordion>
