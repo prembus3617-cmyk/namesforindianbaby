@@ -123,7 +123,7 @@ export default function BirthCityField({ place, onChange, fallbackLabel, fieldCl
             {open && text.trim().length > 1 && matches.length === 0 && (
                 <p className="mt-1 text-sm text-ink-soft">No city by that name in our list. Try a nearby city, or choose a time zone below.</p>
             )}
-            <button type="button" onClick={() => { setByZone(true); onChange(null); }} className="mt-1 text-sm text-marigold-700 underline-offset-4 hover:underline">
+            <button type="button" onClick={() => { setByZone(true); onChange(null); }} className="mt-1 py-1.5 text-sm text-marigold-700 underline-offset-4 hover:underline">
                 City not listed? Choose a time zone
             </button>
         </div>

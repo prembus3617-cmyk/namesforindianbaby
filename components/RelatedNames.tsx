@@ -16,13 +16,19 @@ export default async function RelatedNames({ data }: { data: NameRecord }) {
     if (!self) return null;
     const others = all.filter((n) => n.slug !== data.slug);
 
-    // Names the record lists as similar first, then the same gender, theme and first letter
+    // Names the record lists as similar first, then names of the same gender from the same region (a Tamil name
+    // suggests Tamil names), preferring the same first letter and theme, before any name with the same feel
     const byName = new Map(others.map((n) => [n.name.toLowerCase(), n]));
     const listed = (data.similar ?? []).map((s) => byName.get(s.toLowerCase())).filter((n): n is NameIndexEntry => !!n);
+    const sameGender = others.filter((n) => n.gender === self.gender);
+    const sameRegion = self.region ? sameGender.filter((n) => n.region === self.region) : [];
     const similar = unique([
         ...listed,
-        ...others.filter((n) => n.gender === self.gender && n.theme === self.theme && n.letter === self.letter),
-        ...others.filter((n) => n.gender === self.gender && n.theme === self.theme),
+        ...sameRegion.filter((n) => n.letter === self.letter && n.theme === self.theme),
+        ...sameRegion.filter((n) => n.letter === self.letter),
+        ...sameRegion.filter((n) => n.theme === self.theme),
+        ...sameGender.filter((n) => n.theme === self.theme && n.letter === self.letter),
+        ...sameGender.filter((n) => n.theme === self.theme),
     ]).slice(0, LIMIT);
 
     // A brother or sister: the other gender (both for a unisex name), same feel
@@ -44,7 +50,7 @@ export default async function RelatedNames({ data }: { data: NameRecord }) {
     return (
         <section aria-label="Related names" className="grid gap-8 md:grid-cols-3">
             {lists.map((l) => (
-                <div key={l.title}>
+                <div key={l.title} className="min-w-0">
                     <h2 className="font-display text-2xl text-ink">{l.title}</h2>
                     <ul className="mt-3 divide-y divide-mist overflow-hidden rounded-2xl border border-mist bg-white">
                         {l.names.map((n) => (

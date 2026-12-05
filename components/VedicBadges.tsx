@@ -1,4 +1,4 @@
-import { getRashiInfo, type Nakshatra, type Rashi } from '@/lib/vedicAstrology';
+import { chartLetterSwap, getRashiInfo, type Nakshatra, type Rashi } from '@/lib/vedicAstrology';
 import type { AstroSource } from '@/lib/vedicAstrology';
 
 interface Props {
@@ -6,6 +6,8 @@ interface Props {
     nakshatra: Nakshatra | null;
     pada?: 1 | 2 | 3 | 4 | null;
     startingSyllable?: string;
+    /** The name itself, to explain when the chart spells its first letter differently (B read as V). */
+    name?: string;
     astroSource?: AstroSource;
     /** "inline": one quiet line for cards. "full": badges for the detail popup and name page. */
     variant?: 'inline' | 'full';
@@ -13,7 +15,7 @@ interface Props {
 }
 
 /** Rashi / Nakshatra / starting-syllable badges. Renders nothing if neither rashi nor nakshatra is known. */
-export default function VedicBadges({ rashi, nakshatra, pada, startingSyllable, astroSource, variant = 'full', className = '' }: Props) {
+export default function VedicBadges({ rashi, nakshatra, pada, startingSyllable, name, astroSource, variant = 'full', className = '' }: Props) {
     if (!rashi && !nakshatra) return null;
     const info = rashi ? getRashiInfo(rashi) : null;
 
@@ -44,6 +46,7 @@ export default function VedicBadges({ rashi, nakshatra, pada, startingSyllable, 
                 {startingSyllable && (
                     <li className="inline-flex items-center gap-1.5 rounded-full border border-mist bg-white px-3 py-1 text-sm text-ink-soft">
                         Starts with <span className="font-bold text-ink">“{startingSyllable}”</span>
+                        <SwapNote name={name} syllable={startingSyllable} />
                     </li>
                 )}
             </ul>
@@ -54,4 +57,10 @@ export default function VedicBadges({ rashi, nakshatra, pada, startingSyllable, 
             )}
         </div>
     );
+}
+
+/** "(B read as V)" after a starting syllable whose letter differs from the name's own first letter. */
+export function SwapNote({ name, syllable }: { name?: string; syllable?: string | null }) {
+    const swap = name ? chartLetterSwap(name, syllable) : null;
+    return swap ? <span className="text-ink-soft">({swap.said} read as {swap.chart})</span> : null;
 }

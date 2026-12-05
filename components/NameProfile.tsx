@@ -31,7 +31,8 @@ export default function NameProfile({ data }: { data: NameRecord }) {
                         <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${GENDER_DOT[data.gender] ?? 'bg-night-300'}`} />
                         {data.gender} name, {data.origin}
                     </p>
-                    <h1 className="mt-2 break-words font-display text-6xl leading-[1.05] sm:text-8xl">{data.name}</h1>
+                    {/* Long names get a smaller size so they fit on a phone without breaking inside the word */}
+                    <h1 className={`mt-2 break-words font-display leading-[1.05] ${headingSize(data.name)}`}>{data.name}</h1>
                     {data.script && (
                         <p {...scriptLang(data.script)} className="mt-2 text-3xl leading-snug text-marigold-300 sm:text-4xl">
                             <span className="sr-only">Written as </span>{data.script}
@@ -61,6 +62,7 @@ export default function NameProfile({ data }: { data: NameRecord }) {
                             nakshatra={data.nakshatra}
                             pada={data.pada}
                             startingSyllable={data.startingSyllable}
+                            name={data.name}
                             astroSource={data.astroSource}
                         />
                     </div>
@@ -106,4 +108,11 @@ export function DomainLink({ name, slug }: { name: string; slug: string }) {
             <span className="shrink-0 rounded-full bg-marigold-400 px-4 py-1.5 font-bold text-night-950">Check</span>
         </Link>
     );
+}
+
+/** Heading size by name length: a 15-letter name at the usual size is wider than a phone screen. */
+function headingSize(name: string): string {
+    if (name.length > 12) return 'text-4xl sm:text-7xl';
+    if (name.length > 9) return 'text-5xl sm:text-8xl';
+    return 'text-6xl sm:text-8xl';
 }

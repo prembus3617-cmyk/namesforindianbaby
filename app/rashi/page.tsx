@@ -38,9 +38,10 @@ export default async function RashiChartPage() {
             <div className="mx-auto max-w-6xl px-4 py-12">
                 <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {RASHIS.map((r) => {
+                        // Boy and girl counts already include unisex names (as the names list does), so count them once in All
                         const boys = count('Boy', r.key);
                         const girls = count('Girl', r.key);
-                        const all = count('Boy', r.key) + count('Girl', r.key) + count('Unisex', r.key);
+                        const all = boys + girls - count('Unisex', r.key);
                         return (
                             <li key={r.key} className="flex flex-col rounded-2xl border border-mist bg-white p-5">
                                 <div className="flex items-center gap-3">

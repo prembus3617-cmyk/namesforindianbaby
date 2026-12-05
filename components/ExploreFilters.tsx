@@ -75,6 +75,10 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
     const extras = countExtraFilters(filters);
     const anyFilter = Boolean(filters.rashi || filters.nakshatra || filters.gender || filters.letter || filters.q || q || extras);
     const [moreOpen, setMoreOpen] = useState(extras > 0);
+    // On phones only the search box shows until "Filters" is tapped, so names appear on the first screen
+    const chosen = [filters.gender, filters.rashi, filters.nakshatra, filters.letter].filter(Boolean).length + extras;
+    const [phoneOpen, setPhoneOpen] = useState(false);
+    const phoneHide = phoneOpen ? '' : 'max-sm:hidden';
     const [sound, setSound] = useState(filters.sound ?? '');
     // Same for the sound box: follow the page when its sound changes from outside (back button, a link)
     const [syncedSound, setSyncedSound] = useState(filters.sound ?? '');
@@ -107,7 +111,19 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
                 />
             </label>
 
-            <label className="block">
+            <button
+                type="button"
+                onClick={() => setPhoneOpen((o) => !o)}
+                aria-expanded={phoneOpen}
+                aria-controls="name-filters"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-mist px-4 py-2.5 text-[0.95rem] font-bold text-ink-soft sm:hidden"
+            >
+                <SlidersHorizontal aria-hidden className="h-4 w-4" />
+                {phoneOpen ? 'Hide filters' : 'Filters'}
+                {chosen > 0 && <span className="rounded-full bg-marigold-400 px-2 text-xs text-night-950">{chosen}</span>}
+            </button>
+
+            <label id="name-filters" className={`block ${phoneHide}`}>
                 <span className={labelClass}>Gender</span>
                 <select value={filters.gender ?? ''} onChange={(e) => go({ gender: (e.target.value || undefined) as Gender | undefined })} className={selectClass}>
                     <option value="">All</option>
@@ -115,7 +131,7 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
                 </select>
             </label>
 
-            <label className="block">
+            <label className={`block ${phoneHide}`}>
                 <span className={labelClass}>Rashi (moon sign)</span>
                 <select value={filters.rashi ?? ''} onChange={(e) => onRashi(e.target.value)} className={selectClass}>
                     <option value="">All rashis</option>
@@ -125,7 +141,7 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
                 </select>
             </label>
 
-            <label className="block">
+            <label className={`block ${phoneHide}`}>
                 <span className={labelClass}>Nakshatra (birth star)</span>
                 <select
                     value={filters.nakshatra ?? ''}
@@ -137,7 +153,7 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
                 </select>
             </label>
 
-            <label className="block">
+            <label className={`block ${phoneHide}`}>
                 <span className={labelClass}>Letter</span>
                 <select value={filters.letter ?? ''} onChange={(e) => go({ letter: e.target.value || undefined })} className={selectClass}>
                     <option value="">Any</option>
@@ -145,7 +161,7 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
                 </select>
             </label>
 
-            <div className="flex items-end">
+            <div className={`flex items-end ${anyFilter ? phoneHide : 'invisible max-sm:hidden'}`}>
                 <button
                     type="button"
                     disabled={!anyFilter}
@@ -156,7 +172,7 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
                 </button>
             </div>
 
-            <div className="col-span-full border-t border-mist pt-3">
+            <div className={`col-span-full border-t border-mist pt-3 ${phoneHide}`}>
                 <button
                     type="button"
                     onClick={() => setMoreOpen((o) => !o)}
@@ -172,7 +188,7 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
             </div>
 
             {moreOpen && (
-                <div id="more-filters" className="col-span-full grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div id="more-filters" className={`${phoneHide} col-span-full grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4`}>
                     <label className="block">
                         <span className={labelClass}>Sort by</span>
                         <select value={filters.sort ?? ''} onChange={(e) => go({ sort: e.target.value === 'az' ? 'az' : undefined })} className={selectClass}>

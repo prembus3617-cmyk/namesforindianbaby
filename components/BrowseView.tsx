@@ -84,7 +84,7 @@ export default async function BrowseView({ filters, results, liveSearch = false 
             <p className="mt-6 text-sm text-ink-faint" aria-live="polite">
                 {total === 0
                     ? 'No names match these filters yet.'
-                    : `Showing ${(page - 1) * PAGE_SIZE + 1}–${(page - 1) * PAGE_SIZE + items.length} of ${total} ${total === 1 ? 'name' : 'names'}`}
+                    : `Showing ${(page - 1) * PAGE_SIZE + 1}–${(page - 1) * PAGE_SIZE + items.length} of ${total.toLocaleString('en-IN')} ${total === 1 ? 'name' : 'names'}`}
             </p>
 
             <div className="mt-4">

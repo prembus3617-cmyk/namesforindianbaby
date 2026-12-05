@@ -203,7 +203,7 @@ export default async function Home() {
                 </ul>
                 <p className="mt-6 text-sm text-ink-soft">
                     Tap any name to see a family monogram preview and check its domain in one place.{' '}
-                    <Link href="/tools" className="font-medium text-marigold-700 underline-offset-4 hover:underline">All tools →</Link>
+                    <Link href="/tools" className="inline-block py-1.5 font-medium text-marigold-700 underline-offset-4 hover:underline">All tools →</Link>
                 </p>
             </section>
 

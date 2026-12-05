@@ -307,3 +307,14 @@ export function resolveVedicProfile(input: VedicInput): VedicProfile {
     const source: AstroSource = manualCount === 0 ? 'derived' : manualCount === 3 || (storedNak && storedRashi) ? 'manual' : 'partial';
     return { rashi, nakshatra, pada, startingSyllable, typedSyllable: derived.typedSyllable, source };
 }
+
+/**
+ * When the chart spells a name's first sound with a different letter (it groups B with V, Z with J, F with Ph...),
+ * the two letters to explain it, e.g. Balasubramanian, "Va" → { said: "B", chart: "V" }. Null when they match.
+ */
+export function chartLetterSwap(name: string, syllable: string | null | undefined): { said: string; chart: string } | null {
+    if (!syllable) return null;
+    const said = squash(name).charAt(0);
+    const chart = squash(syllable).charAt(0);
+    return said && chart && said !== chart ? { said: said.toUpperCase(), chart: chart.toUpperCase() } : null;
+}

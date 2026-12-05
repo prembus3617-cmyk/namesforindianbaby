@@ -12,6 +12,7 @@ import Accordion from './Accordion';
 import FamilyMonogram from './FamilyMonogram';
 import ListenButton from './ListenButton';
 import ShortlistButton from './ShortlistButton';
+import { SwapNote } from './VedicBadges';
 import DomainCheck from './tools/DomainCheck';
 import WhatsAppShare from './WhatsAppShare';
 
@@ -134,8 +135,8 @@ export default function NameDetailModal({ name, onClose }: Props) {
                                         {name.nakshatra}{name.pada ? <span className="text-night-100/80">· Pada {name.pada}</span> : null}
                                     </li>
                                     {name.startingSyllable && (
-                                        <li className="inline-flex items-center rounded-full bg-marigold-50 px-3 py-1 text-marigold-800 ring-1 ring-marigold-100">
-                                            Starts with “{name.startingSyllable}”
+                                        <li className="inline-flex items-center gap-1 rounded-full bg-marigold-50 px-3 py-1 text-marigold-800 ring-1 ring-marigold-100">
+                                            Starts with “{name.startingSyllable}” <SwapNote name={name.name} syllable={name.startingSyllable} />
                                         </li>
                                     )}
                                 </ul>

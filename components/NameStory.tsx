@@ -1,6 +1,6 @@
 import type { NameRecord } from '@/lib/nameRecord';
 import { NUMBER_TRAITS, numerologyFor } from '@/lib/numerology';
-import { getNakshatraInfo, getRashiInfo, syllablesForRashi } from '@/lib/vedicAstrology';
+import { chartLetterSwap, getNakshatraInfo, getRashiInfo, syllablesForRashi } from '@/lib/vedicAstrology';
 
 /**
  * Plain-language explanation of a name: its roots, how its rashi and nakshatra come from its first syllable, the
@@ -10,12 +10,13 @@ export default function NameStory({ data, compact = false }: { data: NameRecord;
     const rashi = data.rashi ? getRashiInfo(data.rashi) : null;
     const padaSyllable = data.nakshatra && data.pada ? getNakshatraInfo(data.nakshatra).padas[data.pada - 1]?.syllable : null;
     const num = numerologyFor(data.name, data.numerology);
+    const swap = chartLetterSwap(data.name, data.startingSyllable);
     const roots = data.origin.split('/').map((s) => s.trim()).join(' and ');
 
     const sentences = [
         `${data.name} has ${roots} roots and is understood as “${data.meaning}”.`,
         data.nakshatra && padaSyllable && rashi
-            ? `Its opening sound “${data.startingSyllable}” matches the “${padaSyllable}” syllable of ${data.nakshatra} nakshatra${data.pada ? ` (pada ${data.pada})` : ''}, which belongs to ${rashi.key} rashi in the traditional naming chart.`
+            ? `${swap ? `Its first letter “${swap.said}” is read as “${swap.chart}”, so its` : 'Its'} opening sound “${data.startingSyllable}” matches the “${padaSyllable}” syllable of ${data.nakshatra} nakshatra${data.pada ? ` (pada ${data.pada})` : ''}, which belongs to ${rashi.key} rashi in the traditional naming chart.`
             : null,
     ].filter(Boolean);
 
