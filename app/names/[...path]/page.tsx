@@ -39,20 +39,20 @@ async function resolve(params: Params) {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
     const parsed = await resolve(params);
-    if (!parsed) return { title: 'Page Not Found', robots: { index: false, follow: true } };
+    if (!parsed) return { title: 'Page not found', robots: { index: false, follow: true } };
 
     if (parsed.kind === 'name') {
         const data = await getNameBySlug(parsed.slug);
         if (!data) {
             return {
-                title: 'Name Not Found',
+                title: 'Name not found',
                 description: 'The baby name you are looking for does not exist in our directory.',
                 robots: { index: false, follow: true },
             };
         }
         const astro = [data.rashi && `${data.rashi} rashi`, data.nakshatra && `${data.nakshatra} nakshatra`].filter(Boolean).join(', ');
         const title = `${data.name} – Meaning, Origin, Rashi & Nakshatra`;
-        const description = `${data.name} means "${data.meaning}". ${data.gender} name of ${data.origin} origin${astro ? `, ${astro}` : ''}.`;
+        const description = `${data.name} means "${data.meaning}". ${data.gender} name of ${data.origin.split('/')[0].trim()} origin${astro ? `, ${astro}` : ''}.`;
         const url = nameHref(data.slug);
         return {
             title,

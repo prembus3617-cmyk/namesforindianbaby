@@ -31,8 +31,9 @@ export function useShortlist() {
     const save = useCallback((next: ShortlistItem[]) => setRaw(next.length ? JSON.stringify(next) : null), [setRaw]);
     const has = useCallback((slug: string) => items.some((i) => i.slug === slug), [items]);
     const remove = useCallback((slug: string) => save(items.filter((i) => i.slug !== slug)), [items, save]);
+    /** Adds or removes the name; returns false if the browser wouldn't save the change. */
     const toggle = useCallback(
-        (n: ShortlistItem) =>
+        (n: ShortlistItem): boolean =>
             has(n.slug)
                 ? remove(n.slug)
                 : save([{ slug: n.slug, name: n.name, gender: n.gender, meaning: n.meaning }, ...items]),

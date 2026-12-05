@@ -17,14 +17,17 @@ function read(key: string): string | null {
     }
 }
 
-export function writeStored(key: string, value: string | null) {
+/** Saves the value; returns false when the browser won't store it (private mode, strict settings, full storage). */
+export function writeStored(key: string, value: string | null): boolean {
+    let ok = true;
     try {
         if (value === null) window.localStorage.removeItem(key);
         else window.localStorage.setItem(key, value);
     } catch {
-        /* storage unavailable: keep going without remembering */
+        ok = false; // storage unavailable: keep going without remembering
     }
     window.dispatchEvent(new CustomEvent(EVENT, { detail: key }));
+    return ok;
 }
 
 function subscribe(onChange: () => void) {
@@ -36,7 +39,7 @@ function subscribe(onChange: () => void) {
     };
 }
 
-export function useStoredValue(key: string): [string | null, (value: string | null) => void] {
+export function useStoredValue(key: string): [string | null, (value: string | null) => boolean] {
     const value = useSyncExternalStore(subscribe, () => read(key), () => null);
     const set = useCallback((v: string | null) => writeStored(key, v), [key]);
     return [value, set];

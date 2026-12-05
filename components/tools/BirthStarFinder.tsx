@@ -229,6 +229,13 @@ function GenderNames({ title, gender, names, star }: { title: string; gender: 'B
                         : `none start with “${star.syllable}” yet`}
                 </span>
             </h3>
+            {names.soundAlike > 0 && (
+                <p className="mt-2 text-ink-soft">
+                    {star.nakshatra} has few names of its own, so {names.total > 0 ? 'after them come' : 'here are'} names that start with a
+                    similar sound ({syllablesForNakshatra(star.nakshatra).map((s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')).join(', ')}),
+                    which many families also accept.
+                </p>
+            )}
             {names.items.length > 0
                 ? <div className="mt-4"><NameGrid names={names.items} /></div>
                 : <p className="mt-2 text-ink-soft">No {gender.toLowerCase()} names for {star.nakshatra} yet.</p>}

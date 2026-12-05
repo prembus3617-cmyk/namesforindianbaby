@@ -203,7 +203,7 @@ function NameList({ cards }: { cards: DeckCard[] }) {
 function SendToPartner({ deck, likes, gender, seed }: { deck: DeckCard[]; likes: number[]; gender: MatchGender; seed: string }) {
     const [copied, setCopied] = useState(false);
     const link = `${SITE_URL}/tools/match?g=${gender}&s=${seed}&p=${formatLikes(likes)}`;
-    const message = `Let's pick our baby's name together! I've swiped through ${deck.length} names. Swipe the same ones and we'll see which we both love: ${link}`;
+    const message = `Let’s pick our baby’s name together! I’ve swiped through ${deck.length} names. Swipe the same ones and we’ll see which we both love: ${link}`;
 
     async function copy() {
         try {

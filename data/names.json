@@ -2691,7 +2691,7 @@
   {
     "name": "Zoya",
     "gender": "Girl",
-    "origin": "Arabic / Persian",
+    "origin": "Greek / Persian",
     "meaning": "Alive, full of life",
     "pronunciation": "/zoh-yaa/",
     "vibe": "Melodic & Short",
@@ -10076,7 +10076,7 @@
   {
     "name": "Fiona",
     "gender": "Girl",
-    "meaning": "Fair",
+    "meaning": "Pure, bright",
     "origin": "Gaelic / Christian"
   },
   {
@@ -10124,7 +10124,7 @@
   {
     "name": "Gaurang",
     "gender": "Boy",
-    "meaning": "Fair-complexioned, Chaitanya",
+    "meaning": "Radiant, golden one; Chaitanya Mahaprabhu",
     "origin": "Sanskrit"
   },
   {
@@ -10593,7 +10593,7 @@
   {
     "name": "Gour",
     "gender": "Boy",
-    "meaning": "Fair, Chaitanya",
+    "meaning": "Radiant, golden one; Chaitanya Mahaprabhu",
     "origin": "Bengali"
   },
   {
@@ -10617,7 +10617,7 @@
   {
     "name": "Gaurango",
     "gender": "Boy",
-    "meaning": "Fair-bodied, Chaitanya",
+    "meaning": "Radiant, golden one; Chaitanya Mahaprabhu",
     "origin": "Bengali"
   },
   {
@@ -10785,7 +10785,7 @@
   {
     "name": "Gauri",
     "gender": "Girl",
-    "meaning": "Fair, Goddess Parvati",
+    "meaning": "Bright, radiant; Goddess Parvati",
     "origin": "Sanskrit",
     "script": "गौरी",
     "pronunciation": "/gou-ree/",
@@ -10930,7 +10930,7 @@
   {
     "name": "Gourika",
     "gender": "Girl",
-    "meaning": "Fair girl",
+    "meaning": "Bright, radiant girl",
     "origin": "Sanskrit"
   },
   {
@@ -11183,7 +11183,7 @@
   {
     "name": "Gaurangi",
     "gender": "Girl",
-    "meaning": "Fair-complexioned",
+    "meaning": "Radiant, golden one",
     "origin": "Sanskrit"
   },
   {
@@ -11255,7 +11255,7 @@
   {
     "name": "Gaurangini",
     "gender": "Girl",
-    "meaning": "Fair-bodied",
+    "meaning": "Radiant, golden one",
     "origin": "Sanskrit"
   },
   {
@@ -11775,7 +11775,7 @@
   {
     "name": "Hashim",
     "gender": "Boy",
-    "meaning": "Crusher of evil",
+    "meaning": "One who breaks bread, generous",
     "origin": "Arabic / Urdu"
   },
   {
@@ -13756,7 +13756,7 @@
   },
   {
     "name": "Inderpreet",
-    "gender": "Girl",
+    "gender": "Unisex",
     "meaning": "Love of God",
     "origin": "Punjabi / Sikh"
   },
@@ -14962,7 +14962,7 @@
   {
     "name": "Jenifer",
     "gender": "Girl",
-    "meaning": "Fair one",
+    "meaning": "Pure, blessed one",
     "origin": "Welsh / Christian"
   },
   {
@@ -16310,7 +16310,7 @@
     "name": "Kiara",
     "gender": "Girl",
     "meaning": "Bright, clear",
-    "origin": "Modern",
+    "origin": "Italian / Modern",
     "script": "कियारा",
     "pronunciation": "/ki-aa-raa/",
     "similar": [
@@ -19147,8 +19147,8 @@
   {
     "name": "Myra",
     "gender": "Girl",
-    "meaning": "Sweet, beloved",
-    "origin": "Sanskrit",
+    "meaning": "Sweet, beloved; fragrant myrrh",
+    "origin": "Greek / Modern Indian",
     "script": "मायरा",
     "pronunciation": "/my-raa/",
     "similar": [
@@ -19527,7 +19527,7 @@
   {
     "name": "Mahasweta",
     "gender": "Girl",
-    "meaning": "Fair one, Goddess Saraswati",
+    "meaning": "Pure and radiant, Goddess Saraswati",
     "origin": "Bengali"
   },
   {
@@ -21015,7 +21015,7 @@
   },
   {
     "name": "Navpreet",
-    "gender": "Girl",
+    "gender": "Unisex",
     "meaning": "New love",
     "origin": "Punjabi / Sikh"
   },
@@ -27440,7 +27440,7 @@
   },
   {
     "name": "Sukhpreet",
-    "gender": "Girl",
+    "gender": "Unisex",
     "meaning": "One who loves peace",
     "origin": "Punjabi / Sikh"
   },
@@ -32993,7 +32993,7 @@
   {
     "name": "Maurice",
     "gender": "Boy",
-    "meaning": "Dark-skinned",
+    "meaning": "From the Moors",
     "origin": "Latin / Christian"
   },
   {
@@ -33539,7 +33539,7 @@
   {
     "name": "Jacqueline",
     "gender": "Girl",
-    "meaning": "He who supplants",
+    "meaning": "Supplanter; feminine of Jacques (Jacob)",
     "origin": "French / Christian"
   },
   {
@@ -33563,7 +33563,7 @@
   {
     "name": "Jennifer",
     "gender": "Girl",
-    "meaning": "White, fair one",
+    "meaning": "Pure, blessed one",
     "origin": "Welsh / Christian"
   },
   {
@@ -33690,7 +33690,7 @@
     "name": "Merin",
     "gender": "Girl",
     "meaning": "Of the sea",
-    "origin": "Malayalam / Christian ?"
+    "origin": "Malayalam / Christian"
   },
   {
     "name": "Miriam",
@@ -34128,7 +34128,7 @@
     "name": "Ehan",
     "gender": "Boy",
     "meaning": "Full moon, expected",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Ehsaan",
@@ -34278,7 +34278,7 @@
     "name": "Kaysan",
     "gender": "Boy",
     "meaning": "Wise, clever",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Khairul",
@@ -34740,7 +34740,7 @@
     "name": "Zeyan",
     "gender": "Boy",
     "meaning": "Grace, beauty",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Zohaib",
@@ -34806,7 +34806,7 @@
     "name": "Ainee",
     "gender": "Girl",
     "meaning": "Like the eyes, beautiful",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Aisha",
@@ -34873,7 +34873,7 @@
     "name": "Asmara",
     "gender": "Girl",
     "meaning": "Most beautiful",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Atiya",
@@ -34927,7 +34927,7 @@
     "name": "Eshaal",
     "gender": "Girl",
     "meaning": "Flower of paradise",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Fakhira",
@@ -34975,7 +34975,7 @@
     "name": "Hamna",
     "gender": "Girl",
     "meaning": "A fruit tree of paradise",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Hareem",
@@ -35095,7 +35095,7 @@
     "name": "Minal",
     "gender": "Girl",
     "meaning": "Gift of God",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Nabiha",
@@ -35185,7 +35185,7 @@
     "name": "Ramsha",
     "gender": "Girl",
     "meaning": "Fragrant flower",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Rida",
@@ -35197,7 +35197,7 @@
     "name": "Rimsha",
     "gender": "Girl",
     "meaning": "Bunch of flowers",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Rubab",
@@ -35221,7 +35221,7 @@
     "name": "Sabeen",
     "gender": "Girl",
     "meaning": "Follower of another faith, a historic people",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Sabreen",
@@ -35286,8 +35286,8 @@
   {
     "name": "Sumaira",
     "gender": "Girl",
-    "meaning": "Fair, beautiful",
-    "origin": "Arabic / Urdu ?"
+    "meaning": "Beautiful, pleasant companion",
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Sumbul",
@@ -35323,13 +35323,13 @@
     "name": "Unaiza",
     "gender": "Girl",
     "meaning": "Small branch, cheerful",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Uzaira",
     "gender": "Girl",
     "meaning": "Helper, supporter",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Wardah",
@@ -35341,7 +35341,7 @@
     "name": "Yashfa",
     "gender": "Girl",
     "meaning": "Healing",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Zaara",
@@ -35365,13 +35365,13 @@
     "name": "Zarnab",
     "gender": "Girl",
     "meaning": "A rare flower",
-    "origin": "Persian / Urdu ?"
+    "origin": "Persian / Urdu"
   },
   {
     "name": "Zehna",
     "gender": "Girl",
     "meaning": "Beautiful, intelligent",
-    "origin": "Arabic / Urdu ?"
+    "origin": "Arabic / Urdu"
   },
   {
     "name": "Zikra",
@@ -35382,7 +35382,7 @@
   {
     "name": "Zulekha",
     "gender": "Girl",
-    "meaning": "Brilliant, fair, wife of Aziz in the story of Yusuf",
+    "meaning": "Brilliant, lovely; wife of Aziz in the story of Yusuf",
     "origin": "Arabic / Urdu"
   },
   {
@@ -36028,7 +36028,7 @@
   },
   {
     "name": "Amanpreet",
-    "gender": "Girl",
+    "gender": "Unisex",
     "meaning": "Love of peace",
     "origin": "Punjabi / Sikh"
   },

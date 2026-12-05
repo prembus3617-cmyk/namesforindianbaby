@@ -73,9 +73,30 @@ function jsonNames(): NameRecord[] {
     return jsonCache;
 }
 
-function matchesQuery(n: NameRecord, q: string) {
-    const s = q.toLowerCase();
-    return n.name.toLowerCase().includes(s) || n.meaning.toLowerCase().includes(s) || n.origin.toLowerCase().includes(s);
+/**
+ * Boy and Girl include unisex names (parents choosing for a boy want Harpreet too); Unisex means unisex only.
+ * Every list, count and filter goes through this, so they always agree.
+ */
+export function genderMatches(nameGender: string, wanted: string | undefined): boolean {
+    return !wanted || nameGender === wanted || (wanted !== 'Unisex' && nameGender === 'Unisex');
+}
+
+/**
+ * How well a name matches a search, lower is better, or -1 for no match: the name itself, then names starting with
+ * the search, then names containing it, then a word in the meaning or origin. Meanings only match at the start of
+ * a word, so "son" finds "son of Rama" but not "person" or "season".
+ */
+export function queryScore(n: Pick<NameRecord, 'name' | 'meaning' | 'origin'>, q: string): number {
+    const s = q.trim().toLowerCase();
+    if (!s) return 0;
+    const name = n.name.toLowerCase();
+    if (name === s) return 0;
+    if (name.startsWith(s)) return 1;
+    if (name.includes(s)) return 2;
+    const word = new RegExp(`(^|[^a-z])${escapeRegex(s)}`, 'i');
+    if (word.test(n.meaning)) return 3;
+    if (word.test(n.origin)) return 4;
+    return -1;
 }
 
 // ------------------------------------------------------------------ MongoDB helpers
@@ -94,10 +115,15 @@ function clean<T extends Record<string, unknown>>(doc: T): NameRecord {
 async function findNamesUncached(filters: NameFilters, pageSize = PAGE_SIZE): Promise<NameResults> {
     const page = filters.page ?? 1;
 
-    // The extra filters work on the in-memory index, which has the derived region, religion, theme and numerology
-    if (countExtraFilters(filters) > 0) {
+    // The extra filters work on the in-memory index, which has the derived region, religion, theme and numerology.
+    // Searches use it too, so the best matches can come first (the index is already most popular first).
+    if (countExtraFilters(filters) > 0 || filters.q) {
         const hits = (await getNameIndex()).filter((n) => indexMatches(n, filters));
         if (filters.sort === 'az') hits.sort((a, b) => a.name.localeCompare(b.name));
+        else if (filters.q) {
+            const score = new Map(hits.map((n) => [n.slug, queryScore(n, filters.q!)]));
+            hits.sort((a, b) => score.get(a.slug)! - score.get(b.slug)!); // stable: ties keep popularity order
+        }
         const pages = Math.max(1, Math.ceil(hits.length / pageSize));
         const slice = hits.slice((page - 1) * pageSize, page * pageSize);
         const items = (await Promise.all(slice.map((n) => getNameBySlug(n.slug)))).filter((r): r is NameRecord => !!r);
@@ -106,11 +132,10 @@ async function findNamesUncached(filters: NameFilters, pageSize = PAGE_SIZE): Pr
 
     if (!hasDatabase()) {
         const all = jsonNames().filter((n) =>
-            (!filters.gender || n.gender === filters.gender) &&
+            genderMatches(n.gender, filters.gender) &&
             (!filters.rashi || n.rashi === filters.rashi) &&
             (!filters.nakshatra || n.nakshatra === filters.nakshatra) &&
-            (!filters.letter || n.letter === filters.letter) &&
-            (!filters.q || matchesQuery(n, filters.q)));
+            (!filters.letter || n.letter === filters.letter));
         const pages = Math.max(1, Math.ceil(all.length / pageSize));
         return { items: all.slice((page - 1) * pageSize, page * pageSize), total: all.length, page, pages };
     }
@@ -118,14 +143,10 @@ async function findNamesUncached(filters: NameFilters, pageSize = PAGE_SIZE): Pr
     await connectToDatabase();
     const { NameModel } = await import('@/models/Name');
     const query: Record<string, unknown> = {};
-    if (filters.gender) query.gender = filters.gender;
+    if (filters.gender) query.gender = filters.gender === 'Unisex' ? 'Unisex' : { $in: [filters.gender, 'Unisex'] };
     if (filters.rashi) query.rashi = filters.rashi;
     if (filters.nakshatra) query.nakshatra = filters.nakshatra;
     if (filters.letter) query.letter = filters.letter;
-    if (filters.q) {
-        const rx = new RegExp(escapeRegex(filters.q), 'i');
-        query.$or = [{ name: rx }, { meaning: rx }, { origin: rx }];
-    }
     // MongoDB sorts missing values first, which would put the ~4,700 unranked names ahead of the ranked ones.
     // Sort on rank with "no rank" treated as last, matching the JSON fallback above.
     const [docs, total] = await Promise.all([
@@ -212,6 +233,18 @@ export const getGenderFacetCounts = unstable_cache(getGenderFacetCountsUncached,
 });
 
 async function getGenderFacetCountsUncached(): Promise<Record<string, number>> {
+    const counts = await countByGender();
+    // Unisex names appear in the boy and girl lists too (see genderMatches), so count them there as well
+    for (const [key, n] of Object.entries(counts)) {
+        if (!key.startsWith('Unisex|')) continue;
+        const rest = key.slice('Unisex'.length);
+        counts[`Boy${rest}`] = (counts[`Boy${rest}`] ?? 0) + n;
+        counts[`Girl${rest}`] = (counts[`Girl${rest}`] ?? 0) + n;
+    }
+    return counts;
+}
+
+async function countByGender(): Promise<Record<string, number>> {
     const counts: Record<string, number> = {};
     const add = (key: string, n = 1) => { counts[key] = (counts[key] ?? 0) + n; };
     if (!hasDatabase()) {
@@ -317,19 +350,19 @@ export const getNameIndex = unstable_cache(getNameIndexUncached, ['getNameIndex-
 
 export function indexMatches(n: NameIndexEntry, f: NameFilters): boolean {
     const len = n.name.replace(/[^a-z]/gi, '').length;
-    return (!f.gender || n.gender === f.gender)
+    return genderMatches(n.gender, f.gender)
         && (!f.rashi || n.rashi === f.rashi)
         && (!f.nakshatra || n.nakshatra === f.nakshatra)
         && (!f.letter || n.letter === f.letter)
-        && (!f.q || [n.name, n.meaning, n.origin].some((v) => v.toLowerCase().includes(f.q!.toLowerCase())))
+        && (!f.q || queryScore(n, f.q) >= 0)
         && (!f.num || n.num === f.num)
         && (!f.religion || n.religion === f.religion)
         && (!f.region || n.region === f.region)
         && (!f.root || n.root === f.root)
         && (!f.theme || (f.theme === 'trending' ? n.trending : n.theme === f.theme))
         && (!f.sound || n.name.toLowerCase().startsWith(f.sound))
-        && (!f.minLen || len >= f.minLen)
-        && (!f.maxLen || len <= f.maxLen);
+        && (!f.minLen || len >= Math.min(f.minLen, f.maxLen ?? f.minLen))
+        && (!f.maxLen || len <= Math.max(f.maxLen, f.minLen ?? f.maxLen));
 }
 
 /** How many names have each value of each filter, e.g. { 'num|2': 556, 'region|tamil': 321 }, for the filter menus. */

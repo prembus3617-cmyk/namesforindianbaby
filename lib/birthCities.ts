@@ -133,7 +133,7 @@ export const BIRTH_CITIES: BirthCity[] = [
     ...WORLD.map(([name, region, zone, aka]) => ({ name, region, zone, aka })),
 ];
 
-const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, '');
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, '');
 
 /** City label as shown in the search box, e.g. "Pune, Maharashtra". */
 export const cityLabel = (c: BirthCity) => (c.region === c.name ? c.name : `${c.name}, ${c.region}`);
