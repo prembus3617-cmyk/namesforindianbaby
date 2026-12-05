@@ -10,7 +10,8 @@ import { countExtraFilters, type NameFilters } from '@/lib/exploreUrls';
 import { facetsFor, isRegion, isReligion, isRoot, isTheme, type NameFacetValues } from '@/lib/nameFacets';
 import { connectToDatabase, hasDatabase } from '@/lib/mongodb';
 import { GENDERS, prepareNameRecord, type NameInput, type NameRecord } from '@/lib/nameRecord';
-import { normalizeNakshatra, normalizeRashi } from '@/lib/vedicAstrology';
+import { closeSpellings, firstWord, makeScorer, type Searchable } from '@/lib/search';
+import { normalizeNakshatra, normalizeRashi, rashisForNakshatra } from '@/lib/vedicAstrology';
 
 export type { NameFilters };
 
@@ -28,6 +29,10 @@ export interface NameResults {
     total: number;
     page: number;
     pages: number;
+    /** Set when the search as typed found nothing and its first word was used instead ("aarav sharma" → "aarav"). */
+    searchedFor?: string;
+    /** Close spellings to offer when a search finds nothing ("Arav" → Aarav). */
+    suggestions?: { slug: string; name: string }[];
 }
 
 type RawParams = Record<string, string | string[] | undefined>;
@@ -43,7 +48,7 @@ export function parseNameFilters(params: RawParams): NameFilters {
         return Number.isInteger(n) && n >= min && n <= max ? n : undefined;
     };
     const sound = first(params.sound)?.toLowerCase().replace(/[^a-z]/g, '').slice(0, 5);
-    return {
+    const f: NameFilters = {
         num: int(first(params.num), 1, 9),
         religion: isReligion(first(params.religion)) ? (first(params.religion) as NameFilters['religion']) : undefined,
         region: isRegion(first(params.region)) ? (first(params.region) as NameFilters['region']) : undefined,
@@ -60,6 +65,11 @@ export function parseNameFilters(params: RawParams): NameFilters {
         letter: letter && /^[a-z]$/i.test(letter) ? letter.toUpperCase() : undefined,
         page: Number.isInteger(page) && page > 1 ? page : 1,
     };
+    // Choices that can never match together (from an old link or a hand-typed address): keep the broader one
+    if (f.rashi && f.nakshatra && !rashisForNakshatra(f.nakshatra).includes(f.rashi)) f.nakshatra = undefined;
+    // A starting sound already fixes the first letter
+    if (f.sound && f.letter && !f.sound.startsWith(f.letter.toLowerCase())) f.letter = undefined;
+    return f;
 }
 
 // ------------------------------------------------------------------ JSON fallback
@@ -81,27 +91,20 @@ export function genderMatches(nameGender: string, wanted: string | undefined): b
     return !wanted || nameGender === wanted || (wanted !== 'Unisex' && nameGender === 'Unisex');
 }
 
-/**
- * How well a name matches a search, lower is better, or -1 for no match: the name itself, then names starting with
- * the search, then names containing it, then a word in the meaning or origin. Meanings only match at the start of
- * a word, so "son" finds "son of Rama" but not "person" or "season".
- */
-export function queryScore(n: Pick<NameRecord, 'name' | 'meaning' | 'origin'>, q: string): number {
-    const s = q.trim().toLowerCase();
-    if (!s) return 0;
-    const name = n.name.toLowerCase();
-    if (name === s) return 0;
-    if (name.startsWith(s)) return 1;
-    if (name.includes(s)) return 2;
-    const word = new RegExp(`(^|[^a-z])${escapeRegex(s)}`, 'i');
-    if (word.test(n.meaning)) return 3;
-    if (word.test(n.origin)) return 4;
-    return -1;
+/** One scorer per search text, reused for every name it is checked against. */
+const scorers = new Map<string, (n: Searchable) => number>();
+export function queryScore(n: Searchable, q: string): number {
+    let score = scorers.get(q);
+    if (!score) {
+        if (scorers.size > 200) scorers.clear();
+        score = makeScorer(q);
+        scorers.set(q, score);
+    }
+    return score(n);
 }
 
 // ------------------------------------------------------------------ MongoDB helpers
 
-const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Strips Mongo-only fields so records can be passed to client components. */
 function clean<T extends Record<string, unknown>>(doc: T): NameRecord {
@@ -118,7 +121,21 @@ async function findNamesUncached(filters: NameFilters, pageSize = PAGE_SIZE): Pr
     // The extra filters work on the in-memory index, which has the derived region, religion, theme and numerology.
     // Searches use it too, so the best matches can come first (the index is already most popular first).
     if (countExtraFilters(filters) > 0 || filters.q) {
-        const hits = (await getNameIndex()).filter((n) => indexMatches(n, filters));
+        const index = await getNameIndex();
+        let hits = index.filter((n) => indexMatches(n, filters));
+        let searchedFor: string | undefined;
+        let suggestions: NameResults['suggestions'];
+        const typedQ = filters.q;
+        if (typedQ && hits.length === 0) {
+            // "aarav sharma": try the first name alone
+            const word = firstWord(typedQ);
+            if (word) {
+                const retry = { ...filters, q: word };
+                hits = index.filter((n) => indexMatches(n, retry));
+                if (hits.length) { searchedFor = word; filters = retry; }
+            }
+            if (!hits.length) suggestions = closeSpellings(typedQ, index).map(({ slug, name }) => ({ slug, name }));
+        }
         if (filters.sort === 'az') hits.sort((a, b) => a.name.localeCompare(b.name));
         else if (filters.q) {
             const score = new Map(hits.map((n) => [n.slug, queryScore(n, filters.q!)]));
@@ -127,7 +144,7 @@ async function findNamesUncached(filters: NameFilters, pageSize = PAGE_SIZE): Pr
         const pages = Math.max(1, Math.ceil(hits.length / pageSize));
         const slice = hits.slice((page - 1) * pageSize, page * pageSize);
         const items = (await Promise.all(slice.map((n) => getNameBySlug(n.slug)))).filter((r): r is NameRecord => !!r);
-        return { items, total: hits.length, page, pages };
+        return { items, total: hits.length, page, pages, ...(searchedFor && { searchedFor }), ...(suggestions?.length && { suggestions }) };
     }
 
     if (!hasDatabase()) {
@@ -317,9 +334,11 @@ export interface NameIndexEntry extends NameFacetValues {
     rashi: string | null;
     nakshatra: string | null;
     letter: string;
+    /** The name in its own script, for searches typed in it */
+    script?: string;
 }
 
-type IndexSource = Pick<NameRecord, 'slug' | 'name' | 'gender' | 'meaning' | 'origin' | 'rank' | 'rashi' | 'nakshatra' | 'letter'
+type IndexSource = Pick<NameRecord, 'slug' | 'name' | 'gender' | 'meaning' | 'origin' | 'rank' | 'rashi' | 'nakshatra' | 'letter' | 'script'
     | 'vibe' | 'numerology' | 'regions' | 'religions' | 'newlyAdded'>;
 
 function toIndexEntry(n: IndexSource): NameIndexEntry {
@@ -327,6 +346,7 @@ function toIndexEntry(n: IndexSource): NameIndexEntry {
         slug: n.slug, name: n.name, gender: n.gender, meaning: n.meaning, origin: n.origin,
         ...(n.rank != null && { rank: n.rank }),
         rashi: n.rashi ?? null, nakshatra: n.nakshatra ?? null, letter: n.letter,
+        ...(n.script && { script: n.script }),
         ...facetsFor(n),
     };
 }
@@ -336,14 +356,14 @@ async function getNameIndexUncached(): Promise<NameIndexEntry[]> {
     await connectToDatabase();
     const { NameModel } = await import('@/models/Name');
     const fields = { slug: 1, name: 1, gender: 1, meaning: 1, origin: 1, rank: 1, rashi: 1, nakshatra: 1, letter: 1, vibe: 1,
-        numerology: 1, regions: 1, religions: 1, newlyAdded: 1, _id: 0 };
+        numerology: 1, regions: 1, religions: 1, newlyAdded: 1, script: 1, _id: 0 };
     const docs = await NameModel.find({}, fields).lean();
     return (docs as unknown as IndexSource[]).map(toIndexEntry)
         .sort((a, b) => (a.rank ?? 9999) - (b.rank ?? 9999) || a.name.localeCompare(b.name));
 }
 
 /** Every name with its derived facets, most popular first. Cached for a day. */
-export const getNameIndex = unstable_cache(getNameIndexUncached, ['getNameIndex-v1'], {
+export const getNameIndex = unstable_cache(getNameIndexUncached, ['getNameIndex-v2'], {
     revalidate: CACHE_SECONDS,
     tags: [NAMES_CACHE_TAG],
 });
@@ -363,6 +383,32 @@ export function indexMatches(n: NameIndexEntry, f: NameFilters): boolean {
         && (!f.sound || n.name.toLowerCase().startsWith(f.sound))
         && (!f.minLen || len >= Math.min(f.minLen, f.maxLen ?? f.minLen))
         && (!f.maxLen || len <= Math.max(f.maxLen, f.minLen ?? f.maxLen));
+}
+
+/**
+ * Counts for the filter menus that respect the other choices already made: with Girl and letter A chosen, "Sanskrit"
+ * shows how many Sanskrit girl names start with A. Each menu's own choice is left out of its counts, so the menu
+ * still shows what switching to another value would give.
+ */
+export async function getFacetCountsFor(filters: NameFilters): Promise<Record<string, number>> {
+    const base: NameFilters = { ...filters, page: undefined, sort: undefined };
+    const without = {
+        num: { ...base, num: undefined }, region: { ...base, region: undefined }, religion: { ...base, religion: undefined },
+        root: { ...base, root: undefined }, theme: { ...base, theme: undefined }, rashi: { ...base, rashi: undefined, nakshatra: undefined },
+        nakshatra: { ...base, nakshatra: undefined },
+    };
+    const counts: Record<string, number> = {};
+    const add = (k: string) => { counts[k] = (counts[k] ?? 0) + 1; };
+    for (const n of await getNameIndex()) {
+        if (n.num && indexMatches(n, without.num)) add(`num|${n.num}`);
+        if (indexMatches(n, without.region)) add(`region|${n.region}`);
+        if (indexMatches(n, without.religion)) add(`religion|${n.religion}`);
+        if (n.root && indexMatches(n, without.root)) add(`root|${n.root}`);
+        if (indexMatches(n, without.theme)) { add(`theme|${n.theme}`); if (n.trending) add('theme|trending'); }
+        if (n.rashi && indexMatches(n, without.rashi)) add(`rashi|${n.rashi}`);
+        if (n.nakshatra && indexMatches(n, without.nakshatra)) add(`nakshatra|${n.nakshatra}`);
+    }
+    return counts;
 }
 
 /** How many names have each value of each filter, e.g. { 'num|2': 556, 'region|tamil': 321 }, for the filter menus. */

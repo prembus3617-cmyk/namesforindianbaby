@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { Heart } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { nameHref } from '@/lib/exploreUrls';
 import type { NameRecord } from '@/lib/nameRecord';
 import { GENDER_DOT } from '@/lib/genderStyle';
 import { numerologyFor } from '@/lib/numerology';
+import { useShortlist } from '@/lib/shortlist';
 import VedicBadges from './VedicBadges';
 
 interface Props {
@@ -26,14 +28,16 @@ export default function NameCard({ name, onOpen }: Props) {
     }
 
     const num = numerologyFor(name.name, name.numerology);
+    // The card is a link, and a button can't sit inside a link, so the heart is a sibling laid over the corner
     return (
+        <div className="relative h-full">
         <Link
             href={nameHref(name.slug)}
             onClick={handleClick}
             prefetch={false}
             className="lift group flex h-full w-full flex-col rounded-[22px] border border-mist bg-white p-5 text-left active:scale-[0.985]"
         >
-            <span className="flex items-center gap-2 text-sm text-ink-faint">
+            <span className="flex items-center gap-2 pr-9 text-sm text-ink-faint">
                 <span aria-hidden className={`h-2 w-2 rounded-full ${GENDER_DOT[name.gender] ?? 'bg-ink-faint'}`} />
                 {name.gender}, {name.origin.split('/')[0].trim()}
                 {name.newlyAdded && <span className="ml-auto rounded-full bg-marigold-100 px-2 py-0.5 text-xs font-bold text-marigold-800">Trending</span>}
@@ -52,5 +56,25 @@ export default function NameCard({ name, onOpen }: Props) {
                 </span>
             </span>
         </Link>
+        <CardHeart name={name} />
+        </div>
+    );
+}
+
+/** Save or unsave the name straight from the card, without opening it. */
+function CardHeart({ name }: { name: NameRecord }) {
+    const { has, toggle } = useShortlist();
+    const saved = has(name.slug);
+    return (
+        <button
+            type="button"
+            onClick={() => toggle(name)}
+            aria-pressed={saved}
+            aria-label={saved ? `Remove ${name.name} from shortlist` : `Add ${name.name} to shortlist`}
+            title={saved ? 'In your shortlist' : 'Add to shortlist'}
+            className="absolute right-3 top-3 rounded-full p-2 text-ink-faint hover:bg-kumkum-50 hover:text-kumkum-500"
+        >
+            <Heart aria-hidden className={`h-5 w-5 ${saved ? 'fill-kumkum-500 text-kumkum-500' : ''}`} />
+        </button>
     );
 }

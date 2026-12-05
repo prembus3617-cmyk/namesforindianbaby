@@ -40,5 +40,13 @@ export function useShortlist() {
         [has, items, remove, save],
     );
 
-    return { items, has, toggle, remove, clear: () => save([]) };
+    /** Brings saved names up to date with the site (corrected meanings), keeping the visitor's order. */
+    const refresh = useCallback((current: ShortlistItem[]) => {
+        const bySlug = new Map(current.map((c) => [c.slug, c]));
+        const next = items.map((i) => bySlug.get(i.slug) ?? i);
+        const changed = next.some((n, k) => n.name !== items[k].name || n.gender !== items[k].gender || n.meaning !== items[k].meaning);
+        if (changed) save(next);
+    }, [items, save]);
+
+    return { items, has, toggle, remove, refresh, clear: () => save([]) };
 }

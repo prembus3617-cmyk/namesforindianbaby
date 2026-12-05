@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { permanentRedirect } from 'next/navigation';
+import { permanentRedirect, redirect } from 'next/navigation';
 import BrowseView from '@/components/BrowseView';
 import { browseDescription, browseHeading, browsePath, searchHref } from '@/lib/exploreUrls';
 import { findNames, parseNameFilters } from '@/lib/names';
@@ -39,5 +39,7 @@ export default async function ExploreNamesPage({ searchParams }: { searchParams:
     if (clean && Object.keys(raw).length > 0) permanentRedirect(clean);
 
     const results = await findNames(filters);
+    // A page past the end of the results (an old link, or results that shrank) goes to the last real page
+    if (filters.page && filters.page > results.pages) redirect(searchHref({ ...filters, page: results.pages > 1 ? results.pages : undefined }));
     return <BrowseView filters={filters} results={results} liveSearch />;
 }

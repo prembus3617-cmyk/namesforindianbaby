@@ -47,7 +47,10 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
     }
 
     function go(changes: Partial<NameFilters>, mode: 'push' | 'replace' = 'push') {
-        const next: NameFilters = { ...filters, ...changes, page: undefined }; // any change goes back to page 1
+        // Text typed in the search box but not yet entered goes along with a dropdown change, rather than being lost
+        const typed = !('q' in changes) && q.trim() !== urlQ ? { q: q.trim() || undefined } : {};
+        const next: NameFilters = { ...filters, ...typed, ...changes, page: undefined }; // any change goes back to page 1
+        if ('q' in typed) setSyncedQ(typed.q ?? '');
         if (changes.q !== undefined) setSyncedQ(changes.q ?? '');
         const href = exploreHref(next);
         startTransition(() => (mode === 'push' ? router.push(href, { scroll: false }) : router.replace(href, { scroll: false })));
@@ -73,6 +76,12 @@ export default function ExploreFilters({ filters, liveSearch = false, counts = {
     const anyFilter = Boolean(filters.rashi || filters.nakshatra || filters.gender || filters.letter || filters.q || q || extras);
     const [moreOpen, setMoreOpen] = useState(extras > 0);
     const [sound, setSound] = useState(filters.sound ?? '');
+    // Same for the sound box: follow the page when its sound changes from outside (back button, a link)
+    const [syncedSound, setSyncedSound] = useState(filters.sound ?? '');
+    if ((filters.sound ?? '') !== syncedSound) {
+        setSyncedSound(filters.sound ?? '');
+        setSound(filters.sound ?? '');
+    }
     const count = (key: string) => (counts[key] ? ` (${counts[key].toLocaleString('en-IN')})` : '');
     const applySound = () => {
         const v = sound.toLowerCase().replace(/[^a-z]/g, '').slice(0, 5);

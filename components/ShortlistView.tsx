@@ -7,15 +7,24 @@ import { GENDER_DOT } from '@/lib/genderStyle';
 import { useShortlist } from '@/lib/shortlist';
 import { SITE_URL } from '@/lib/site';
 import { whatsAppHref } from './WhatsAppShare';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { currentShortlistDetails } from '@/app/shortlist/actions';
 
 const noop = () => () => {};
 
 /** The visitor's saved names, with remove buttons and a way to send the whole list on WhatsApp. */
 export default function ShortlistView() {
-    const { items, remove } = useShortlist();
+    const { items, remove, refresh } = useShortlist();
     // The list lives in this browser, so the server can't know it; show nothing until it's read rather than flash "empty"
     const hydrated = useSyncExternalStore(noop, () => true, () => false);
+
+    // Once per visit, update saved names whose meaning has since been corrected on the site
+    const refreshed = useRef(false);
+    useEffect(() => {
+        if (!hydrated || refreshed.current || items.length === 0) return;
+        refreshed.current = true;
+        currentShortlistDetails(items.map((i) => i.slug)).then(refresh).catch(() => { /* offline: keep what's saved */ });
+    }, [hydrated, items, refresh]);
     if (!hydrated) return <div aria-hidden className="h-40" />;
 
     if (items.length === 0) {

@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import ExploreFilters from '@/components/ExploreFilters';
 import NameGrid from '@/components/NameGrid';
-import { browseHeading, browseHintLabel, browseSyllables, exploreHref, type NameFilters } from '@/lib/exploreUrls';
-import { PAGE_SIZE, getFacetCounts, type NameResults } from '@/lib/names';
+import { CONTACT_EMAIL } from '@/lib/contact';
+import { browseHeading, browseHintLabel, browseSyllables, exploreHref, nameHref, type NameFilters } from '@/lib/exploreUrls';
+import { PAGE_SIZE, getFacetCountsFor, type NameResults } from '@/lib/names';
+import { syllablesForNakshatra } from '@/lib/vedicAstrology';
 
 interface Props {
     filters: NameFilters;
@@ -17,9 +19,33 @@ function searchHeading(f: NameFilters): string {
     return `${f.gender ? `${f.gender} names` : 'Names'} matching “${f.q}”`;
 }
 
+/** One-tap ways out of an empty result: each chosen filter with a link that drops just that one. */
+function removableFilters(f: NameFilters): { label: string; href: string }[] {
+    const drop = (changes: Partial<NameFilters>) => exploreHref({ ...f, ...changes, page: undefined });
+    const out: { label: string; href: string }[] = [];
+    if (f.q) out.push({ label: `search “${f.q}”`, href: drop({ q: undefined }) });
+    if (f.gender) out.push({ label: `${f.gender.toLowerCase()} only`, href: drop({ gender: undefined }) });
+    if (f.letter) out.push({ label: `letter ${f.letter}`, href: drop({ letter: undefined }) });
+    if (f.sound) out.push({ label: `sound “${f.sound}”`, href: drop({ sound: undefined }) });
+    if (f.nakshatra) out.push({ label: `${f.nakshatra} nakshatra`, href: drop({ nakshatra: undefined }) });
+    if (f.rashi) out.push({ label: `${f.rashi} rashi`, href: drop({ rashi: undefined }) });
+    if (f.religion) out.push({ label: 'religion', href: drop({ religion: undefined }) });
+    if (f.region) out.push({ label: 'region', href: drop({ region: undefined }) });
+    if (f.root) out.push({ label: 'root language', href: drop({ root: undefined }) });
+    if (f.theme) out.push({ label: 'theme', href: drop({ theme: undefined }) });
+    if (f.num) out.push({ label: `number ${f.num}`, href: drop({ num: undefined }) });
+    if (f.minLen || f.maxLen) out.push({ label: 'length', href: drop({ minLen: undefined, maxLen: undefined }) });
+    return out;
+}
+
 export default async function BrowseView({ filters, results, liveSearch = false }: Props) {
-    const counts = await getFacetCounts();
-    const { items, total, page, pages } = results;
+    const counts = await getFacetCountsFor(filters);
+    const { items, total, page, pages, searchedFor, suggestions } = results;
+    const removable = total === 0 ? removableFilters(filters) : [];
+    // A letter that none of the chosen nakshatra's syllables start with can never match
+    const nakSyllables = filters.nakshatra ? syllablesForNakshatra(filters.nakshatra) : [];
+    const letterClash = filters.letter && nakSyllables.length > 0
+        && !nakSyllables.some((s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().startsWith(filters.letter!));
     const syllables = browseSyllables(filters);
     const pageHref = (p: number) => exploreHref({ ...filters, page: p });
 
@@ -49,6 +75,12 @@ export default async function BrowseView({ filters, results, liveSearch = false 
                 </div>
             )}
 
+            {searchedFor && (
+                <p className="mt-6 rounded-2xl bg-marigold-50 p-4 text-[0.95rem] text-marigold-800 ring-1 ring-marigold-100">
+                    No names match “{filters.q}” as typed, so these are names matching “{searchedFor}”.
+                </p>
+            )}
+
             <p className="mt-6 text-sm text-ink-faint" aria-live="polite">
                 {total === 0
                     ? 'No names match these filters yet.'
@@ -59,8 +91,46 @@ export default async function BrowseView({ filters, results, liveSearch = false 
                 {items.length > 0 ? (
                     <NameGrid names={items} />
                 ) : (
-                    <div className="rounded-2xl border border-dashed border-mist bg-white p-10 text-center text-ink-soft">
-                        Try another rashi or nakshatra, or <Link href="/names" className="font-bold text-marigold-700 underline">clear all filters</Link>.
+                    <div className="rounded-2xl border border-dashed border-mist bg-white p-8 text-center text-ink-soft sm:p-10">
+                        {suggestions && suggestions.length > 0 && (
+                            <p className="text-lg text-ink">
+                                Did you mean{' '}
+                                {suggestions.map((s, i) => (
+                                    <span key={s.slug}>
+                                        {i > 0 && (i === suggestions.length - 1 ? ' or ' : ', ')}
+                                        <Link href={nameHref(s.slug)} className="font-bold text-marigold-700 underline">{s.name}</Link>
+                                    </span>
+                                ))}?
+                            </p>
+                        )}
+                        {letterClash && (
+                            <p className="mt-2">
+                                {filters.nakshatra} names start with {nakSyllables.join(', ')}, so none start with {filters.letter}.
+                            </p>
+                        )}
+                        {removable.length > 0 && (
+                            <p className="mt-3">
+                                Try without:{' '}
+                                {removable.map((r, i) => (
+                                    <span key={r.label}>
+                                        {i > 0 && ' · '}
+                                        <Link href={r.href} className="font-bold text-marigold-700 underline">{r.label}</Link>
+                                    </span>
+                                ))}
+                                {removable.length > 1 && <> · <Link href="/names" className="font-bold text-marigold-700 underline">clear all</Link></>}
+                            </p>
+                        )}
+                        {filters.q && /\p{L}/u.test(filters.q) && (
+                            <p className="mt-4 text-sm">
+                                Know a name we&apos;re missing?{' '}
+                                <a
+                                    href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Name suggestion: ${filters.q}`)}`}
+                                    className="font-medium text-marigold-700 underline"
+                                >
+                                    Suggest “{filters.q}”
+                                </a>
+                            </p>
+                        )}
                     </div>
                 )}
             </div>

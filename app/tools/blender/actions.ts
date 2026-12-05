@@ -12,7 +12,10 @@ export interface BlendResult {
     error?: string;
 }
 
-const clean = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, 30) : '');
+// Accents are read as the plain letter ("José" → Jose), rather than dropped
+const clean = (v: unknown) => (typeof v === 'string'
+    ? v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().slice(0, 30)
+    : '');
 const card = ({ slug, name, gender, meaning }: NameLite): BlendCard => ({ slug, name, gender, meaning });
 
 /**
@@ -24,6 +27,9 @@ export async function blendParents(input: { a: string; b: string; gender: string
     const b = clean(input.b);
     if (!/[a-z]{2}/i.test(a) || !/[a-z]{2}/i.test(b)) {
         return { blends: [], related: [], error: 'Type both names in English letters, at least two letters each.' };
+    }
+    if (a.toLowerCase().replace(/[^a-z]/g, '') === b.toLowerCase().replace(/[^a-z]/g, '')) {
+        return { blends: [], related: [], error: 'Type two different names: one for each parent.' };
     }
     const gender = ['Boy', 'Girl'].includes(input.gender) ? input.gender : null;
     const fits = (n: NameLite) => !gender || n.gender === gender || n.gender === 'Unisex';
