@@ -27,6 +27,8 @@ export interface FamilyVoteResults {
 type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
 
 const UNAVAILABLE = 'Family voting isn’t available right now. Please try again later.';
+/** Shown when the site runs without MongoDB (no MONGODB_URI), so the cause is clear to the site owner. */
+const NO_DATABASE = 'Family voting isn’t switched on yet: the site isn’t connected to its database.';
 
 /** A short random id for the voting link, e.g. "aZ3kP9qL2m". */
 function newId(): string {
@@ -36,7 +38,7 @@ function newId(): string {
 
 /** Starts a family vote on these names (from the visitor's shortlist) and returns its id for the link. */
 export async function createFamilyVote(slugs: string[]): Promise<Result<{ id: string }>> {
-    if (!hasDatabase()) return { ok: false, error: UNAVAILABLE };
+    if (!hasDatabase()) return { ok: false, error: NO_DATABASE };
     const wanted = [...new Set((Array.isArray(slugs) ? slugs : []).filter((s) => typeof s === 'string' && SLUG.test(s)))].slice(0, MAX_NAMES);
     const found = (await Promise.all(wanted.map((s) => getNameBySlug(s)))).filter((n) => !!n);
     if (found.length < 2) return { ok: false, error: 'Save at least two names to your shortlist to start a family vote.' };
@@ -47,7 +49,9 @@ export async function createFamilyVote(slugs: string[]): Promise<Result<{ id: st
         const id = newId();
         await FamilyVoteModel.create({ _id: id, names, ballots: [] });
         return { ok: true, id };
-    } catch {
+    } catch (err) {
+        // Shows in the hosting logs (Vercel → Logs), so a failing database is easy to spot
+        console.error('[family-vote] create failed:', err);
         return { ok: false, error: UNAVAILABLE };
     }
 }
@@ -113,7 +117,8 @@ export async function castFamilyVote(
         );
         const results = await getFamilyVoteResults(id);
         return results ? { ok: true, results } : { ok: false, error: 'This vote has ended or the link is wrong.' };
-    } catch {
+    } catch (err) {
+        console.error('[family-vote] vote failed:', err);
         return { ok: false, error: UNAVAILABLE };
     }
 }
