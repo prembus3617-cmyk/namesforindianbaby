@@ -164,6 +164,37 @@ export default async function Home() {
                 </div>
             </section>
 
+            {/* A–Z: a type-specimen grid of first letters */}
+            <section aria-labelledby="a-z" className="mx-auto max-w-6xl px-4 pt-16">
+                <SectionHeading id="a-z" title="Names A–Z">
+                    Browse every name by its first letter.
+                </SectionHeading>
+                <ul className="grid grid-cols-4 gap-2 sm:grid-cols-7 lg:grid-cols-13">
+                    {ALPHABET.map((l) => {
+                        const count = letterCounts[l] ?? 0;
+                        return (
+                            <li key={l} className={count > 0 ? 'rounded-2xl bg-white shadow-[var(--shadow-card)]' : 'rounded-2xl'}>
+                                {count > 0 ? (
+                                    <Link
+                                        href={browsePath({ letter: l })!}
+                                        className="press group flex flex-col items-center rounded-2xl py-3 hover:bg-night-900"
+                                        aria-label={`Names starting with ${l} (${count})`}
+                                    >
+                                        <span className="font-display text-3xl leading-none text-ink group-hover:text-marigold-300">{l}</span>
+                                        <span className="mt-1 text-xs text-ink-faint group-hover:text-night-300">{count}</span>
+                                    </Link>
+                                ) : (
+                                    <span className="flex flex-col items-center py-3 text-ink-faint/50" aria-label={`No names starting with ${l} yet`}>
+                                        <span className="font-display text-3xl leading-none">{l}</span>
+                                        <span className="mt-1 text-xs">0</span>
+                                    </span>
+                                )}
+                            </li>
+                        );
+                    })}
+                </ul>
+            </section>
+
             {/* Popular names */}
             {popular.items.length > 0 && (
                 <section aria-labelledby="popular" className="mx-auto max-w-6xl px-4 pt-16">
@@ -274,39 +305,8 @@ export default async function Home() {
                 </div>
             </section>
 
-            {/* A–Z: a type-specimen grid of first letters */}
-            <section aria-labelledby="a-z" className="mx-auto max-w-6xl px-4 py-16">
-                <SectionHeading id="a-z" title="Names A–Z">
-                    Browse every name by its first letter.
-                </SectionHeading>
-                <ul className="grid grid-cols-4 gap-2 sm:grid-cols-7 lg:grid-cols-13">
-                    {ALPHABET.map((l) => {
-                        const count = letterCounts[l] ?? 0;
-                        return (
-                            <li key={l} className={count > 0 ? 'rounded-2xl bg-white shadow-[var(--shadow-card)]' : 'rounded-2xl'}>
-                                {count > 0 ? (
-                                    <Link
-                                        href={browsePath({ letter: l })!}
-                                        className="press group flex flex-col items-center rounded-2xl py-3 hover:bg-night-900"
-                                        aria-label={`Names starting with ${l} (${count})`}
-                                    >
-                                        <span className="font-display text-3xl leading-none text-ink group-hover:text-marigold-300">{l}</span>
-                                        <span className="mt-1 text-xs text-ink-faint group-hover:text-night-300">{count}</span>
-                                    </Link>
-                                ) : (
-                                    <span className="flex flex-col items-center py-3 text-ink-faint/50" aria-label={`No names starting with ${l} yet`}>
-                                        <span className="font-display text-3xl leading-none">{l}</span>
-                                        <span className="mt-1 text-xs">0</span>
-                                    </span>
-                                )}
-                            </li>
-                        );
-                    })}
-                </ul>
-            </section>
-
             {/* How it works: a real three-step sequence, so it is numbered */}
-            <section aria-labelledby="how" className="mx-auto max-w-6xl px-4 pb-4">
+            <section aria-labelledby="how" className="mx-auto max-w-6xl px-4 pb-4 pt-16">
                 <div className="rounded-[28px] bg-white p-6 shadow-[var(--shadow-card)] sm:p-10">
                     <SectionHeading id="how" title="How names are matched to rashi and nakshatra" />
                     <ol className="grid gap-8 text-ink-soft sm:grid-cols-3">
