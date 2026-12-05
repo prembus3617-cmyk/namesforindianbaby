@@ -28,7 +28,7 @@ type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
 
 const UNAVAILABLE = 'Family voting isn’t available right now. Please try again later.';
 /** Shown when the site runs without MongoDB (no MONGODB_URI), so the cause is clear to the site owner. */
-const NO_DATABASE = 'Family voting isn’t switched on yet: the site isn’t connected to its database.';
+const NO_DATABASE = 'Family voting is not available for now.';
 
 /** A short random id for the voting link, e.g. "aZ3kP9qL2m". */
 function newId(): string {
