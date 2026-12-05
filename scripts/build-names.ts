@@ -51,6 +51,31 @@ for (const file of readdirSync(rawDir).filter((f) => f.endsWith('.tsv')).sort())
     });
 }
 
+// data/enrich.tsv: script, pronunciation and similar names for popular names. Fills only missing fields.
+const bySlug = new Map(out.map((n) => [toSlug(n.name), n]));
+const enrichMissing: string[] = [];
+let enriched = 0;
+readFileSync(path.join(dataDir, 'enrich.tsv'), 'utf8').split(/\r?\n/).forEach((line, i) => {
+    const where = `enrich.tsv:${i + 1}`;
+    if (!line.trim() || line.trim().startsWith('#')) return;
+    const parts = line.split('|').map((s) => s.trim());
+    if (parts.length !== 4) return void errors.push(`${where}: expected Name|script|pronunciation|similar → "${line}"`);
+    const [name, script, pronunciation, similar] = parts;
+    const n = bySlug.get(toSlug(name));
+    if (!n) return void errors.push(`${where}: no name "${name}" in the list`);
+    if (script !== '-' && !n.script) n.script = script;
+    if (pronunciation !== '-' && !n.pronunciation) n.pronunciation = pronunciation;
+    if (similar !== '-' && !n.similar?.length) {
+        const names = similar.split(',').map((s) => s.trim()).filter(Boolean);
+        // Keep only names that have a page, so every link works
+        const known = names.filter((s) => bySlug.has(toSlug(s)) && toSlug(s) !== toSlug(name)).map((s) => bySlug.get(toSlug(s))!.name);
+        enrichMissing.push(...names.filter((s) => !bySlug.has(toSlug(s))).map((s) => `${name} → ${s}`));
+        if (known.length) n.similar = known;
+    }
+    enriched++;
+});
+if (enrichMissing.length) console.log(`Similar names not in the list (left out): ${enrichMissing.join(', ')}`);
+
 if (errors.length) {
     console.error(`${errors.length} malformed line(s):\n  ` + errors.join('\n  '));
     process.exit(1);
@@ -68,5 +93,5 @@ for (const n of out) {
     perLetter[l].total++;
 }
 console.table(Object.fromEntries(Object.entries(perLetter).sort()));
-console.log(`Wrote ${out.length} names (${curated.length} curated). ${dupes.length} duplicate(s) skipped, ${review.length} flagged for review.`);
+console.log(`Wrote ${out.length} names (${curated.length} curated, ${enriched} enriched). ${dupes.length} duplicate(s) skipped, ${review.length} flagged for review.`);
 if (dupes.length && process.argv.includes('--dupes')) console.log('  ' + dupes.join('\n  '));

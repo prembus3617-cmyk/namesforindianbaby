@@ -26,6 +26,8 @@ export interface NameInput {
     religions?: string[];
     regions?: string[];
     etymology?: string;
+    /** The name in its own script: Devanagari for most Indian names, Gurmukhi for Sikh names, Urdu for Muslim names. */
+    script?: string;
     numerology?: number;
     /** Optional overrides: any common spelling works ("Mesh", "Mesha", "Aries"). Leave out to derive. */
     rashi?: string | null;

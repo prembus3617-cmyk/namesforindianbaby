@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Mukta } from "next/font/google";
 import "./globals.css";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { OG_BASE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { OG_BASE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, pageImage } from "@/lib/site";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -21,6 +21,9 @@ const mukta = Mukta({
   weight: ["400", "500", "700"],
   subsets: ["latin", "devanagari"],
 });
+
+// Colours the phone's address bar to match the black header
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -45,11 +48,13 @@ export const metadata: Metadata = {
     ...OG_BASE,
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
+    images: pageImage(),
   },
   twitter: {
-    card: "summary", // switch to summary_large_image once share images exist
+    card: "summary_large_image",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
+    images: pageImage(),
   },
   // Google Search Console "HTML tag" verification: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION to the content="..." value
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {

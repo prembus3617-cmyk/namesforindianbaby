@@ -5,13 +5,15 @@ import NameGrid from '@/components/NameGrid';
 import ToolCard from '@/components/tools/ToolCard';
 import { browsePath, exploreHref } from '@/lib/exploreUrls';
 import { findNames, getFacetCounts, getLetterCounts } from '@/lib/names';
-import { OG_BASE } from '@/lib/site';
+import { OG_BASE, SITE_DESCRIPTION, SITE_NAME, pageImage } from '@/lib/site';
+import { NAME_LISTS } from '@/lib/lists';
 import { TOOLS } from '@/lib/tools';
 import { NAKSHATRAS, RASHIS, syllablesForRashi } from '@/lib/vedicAstrology';
 
 export const metadata: Metadata = {
     alternates: { canonical: '/' },
-    openGraph: { ...OG_BASE, type: 'website', url: '/' },
+    // A page's openGraph replaces the layout's whole object, so the title, description and picture are repeated here
+    openGraph: { ...OG_BASE, type: 'website', url: '/', title: SITE_NAME, description: SITE_DESCRIPTION, images: pageImage() },
 };
 
 // Rebuilt in the background at most once a day, so popular names and letter counts stay current
@@ -170,6 +172,22 @@ export default async function Home() {
                     </div>
                 </section>
             )}
+
+            {/* Curated lists: the themed pages families search for */}
+            <section aria-labelledby="lists" className="mx-auto max-w-6xl px-4 pt-16">
+                <SectionHeading id="lists" title="Name lists families love">
+                    Hand-picked names from the epics, the gods and goddesses, festivals, twins and more.
+                </SectionHeading>
+                <ul className="flex flex-wrap gap-2">
+                    {NAME_LISTS.map((l) => (
+                        <li key={l.slug}>
+                            <Link href={`/lists/${l.slug}`} className="block rounded-full border border-mist bg-white px-4 py-2 font-medium text-ink hover:border-marigold-400 hover:bg-marigold-50">
+                                {l.title}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </section>
 
             {/* Tools: what each one does, so visitors know what the site can do beyond the list */}
             <section aria-labelledby="tools" className="mx-auto max-w-6xl px-4 pt-16">

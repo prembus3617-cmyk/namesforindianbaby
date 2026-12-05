@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { browsePath, nameHref } from '@/lib/exploreUrls';
 import type { NameRecord } from '@/lib/nameRecord';
 import { GENDER_DOT } from '@/lib/genderStyle';
+import { scriptLang } from '@/lib/nameScript';
 import { numerologyFor } from '@/lib/numerology';
 import { getNakshatraInfo, getRashiInfo, syllablesForRashi } from '@/lib/vedicAstrology';
 import Accordion from './Accordion';
@@ -88,6 +89,7 @@ export default function NameDetailModal({ name, onClose }: Props) {
                         <h2 id="name-modal-title" className="break-words font-display text-4xl leading-tight sm:text-5xl">{name.name}</h2>
                         <ListenButton name={name.name} compact />
                     </div>
+                    {name.script && <p {...scriptLang(name.script)} className="text-2xl leading-snug text-marigold-300">{name.script}</p>}
                     {name.pronunciation && <p className="text-night-300">{name.pronunciation}</p>}
                     <p className="mt-2 text-lg leading-snug text-marigold-100">{name.meaning}</p>
                 </div>

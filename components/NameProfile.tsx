@@ -5,6 +5,7 @@ import NakshatraCheck from '@/components/NakshatraCheck';
 import NameFacts from '@/components/NameFacts';
 import NameStory from '@/components/NameStory';
 import RelatedNames from '@/components/RelatedNames';
+import { scriptLang } from '@/lib/nameScript';
 import ShortlistButton from '@/components/ShortlistButton';
 import VedicBadges from '@/components/VedicBadges';
 import WhatsAppShare from '@/components/WhatsAppShare';
@@ -31,6 +32,11 @@ export default function NameProfile({ data }: { data: NameRecord }) {
                         {data.gender} name, {data.origin}
                     </p>
                     <h1 className="mt-2 break-words font-display text-6xl leading-[1.05] sm:text-8xl">{data.name}</h1>
+                    {data.script && (
+                        <p {...scriptLang(data.script)} className="mt-2 text-3xl leading-snug text-marigold-300 sm:text-4xl">
+                            <span className="sr-only">Written as </span>{data.script}
+                        </p>
+                    )}
                     <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
                         {data.pronunciation && <p className="text-lg text-night-300">{data.pronunciation}</p>}
                         <ListenButton name={data.name} />

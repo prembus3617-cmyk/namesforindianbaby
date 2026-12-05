@@ -12,7 +12,8 @@
       "Advait"
     ],
     "symbol": "om",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "शिवांश"
   },
   {
     "name": "Atharv",
@@ -27,7 +28,8 @@
       "Pranav"
     ],
     "symbol": "book-open",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "अथर्व"
   },
   {
     "name": "Yuvraj",
@@ -42,7 +44,8 @@
       "Parth"
     ],
     "symbol": "crown",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "युवराज"
   },
   {
     "name": "Samar",
@@ -57,7 +60,8 @@
       "Arjun"
     ],
     "symbol": "shield-halved",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "समर"
   },
   {
     "name": "Ojas",
@@ -72,7 +76,8 @@
       "Pranav"
     ],
     "symbol": "bolt",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "ओजस"
   },
   {
     "name": "Ariv",
@@ -102,7 +107,8 @@
       "Daksh"
     ],
     "symbol": "bolt",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "तक्ष"
   },
   {
     "name": "Rivaan",
@@ -117,7 +123,8 @@
       "Reyansh"
     ],
     "symbol": "star",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "रिवान"
   },
   {
     "name": "Daksh",
@@ -132,7 +139,8 @@
       "Parth"
     ],
     "symbol": "medal",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "दक्ष"
   },
   {
     "name": "Eeshan",
@@ -147,7 +155,8 @@
       "Rudra"
     ],
     "symbol": "om",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "ईशान"
   },
   {
     "name": "Ekansh",
@@ -162,7 +171,8 @@
       "Advait"
     ],
     "symbol": "infinity",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "एकांश"
   },
   {
     "name": "Miransh",
@@ -177,7 +187,8 @@
       "Riaan"
     ],
     "symbol": "water",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "मिरांश"
   },
   {
     "name": "Hemant",
@@ -192,7 +203,8 @@
       "Rohan"
     ],
     "symbol": "snowflake",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "हेमंत"
   },
   {
     "name": "Vayun",
@@ -222,7 +234,8 @@
       "Aarush"
     ],
     "symbol": "sun",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "आहन"
   },
   {
     "name": "Kanaav",
@@ -252,7 +265,8 @@
       "Samar"
     ],
     "symbol": "snowflake",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "तुषार"
   },
   {
     "name": "Tej",
@@ -267,7 +281,8 @@
       "Tejas"
     ],
     "symbol": "bolt",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "तेज"
   },
   {
     "name": "Veer",
@@ -282,7 +297,8 @@
       "Rudra"
     ],
     "symbol": "shield-halved",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "वीर"
   },
   {
     "name": "Vyom",
@@ -297,7 +313,8 @@
       "Arnav"
     ],
     "symbol": "meteor",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "व्योम"
   },
   {
     "name": "Agastya",
@@ -312,7 +329,8 @@
       "Rudra"
     ],
     "symbol": "om",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "अगस्त्य"
   },
   {
     "name": "Advait",
@@ -327,7 +345,8 @@
       "Vedant"
     ],
     "symbol": "infinity",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "अद्वैत"
   },
   {
     "name": "Akash",
@@ -342,7 +361,8 @@
       "Anil"
     ],
     "symbol": "cloud",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "आकाश"
   },
   {
     "name": "Aman",
@@ -357,7 +377,8 @@
       "Shanti"
     ],
     "symbol": "dove",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "امان"
   },
   {
     "name": "Anay",
@@ -372,7 +393,8 @@
       "Advik"
     ],
     "symbol": "om",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "अनय"
   },
   {
     "name": "Arjun",
@@ -387,7 +409,8 @@
       "Kian"
     ],
     "symbol": "shield-halved",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "अर्जुन"
   },
   {
     "name": "Bhavin",
@@ -402,7 +425,8 @@
       "Jatin"
     ],
     "symbol": "seedling",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "भाविन"
   },
   {
     "name": "Bharat",
@@ -417,7 +441,8 @@
       "Rama"
     ],
     "symbol": "earth-asia",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "भरत"
   },
   {
     "name": "Bhavesh",
@@ -432,7 +457,8 @@
       "Ritesh"
     ],
     "symbol": "heart",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "भावेश"
   },
   {
     "name": "Bhuvan",
@@ -447,7 +473,8 @@
       "Vishwa"
     ],
     "symbol": "earth-asia",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "भुवन"
   },
   {
     "name": "Chaitanya",
@@ -462,7 +489,8 @@
       "Pranav"
     ],
     "symbol": "brain",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "चैतन्य"
   },
   {
     "name": "Chirag",
@@ -477,7 +505,8 @@
       "Tej"
     ],
     "symbol": "lightbulb",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "चिराग"
   },
   {
     "name": "Chiranjeev",
@@ -492,7 +521,8 @@
       "Amar"
     ],
     "symbol": "infinity",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "चिरंजीव"
   },
   {
     "name": "Chinmay",
@@ -507,7 +537,8 @@
       "Shlok"
     ],
     "symbol": "om",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "चिन्मय"
   },
   {
     "name": "Divij",
@@ -522,7 +553,8 @@
       "Riaan"
     ],
     "symbol": "star",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "दिविज"
   },
   {
     "name": "Divit",
@@ -537,7 +569,8 @@
       "Vihaan"
     ],
     "symbol": "cloud-sun",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "दिवित"
   },
   {
     "name": "Gaurav",
@@ -552,7 +585,8 @@
       "Rohit"
     ],
     "symbol": "award",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "गौरव"
   },
   {
     "name": "Gautam",
@@ -567,7 +601,8 @@
       "Kabir"
     ],
     "symbol": "dharmachakra",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "गौतम"
   },
   {
     "name": "Hardik",
@@ -582,7 +617,8 @@
       "Milan"
     ],
     "symbol": "heart",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "हार्दिक"
   },
   {
     "name": "Harsh",
@@ -597,7 +633,8 @@
       "Jatin"
     ],
     "symbol": "face-smile",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "हर्ष"
   },
   {
     "name": "Hriday",
@@ -612,7 +649,8 @@
       "Jivansh"
     ],
     "symbol": "heart",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "हृदय"
   },
   {
     "name": "Hrithik",
@@ -627,7 +665,8 @@
       "Ritvik"
     ],
     "symbol": "heart",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "ऋतिक"
   },
   {
     "name": "Jatin",
@@ -642,7 +681,8 @@
       "Jivansh"
     ],
     "symbol": "hands-praying",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "जतिन"
   },
   {
     "name": "Jayesh",
@@ -657,7 +697,8 @@
       "Ritesh"
     ],
     "symbol": "trophy",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "जयेश"
   },
   {
     "name": "Karan",
@@ -672,7 +713,8 @@
       "Nakul"
     ],
     "symbol": "shield-halved",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "करण"
   },
   {
     "name": "Kartik",
@@ -687,7 +729,8 @@
       "Shaurya"
     ],
     "symbol": "shield-halved",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "कार्तिक"
   },
   {
     "name": "Madhav",
@@ -702,7 +745,8 @@
       "Govind"
     ],
     "symbol": "om",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "माधव"
   },
   {
     "name": "Manan",
@@ -717,7 +761,8 @@
       "Chaitanya"
     ],
     "symbol": "brain",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "मनन"
   },
   {
     "name": "Manav",
@@ -732,7 +777,8 @@
       "Madhav"
     ],
     "symbol": "person",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "मानव"
   },
   {
     "name": "Mihir",
@@ -747,7 +793,8 @@
       "Ravi"
     ],
     "symbol": "sun",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "मिहिर"
   },
   {
     "name": "Aavya",
@@ -762,7 +809,8 @@
       "Aadhya"
     ],
     "symbol": "sun",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "आव्या"
   },
   {
     "name": "Inaya",
@@ -777,7 +825,8 @@
       "Zara"
     ],
     "symbol": "gift",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "عنایہ"
   },
   {
     "name": "Vanya",
@@ -792,7 +841,8 @@
       "Avni"
     ],
     "symbol": "tree",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "वान्या"
   },
   {
     "name": "Aadhya",
@@ -807,7 +857,8 @@
       "Ananya"
     ],
     "symbol": "om",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "आद्या"
   },
   {
     "name": "Saanvi",
@@ -822,7 +873,8 @@
       "Anvi"
     ],
     "symbol": "om",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "सान्वी"
   },
   {
     "name": "Ridhima",
@@ -837,7 +889,8 @@
       "Prisha"
     ],
     "symbol": "heart",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "रिधिमा"
   },
   {
     "name": "Kavya",
@@ -852,7 +905,8 @@
       "Stuti"
     ],
     "symbol": "feather-pointed",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "काव्या"
   },
   {
     "name": "Ira",
@@ -867,7 +921,8 @@
       "Sia"
     ],
     "symbol": "earth-asia",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "इरा"
   },
   {
     "name": "Avni",
@@ -882,7 +937,8 @@
       "Mahi"
     ],
     "symbol": "earth-asia",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "अवनी"
   },
   {
     "name": "Aarna",
@@ -897,7 +953,8 @@
       "Myra"
     ],
     "symbol": "water",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "आर्ना"
   },
   {
     "name": "Naavya",
@@ -912,7 +969,8 @@
       "Aavya"
     ],
     "symbol": "seedling",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "नाव्या"
   },
   {
     "name": "Ayra",
@@ -942,7 +1000,8 @@
       "Anika"
     ],
     "symbol": "om",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "वामिका"
   },
   {
     "name": "Ishita",
@@ -957,7 +1016,8 @@
       "Disha"
     ],
     "symbol": "star",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "इशिता"
   },
   {
     "name": "Arya",
@@ -972,7 +1032,8 @@
       "Ayra"
     ],
     "symbol": "crown",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "आर्या"
   },
   {
     "name": "Nisha",
@@ -987,7 +1048,8 @@
       "Diya"
     ],
     "symbol": "moon",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "निशा"
   },
   {
     "name": "Naira",
@@ -1002,7 +1064,8 @@
       "Myra"
     ],
     "symbol": "star",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "نائرہ"
   },
   {
     "name": "Mishka",
@@ -1032,7 +1095,8 @@
       "Pooja"
     ],
     "symbol": "cow",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "नंदिनी"
   },
   {
     "name": "Neerja",
@@ -1047,7 +1111,8 @@
       "Kamal"
     ],
     "symbol": "spa",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "नीरजा"
   },
   {
     "name": "Pallavi",
@@ -1062,7 +1127,8 @@
       "Sneha"
     ],
     "symbol": "leaf",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "पल्लवी"
   },
   {
     "name": "Sanjana",
@@ -1077,7 +1143,8 @@
       "Meher"
     ],
     "symbol": "dove",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "संजना"
   },
   {
     "name": "Suhana",
@@ -1092,7 +1159,8 @@
       "Alisha"
     ],
     "symbol": "face-smile",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "سہانا"
   },
   {
     "name": "Sunaina",
@@ -1107,7 +1175,8 @@
       "Sunita"
     ],
     "symbol": "eye",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "सुनैना"
   },
   {
     "name": "Veda",
@@ -1122,7 +1191,8 @@
       "Shruti"
     ],
     "symbol": "book-open",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "वेदा"
   },
   {
     "name": "Tivra",
@@ -1136,7 +1206,8 @@
       "Tisha"
     ],
     "symbol": "bolt",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "तीव्रा"
   },
   {
     "name": "Advika",
@@ -1151,7 +1222,8 @@
       "Ananya"
     ],
     "symbol": "gem",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "अद्विका"
   },
   {
     "name": "Aayat",
@@ -1166,7 +1238,8 @@
       "Ayra"
     ],
     "symbol": "book-quran",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "آیت"
   },
   {
     "name": "Akshara",
@@ -1181,7 +1254,8 @@
       "Akshitha"
     ],
     "symbol": "pen-nib",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "अक्षरा"
   },
   {
     "name": "Charvi",
@@ -1196,7 +1270,8 @@
       "Bhavya"
     ],
     "symbol": "gem",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "चार्वी"
   },
   {
     "name": "Dhriti",
@@ -1211,7 +1286,8 @@
       "Kriti"
     ],
     "symbol": "shield-halved",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "धृति"
   },
   {
     "name": "Disha",
@@ -1226,7 +1302,8 @@
       "Tisha"
     ],
     "symbol": "compass",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "दिशा"
   },
   {
     "name": "Diva",
@@ -1256,7 +1333,8 @@
       "Drishti"
     ],
     "symbol": "eye",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "दृश्या"
   },
   {
     "name": "Eshana",
@@ -1271,7 +1349,8 @@
       "Veda"
     ],
     "symbol": "compass",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "एषणा"
   },
   {
     "name": "Hamsika",
@@ -1286,7 +1365,8 @@
       "Mohini"
     ],
     "symbol": "dove",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "हंसिका"
   },
   {
     "name": "Hrishita",
@@ -1301,7 +1381,8 @@
       "Trisha"
     ],
     "symbol": "face-smile",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "हृषिता"
   },
   {
     "name": "Jaisvi",
@@ -1331,7 +1412,8 @@
       "Riva"
     ],
     "symbol": "water",
-    "newlyAdded": true
+    "newlyAdded": true,
+    "script": "जाह्नवी"
   },
   {
     "name": "Jivika",
@@ -1346,7 +1428,8 @@
       "Jiah"
     ],
     "symbol": "seedling",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "जीविका"
   },
   {
     "name": "Keya",
@@ -1361,7 +1444,8 @@
       "Maya"
     ],
     "symbol": "spa",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "केया"
   },
   {
     "name": "Khanak",
@@ -1376,7 +1460,8 @@
       "Jiah"
     ],
     "symbol": "bell",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "खनक"
   },
   {
     "name": "Kimaya",
@@ -1391,7 +1476,8 @@
       "Myra"
     ],
     "symbol": "om",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "किमाया"
   },
   {
     "name": "Lasya",
@@ -1406,7 +1492,8 @@
       "Natya"
     ],
     "symbol": "music",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "लास्य"
   },
   {
     "name": "Lavanya",
@@ -1421,7 +1508,8 @@
       "Tanvi"
     ],
     "symbol": "gem",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "लावण्या"
   },
   {
     "name": "Mahika",
@@ -1436,7 +1524,8 @@
       "Avani"
     ],
     "symbol": "droplet",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "महिका"
   },
   {
     "name": "Maitreyi",
@@ -1451,7 +1540,8 @@
       "Gargi"
     ],
     "symbol": "handshake",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "मैत्रेयी"
   },
   {
     "name": "Mannat",
@@ -1466,7 +1556,8 @@
       "Meher"
     ],
     "symbol": "hands-praying",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "منت"
   },
   {
     "name": "Miraya",
@@ -1481,7 +1572,8 @@
       "Mira"
     ],
     "symbol": "om",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "मिराया"
   },
   {
     "name": "Nakshatra",
@@ -1496,7 +1588,8 @@
       "Nova"
     ],
     "symbol": "star",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "नक्षत्रा"
   },
   {
     "name": "Ilakkiya",
@@ -1511,7 +1604,8 @@
       "Kavya"
     ],
     "symbol": "book-open",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "இலக்கியா"
   },
   {
     "name": "Kayal",
@@ -1526,7 +1620,8 @@
       "Yazhini"
     ],
     "symbol": "fish",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "கயல்"
   },
   {
     "name": "Mugilan",
@@ -1541,7 +1636,8 @@
       "Vyom"
     ],
     "symbol": "cloud-rain",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "முகிலன்"
   },
   {
     "name": "Ilango",
@@ -1556,7 +1652,8 @@
       "Senthil"
     ],
     "symbol": "crown",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "இளங்கோ"
   },
   {
     "name": "Nila",
@@ -1571,7 +1668,8 @@
       "Ira"
     ],
     "symbol": "moon",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "நிலா"
   },
   {
     "name": "Kathir",
@@ -1586,7 +1684,8 @@
       "Mugilan"
     ],
     "symbol": "sun",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "கதிர்"
   },
   {
     "name": "Yazhini",
@@ -1601,7 +1700,8 @@
       "Nila"
     ],
     "symbol": "music",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "யாழினி"
   },
   {
     "name": "Senthil",
@@ -1616,7 +1716,8 @@
       "Ilango"
     ],
     "symbol": "om",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "செந்தில்"
   },
   {
     "name": "Anirban",
@@ -1631,7 +1732,8 @@
       "Sourav"
     ],
     "symbol": "fire",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "অনির্বাণ"
   },
   {
     "name": "Debanjan",
@@ -1646,7 +1748,8 @@
       "Shubhro"
     ],
     "symbol": "om",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "দেবাঞ্জন"
   },
   {
     "name": "Ishani",
@@ -1661,7 +1764,8 @@
       "Oindrila"
     ],
     "symbol": "om",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "ঈশানী"
   },
   {
     "name": "Rupsha",
@@ -1676,7 +1780,8 @@
       "Ishani"
     ],
     "symbol": "gem",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "রূপসা"
   },
   {
     "name": "Trina",
@@ -1691,7 +1796,8 @@
       "Keya"
     ],
     "symbol": "leaf",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "তৃণা"
   },
   {
     "name": "Sourav",
@@ -1706,7 +1812,8 @@
       "Shubhro"
     ],
     "symbol": "spa",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "সৌরভ"
   },
   {
     "name": "Oindrila",
@@ -1721,7 +1828,8 @@
       "Rupsha"
     ],
     "symbol": "crown",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "ঐন্দ্রিলা"
   },
   {
     "name": "Shubhro",
@@ -1736,7 +1844,8 @@
       "Debanjan"
     ],
     "symbol": "snowflake",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "শুভ্র"
   },
   {
     "name": "Simran",
@@ -1751,7 +1860,8 @@
       "Mannat"
     ],
     "symbol": "khanda",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "ਸਿਮਰਨ"
   },
   {
     "name": "Gurpreet",
@@ -1766,7 +1876,8 @@
       "Navneet"
     ],
     "symbol": "khanda",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "ਗੁਰਪ੍ਰੀਤ"
   },
   {
     "name": "Jaspreet",
@@ -1781,7 +1892,8 @@
       "Harleen"
     ],
     "symbol": "khanda",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "ਜਸਪ੍ਰੀਤ"
   },
   {
     "name": "Harleen",
@@ -1796,7 +1908,8 @@
       "Mannat"
     ],
     "symbol": "khanda",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "ਹਰਲੀਨ"
   },
   {
     "name": "Fateh",
@@ -1811,7 +1924,8 @@
       "Gurpreet"
     ],
     "symbol": "trophy",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "ਫ਼ਤਿਹ"
   },
   {
     "name": "Navneet",
@@ -1826,7 +1940,8 @@
       "Simran"
     ],
     "symbol": "seedling",
-    "newlyAdded": false
+    "newlyAdded": false,
+    "script": "ਨਵਨੀਤ"
   },
   {
     "name": "Likitha",
@@ -1848,7 +1963,8 @@
     "regions": [
       "Telugu",
       "Kannada"
-    ]
+    ],
+    "script": "लिखिता"
   },
   {
     "name": "Sahithi",
@@ -1869,7 +1985,8 @@
     ],
     "regions": [
       "Telugu"
-    ]
+    ],
+    "script": "साहिती"
   },
   {
     "name": "Charan",
@@ -1891,7 +2008,8 @@
     "regions": [
       "Telugu",
       "Kannada"
-    ]
+    ],
+    "script": "चरण"
   },
   {
     "name": "Srikar",
@@ -1912,7 +2030,8 @@
     ],
     "regions": [
       "Telugu"
-    ]
+    ],
+    "script": "श्रीकर"
   },
   {
     "name": "Harshitha",
@@ -1934,7 +2053,8 @@
     "regions": [
       "Telugu",
       "Kannada"
-    ]
+    ],
+    "script": "हर्षिता"
   },
   {
     "name": "Kavana",
@@ -1955,7 +2075,8 @@
     ],
     "regions": [
       "Kannada"
-    ]
+    ],
+    "script": "ಕವನ"
   },
   {
     "name": "Spoorthi",
@@ -1977,7 +2098,8 @@
     "regions": [
       "Kannada",
       "Telugu"
-    ]
+    ],
+    "script": "स्फूर्ति"
   },
   {
     "name": "Ullas",
@@ -1999,7 +2121,8 @@
     "regions": [
       "Kannada",
       "Malayalam"
-    ]
+    ],
+    "script": "उल्लास"
   },
   {
     "name": "Basava",
@@ -2020,7 +2143,8 @@
     ],
     "regions": [
       "Kannada"
-    ]
+    ],
+    "script": "ಬಸವ"
   },
   {
     "name": "Aathira",
@@ -2041,7 +2165,8 @@
     ],
     "regions": [
       "Malayalam"
-    ]
+    ],
+    "script": "ആതിര"
   },
   {
     "name": "Anaswara",
@@ -2062,7 +2187,8 @@
     ],
     "regions": [
       "Malayalam"
-    ]
+    ],
+    "script": "अनश्वरा"
   },
   {
     "name": "Unni",
@@ -2083,7 +2209,8 @@
     ],
     "regions": [
       "Malayalam"
-    ]
+    ],
+    "script": "ഉണ്ണി"
   },
   {
     "name": "Sreehari",
@@ -2105,7 +2232,8 @@
     "regions": [
       "Malayalam",
       "Telugu"
-    ]
+    ],
+    "script": "श्रीहरि"
   },
   {
     "name": "Malavika",
@@ -2127,7 +2255,8 @@
     "regions": [
       "Malayalam",
       "Kannada"
-    ]
+    ],
+    "script": "मालविका"
   },
   {
     "name": "Tanmay",
@@ -2148,7 +2277,8 @@
     ],
     "regions": [
       "Marathi"
-    ]
+    ],
+    "script": "तन्मय"
   },
   {
     "name": "Rutuja",
@@ -2169,7 +2299,8 @@
     ],
     "regions": [
       "Marathi"
-    ]
+    ],
+    "script": "ऋतुजा"
   },
   {
     "name": "Mrunal",
@@ -2190,7 +2321,8 @@
     ],
     "regions": [
       "Marathi"
-    ]
+    ],
+    "script": "मृणाल"
   },
   {
     "name": "Shardul",
@@ -2211,7 +2343,8 @@
     ],
     "regions": [
       "Marathi"
-    ]
+    ],
+    "script": "शार्दूल"
   },
   {
     "name": "Hetvi",
@@ -2233,7 +2366,8 @@
     ],
     "regions": [
       "Gujarati"
-    ]
+    ],
+    "script": "હેત્વી"
   },
   {
     "name": "Kinjal",
@@ -2255,7 +2389,8 @@
     ],
     "regions": [
       "Gujarati"
-    ]
+    ],
+    "script": "किंजल"
   },
   {
     "name": "Nirav",
@@ -2277,7 +2412,8 @@
     ],
     "regions": [
       "Gujarati"
-    ]
+    ],
+    "script": "नीरव"
   },
   {
     "name": "Jignesh",
@@ -2299,7 +2435,8 @@
     ],
     "regions": [
       "Gujarati"
-    ]
+    ],
+    "script": "जिग्नेश"
   },
   {
     "name": "Aaron",
@@ -2432,7 +2569,8 @@
     "regions": [
       "Pan-Indian",
       "Gujarati"
-    ]
+    ],
+    "script": "ऋषभ"
   },
   {
     "name": "Parshva",
@@ -2454,7 +2592,8 @@
     "regions": [
       "Gujarati",
       "Pan-Indian"
-    ]
+    ],
+    "script": "पार्श्व"
   },
   {
     "name": "Mahavir",
@@ -2476,7 +2615,8 @@
     ],
     "regions": [
       "Pan-Indian"
-    ]
+    ],
+    "script": "महावीर"
   },
   {
     "name": "Trishala",
@@ -2498,7 +2638,8 @@
     "regions": [
       "Pan-Indian",
       "Gujarati"
-    ]
+    ],
+    "script": "त्रिशला"
   },
   {
     "name": "Siddhi",
@@ -2520,7 +2661,8 @@
     ],
     "regions": [
       "Pan-Indian"
-    ]
+    ],
+    "script": "सिद्धि"
   },
   {
     "name": "Ayaan",
@@ -2543,7 +2685,8 @@
     "regions": [
       "Pan-Indian",
       "Hindi"
-    ]
+    ],
+    "script": "ایان"
   },
   {
     "name": "Zoya",
@@ -2566,7 +2709,8 @@
     "regions": [
       "Pan-Indian",
       "Hindi"
-    ]
+    ],
+    "script": "زویا"
   },
   {
     "name": "Rehan",
@@ -2589,7 +2733,8 @@
     "regions": [
       "Pan-Indian",
       "Hindi"
-    ]
+    ],
+    "script": "ریحان"
   },
   {
     "name": "Kabir",
@@ -2614,7 +2759,8 @@
     "regions": [
       "Pan-Indian",
       "Hindi"
-    ]
+    ],
+    "script": "کبیر"
   },
   {
     "name": "Kunal",
@@ -2636,7 +2782,8 @@
     "regions": [
       "Pan-Indian",
       "Hindi"
-    ]
+    ],
+    "script": "कुणाल"
   },
   {
     "name": "Kush",
@@ -2657,7 +2804,8 @@
     ],
     "regions": [
       "Pan-Indian"
-    ]
+    ],
+    "script": "कुश"
   },
   {
     "name": "Kumud",
@@ -2678,7 +2826,8 @@
     ],
     "regions": [
       "Pan-Indian"
-    ]
+    ],
+    "script": "कुमुद"
   },
   {
     "name": "Ghanshyam",
@@ -2700,7 +2849,8 @@
     "regions": [
       "Gujarati",
       "Hindi"
-    ]
+    ],
+    "script": "घनश्याम"
   },
   {
     "name": "Chhavi",
@@ -2721,7 +2871,8 @@
     ],
     "regions": [
       "Hindi"
-    ]
+    ],
+    "script": "छवि"
   },
   {
     "name": "Dimple",
@@ -2822,7 +2973,8 @@
     ],
     "regions": [
       "Pan-Indian"
-    ]
+    ],
+    "script": "मोहन"
   },
   {
     "name": "Mohini",
@@ -2843,7 +2995,8 @@
     ],
     "regions": [
       "Pan-Indian"
-    ]
+    ],
+    "script": "मोहिनी"
   },
   {
     "name": "Mohit",
@@ -2865,7 +3018,8 @@
     "regions": [
       "Pan-Indian",
       "Hindi"
-    ]
+    ],
+    "script": "मोहित"
   },
   {
     "name": "Mokshit",
@@ -2887,7 +3041,8 @@
     ],
     "regions": [
       "Pan-Indian"
-    ]
+    ],
+    "script": "मोक्षित"
   },
   {
     "name": "Moksha",
@@ -2909,13 +3064,21 @@
     ],
     "regions": [
       "Pan-Indian"
-    ]
+    ],
+    "script": "मोक्षा"
   },
   {
     "name": "Aarav",
     "gender": "Boy",
     "meaning": "Peaceful, calm",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "आरव",
+    "pronunciation": "/aa-ruhv/",
+    "similar": [
+      "Prashant",
+      "Shantanu",
+      "Vivaan"
+    ]
   },
   {
     "name": "Aarush",
@@ -3023,7 +3186,14 @@
     "name": "Abhay",
     "gender": "Boy",
     "meaning": "Fearless",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अभय",
+    "pronunciation": "/uh-bhay/",
+    "similar": [
+      "Nirbhay",
+      "Shaurya",
+      "Veer"
+    ]
   },
   {
     "name": "Abhijeet",
@@ -3047,7 +3217,14 @@
     "name": "Abhinav",
     "gender": "Boy",
     "meaning": "New, innovative",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अभिनव",
+    "pronunciation": "/uh-bhi-nuv/",
+    "similar": [
+      "Navin",
+      "Anay",
+      "Pratham"
+    ]
   },
   {
     "name": "Abhiram",
@@ -3203,7 +3380,14 @@
     "name": "Ajit",
     "gender": "Boy",
     "meaning": "Unconquered",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अजित",
+    "pronunciation": "/uh-jeet/",
+    "similar": [
+      "Vijay",
+      "Abhay",
+      "Jay"
+    ]
   },
   {
     "name": "Akhil",
@@ -3293,7 +3477,14 @@
     "name": "Amit",
     "gender": "Boy",
     "meaning": "Infinite",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अमित",
+    "pronunciation": "/uh-mit/",
+    "similar": [
+      "Anant",
+      "Amar",
+      "Nikhil"
+    ]
   },
   {
     "name": "Amitabh",
@@ -3323,7 +3514,14 @@
     "name": "Amrit",
     "gender": "Boy",
     "meaning": "Nectar of immortality",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अमृत",
+    "pronunciation": "/um-rit/",
+    "similar": [
+      "Ayush",
+      "Amar",
+      "Jeevan"
+    ]
   },
   {
     "name": "Amulya",
@@ -3335,7 +3533,14 @@
     "name": "Anand",
     "gender": "Boy",
     "meaning": "Bliss",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "आनंद",
+    "pronunciation": "/aa-nund/",
+    "similar": [
+      "Harsh",
+      "Mudit",
+      "Pramod"
+    ]
   },
   {
     "name": "Anant",
@@ -3365,7 +3570,14 @@
     "name": "Anirudh",
     "gender": "Boy",
     "meaning": "Unstoppable, grandson of Krishna",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अनिरुद्ध",
+    "pronunciation": "/uh-ni-rood/",
+    "similar": [
+      "Pradyumna",
+      "Krishna",
+      "Abhay"
+    ]
   },
   {
     "name": "Anish",
@@ -3377,7 +3589,14 @@
     "name": "Ankit",
     "gender": "Boy",
     "meaning": "Marked, conquered",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अंकित",
+    "pronunciation": "/unk-it/",
+    "similar": [
+      "Ankur",
+      "Arpit",
+      "Akshit"
+    ]
   },
   {
     "name": "Ankur",
@@ -3407,7 +3626,14 @@
     "name": "Anuj",
     "gender": "Boy",
     "meaning": "Younger brother",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अनुज",
+    "pronunciation": "/uh-nooj/",
+    "similar": [
+      "Lakshman",
+      "Bharat",
+      "Kush"
+    ]
   },
   {
     "name": "Anupam",
@@ -3461,7 +3687,14 @@
     "name": "Arnav",
     "gender": "Boy",
     "meaning": "Ocean",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अर्णव",
+    "pronunciation": "/ur-nuv/",
+    "similar": [
+      "Sagar",
+      "Varun",
+      "Neel"
+    ]
   },
   {
     "name": "Arpit",
@@ -3491,7 +3724,14 @@
     "name": "Aryan",
     "gender": "Boy",
     "meaning": "Noble",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "आर्यन",
+    "pronunciation": "/aar-yun/",
+    "similar": [
+      "Arjun",
+      "Aditya",
+      "Arnav"
+    ]
   },
   {
     "name": "Ashok",
@@ -3527,7 +3767,14 @@
     "name": "Ayush",
     "gender": "Boy",
     "meaning": "Long life",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "आयुष",
+    "pronunciation": "/aa-yoosh/",
+    "similar": [
+      "Chiranjeev",
+      "Amar",
+      "Jeevan"
+    ]
   },
   {
     "name": "Azhagan",
@@ -3605,7 +3852,14 @@
     "name": "Ayan",
     "gender": "Boy",
     "meaning": "Path, motion of the sun",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अयन",
+    "pronunciation": "/uh-yun/",
+    "similar": [
+      "Ayaan",
+      "Arnav",
+      "Ishaan"
+    ]
   },
   {
     "name": "Ankan",
@@ -3689,7 +3943,14 @@
     "name": "Amaan",
     "gender": "Boy",
     "meaning": "Protection, peace",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "امان",
+    "pronunciation": "/uh-maan/",
+    "similar": [
+      "Aman",
+      "Rehan",
+      "Faiz"
+    ]
   },
   {
     "name": "Anas",
@@ -3701,7 +3962,14 @@
     "name": "Arhaan",
     "gender": "Boy",
     "meaning": "Ruler, king",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "ارحان",
+    "pronunciation": "/ur-haan/",
+    "similar": [
+      "Ayaan",
+      "Rehaan",
+      "Zayan"
+    ]
   },
   {
     "name": "Arif",
@@ -3761,7 +4029,14 @@
     "name": "Arjan",
     "gender": "Boy",
     "meaning": "Bright, fifth Sikh Guru",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਅਰਜਨ",
+    "pronunciation": "/ur-jun/",
+    "similar": [
+      "Arjun",
+      "Fateh",
+      "Ekam"
+    ]
   },
   {
     "name": "Avtar",
@@ -4007,7 +4282,14 @@
     "name": "Aarohi",
     "gender": "Girl",
     "meaning": "Ascending musical scale",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "आरोही",
+    "pronunciation": "/aa-ro-hee/",
+    "similar": [
+      "Sangeeta",
+      "Ragini",
+      "Swara"
+    ]
   },
   {
     "name": "Aashna",
@@ -4031,7 +4313,14 @@
     "name": "Aditi",
     "gender": "Girl",
     "meaning": "Boundless, mother of the gods",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अदिति",
+    "pronunciation": "/uh-di-tee/",
+    "similar": [
+      "Prithvi",
+      "Avni",
+      "Bhumi"
+    ]
   },
   {
     "name": "Adya",
@@ -4103,13 +4392,27 @@
     "name": "Ananya",
     "gender": "Girl",
     "meaning": "Unique, without equal",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अनन्या",
+    "pronunciation": "/uh-nun-yaa/",
+    "similar": [
+      "Advika",
+      "Aadhya",
+      "Anika"
+    ]
   },
   {
     "name": "Anjali",
     "gender": "Girl",
     "meaning": "Offering with folded hands",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अंजलि",
+    "pronunciation": "/un-juh-lee/",
+    "similar": [
+      "Arpita",
+      "Pooja",
+      "Archana"
+    ]
   },
   {
     "name": "Anju",
@@ -4157,7 +4460,14 @@
     "name": "Anvi",
     "gender": "Girl",
     "meaning": "Goddess of the forest",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अन्वी",
+    "pronunciation": "/un-vee/",
+    "similar": [
+      "Avni",
+      "Vanya",
+      "Vanshika"
+    ]
   },
   {
     "name": "Aparna",
@@ -4217,7 +4527,14 @@
     "name": "Ayesha",
     "gender": "Girl",
     "meaning": "Alive, prosperous",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "عائشہ",
+    "pronunciation": "/aa-ee-shaa/",
+    "similar": [
+      "Aisha",
+      "Fatima",
+      "Mariam"
+    ]
   },
   {
     "name": "Aahna",
@@ -4367,7 +4684,14 @@
     "name": "Anika",
     "gender": "Girl",
     "meaning": "Goddess Durga, grace",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अनिका",
+    "pronunciation": "/uh-ni-kaa/",
+    "similar": [
+      "Ananya",
+      "Durga",
+      "Parvati"
+    ]
   },
   {
     "name": "Anisha",
@@ -4649,7 +4973,14 @@
     "name": "Alina",
     "gender": "Girl",
     "meaning": "Noble, bright",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "علینہ",
+    "pronunciation": "/uh-lee-naa/",
+    "similar": [
+      "Inaya",
+      "Zara",
+      "Zoya"
+    ]
   },
   {
     "name": "Alvina",
@@ -4739,7 +5070,14 @@
     "name": "Ahana",
     "gender": "Girl",
     "meaning": "Inner light",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "अहाना",
+    "pronunciation": "/uh-haa-naa/",
+    "similar": [
+      "Usha",
+      "Aruna",
+      "Prabha"
+    ]
   },
   {
     "name": "Alakh",
@@ -4770,6 +5108,84 @@
     "gender": "Girl",
     "meaning": "Rock-born, firm",
     "origin": "Sanskrit"
+  },
+  {
+    "name": "Aditya",
+    "gender": "Boy",
+    "meaning": "The sun, son of Aditi",
+    "origin": "Sanskrit",
+    "script": "आदित्य",
+    "pronunciation": "/aa-dit-yuh/",
+    "similar": [
+      "Surya",
+      "Ravi",
+      "Bhaskar"
+    ]
+  },
+  {
+    "name": "Advik",
+    "gender": "Boy",
+    "meaning": "Unique, one of a kind",
+    "origin": "Sanskrit",
+    "script": "अद्विक",
+    "pronunciation": "/ud-vik/",
+    "similar": [
+      "Advait",
+      "Ekansh",
+      "Anay"
+    ]
+  },
+  {
+    "name": "Ansh",
+    "gender": "Boy",
+    "meaning": "A part, a portion of the divine",
+    "origin": "Sanskrit",
+    "script": "अंश",
+    "pronunciation": "/unsh/",
+    "similar": [
+      "Vansh",
+      "Shivansh",
+      "Reyansh"
+    ]
+  },
+  {
+    "name": "Ashish",
+    "gender": "Boy",
+    "meaning": "Blessing",
+    "origin": "Sanskrit",
+    "script": "आशीष",
+    "pronunciation": "/aa-sheesh/",
+    "similar": [
+      "Prasad",
+      "Varad",
+      "Shubham"
+    ]
+  },
+  {
+    "name": "Anaya",
+    "gender": "Girl",
+    "meaning": "Caring, one with no superior",
+    "origin": "Sanskrit",
+    "script": "अनाया",
+    "pronunciation": "/uh-naa-yaa/",
+    "similar": [
+      "Ananya",
+      "Anika",
+      "Inaya"
+    ]
+  },
+  {
+    "name": "Amaira",
+    "gender": "Girl",
+    "meaning": "Lovely, eternal",
+    "origin": "Sanskrit",
+    "script": "अमायरा",
+    "pronunciation": "/uh-my-raa/",
+    "similar": [
+      "Myra",
+      "Samaira",
+      "Kiara"
+    ]
   },
   {
     "name": "Badal",
@@ -5117,7 +5533,14 @@
     "name": "Bhavya",
     "gender": "Unisex",
     "meaning": "Grand, magnificent",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "भव्या",
+    "pronunciation": "/bhuv-yaa/",
+    "similar": [
+      "Divya",
+      "Garima",
+      "Mahima"
+    ]
   },
   {
     "name": "Bhrigu",
@@ -7229,7 +7652,14 @@
     "name": "Darsh",
     "gender": "Boy",
     "meaning": "Sight, Lord Krishna",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "दर्श",
+    "pronunciation": "/dursh/",
+    "similar": [
+      "Darshan",
+      "Krishna",
+      "Mihir"
+    ]
   },
   {
     "name": "Darshan",
@@ -7271,7 +7701,14 @@
     "name": "Dev",
     "gender": "Boy",
     "meaning": "God",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "देव",
+    "pronunciation": "/dayv/",
+    "similar": [
+      "Devansh",
+      "Ishaan",
+      "Om"
+    ]
   },
   {
     "name": "Devansh",
@@ -7355,7 +7792,14 @@
     "name": "Dhruv",
     "gender": "Boy",
     "meaning": "Pole star",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "ध्रुव",
+    "pronunciation": "/dhroov/",
+    "similar": [
+      "Akash",
+      "Vyom",
+      "Arnav"
+    ]
   },
   {
     "name": "Digvijay",
@@ -7997,7 +8441,14 @@
     "name": "Divya",
     "gender": "Girl",
     "meaning": "Divine",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "दिव्या",
+    "pronunciation": "/div-yaa/",
+    "similar": [
+      "Diya",
+      "Jyoti",
+      "Prabha"
+    ]
   },
   {
     "name": "Divyanshi",
@@ -8141,7 +8592,14 @@
     "name": "Diya",
     "gender": "Girl",
     "meaning": "Lamp",
-    "origin": "Hindi"
+    "origin": "Hindi",
+    "script": "दिया",
+    "pronunciation": "/dee-yaa/",
+    "similar": [
+      "Jyoti",
+      "Deepika",
+      "Roshni"
+    ]
   },
   {
     "name": "Drishti",
@@ -9287,7 +9745,13 @@
     "name": "Eva",
     "gender": "Girl",
     "meaning": "Life",
-    "origin": "Hebrew / Christian"
+    "origin": "Hebrew / Christian",
+    "pronunciation": "/ee-vaa/",
+    "similar": [
+      "Anna",
+      "Elsa",
+      "Ira"
+    ]
   },
   {
     "name": "Evelyn",
@@ -9353,7 +9817,14 @@
     "name": "Faiz",
     "gender": "Boy",
     "meaning": "Grace, generosity",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "فیض",
+    "pronunciation": "/faiz/",
+    "similar": [
+      "Faizan",
+      "Amaan",
+      "Imran"
+    ]
   },
   {
     "name": "Faizan",
@@ -9485,7 +9956,14 @@
     "name": "Fatima",
     "gender": "Girl",
     "meaning": "Daughter of the Prophet",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "فاطمہ",
+    "pronunciation": "/faa-ti-maa/",
+    "similar": [
+      "Ayesha",
+      "Mariam",
+      "Zainab"
+    ]
   },
   {
     "name": "Farah",
@@ -9893,7 +10371,14 @@
     "name": "Gurnoor",
     "gender": "Unisex",
     "meaning": "Light of the Guru",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਗੁਰਨੂਰ",
+    "pronunciation": "/gur-noor/",
+    "similar": [
+      "Gurleen",
+      "Harjot",
+      "Prabhjot"
+    ]
   },
   {
     "name": "Gursharan",
@@ -10301,7 +10786,14 @@
     "name": "Gauri",
     "gender": "Girl",
     "meaning": "Fair, Goddess Parvati",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "गौरी",
+    "pronunciation": "/gou-ree/",
+    "similar": [
+      "Parvati",
+      "Uma",
+      "Durga"
+    ]
   },
   {
     "name": "Gayatri",
@@ -10583,7 +11075,14 @@
     "name": "Gurleen",
     "gender": "Girl",
     "meaning": "Absorbed in the Guru",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਗੁਰਲੀਨ",
+    "pronunciation": "/gur-leen/",
+    "similar": [
+      "Harleen",
+      "Simran",
+      "Gurnoor"
+    ]
   },
   {
     "name": "Gurkiran",
@@ -10910,6 +11409,18 @@
     "origin": "Punjabi / Sikh"
   },
   {
+    "name": "Ganpati",
+    "gender": "Boy",
+    "meaning": "Lord Ganesha, leader of the ganas",
+    "origin": "Sanskrit"
+  },
+  {
+    "name": "Girdhar",
+    "gender": "Boy",
+    "meaning": "Lord Krishna, who lifted the Govardhan hill",
+    "origin": "Sanskrit"
+  },
+  {
     "name": "Hans",
     "gender": "Boy",
     "meaning": "Swan",
@@ -10931,7 +11442,14 @@
     "name": "Hari",
     "gender": "Boy",
     "meaning": "Lord Vishnu",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "हरि",
+    "pronunciation": "/huh-ree/",
+    "similar": [
+      "Krishna",
+      "Madhav",
+      "Narayan"
+    ]
   },
   {
     "name": "Haridas",
@@ -11123,7 +11641,14 @@
     "name": "Harjot",
     "gender": "Unisex",
     "meaning": "Light of God",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਹਰਜੋਤ",
+    "pronunciation": "/hur-jot/",
+    "similar": [
+      "Prabhjot",
+      "Manjot",
+      "Gurnoor"
+    ]
   },
   {
     "name": "Harkirat",
@@ -11153,7 +11678,14 @@
     "name": "Harpreet",
     "gender": "Unisex",
     "meaning": "Love of God",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਹਰਪ੍ਰੀਤ",
+    "pronunciation": "/hur-preet/",
+    "similar": [
+      "Gurpreet",
+      "Jaspreet",
+      "Manpreet"
+    ]
   },
   {
     "name": "Harsimran",
@@ -11219,7 +11751,14 @@
     "name": "Hamza",
     "gender": "Boy",
     "meaning": "Lion, uncle of the Prophet",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "حمزہ",
+    "pronunciation": "/hum-zaa/",
+    "similar": [
+      "Ali",
+      "Ibrahim",
+      "Zaid"
+    ]
   },
   {
     "name": "Haris",
@@ -11675,7 +12214,14 @@
     "name": "Hiya",
     "gender": "Girl",
     "meaning": "Heart",
-    "origin": "Bengali"
+    "origin": "Bengali",
+    "script": "হিয়া",
+    "pronunciation": "/hee-yaa/",
+    "similar": [
+      "Jiya",
+      "Riya",
+      "Hridya"
+    ]
   },
   {
     "name": "Hridya",
@@ -11921,7 +12467,14 @@
     "name": "Hiba",
     "gender": "Girl",
     "meaning": "Gift",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "ہبہ",
+    "pronunciation": "/hi-baa/",
+    "similar": [
+      "Sana",
+      "Inaya",
+      "Atiya"
+    ]
   },
   {
     "name": "Habiba",
@@ -12557,7 +13110,14 @@
     "name": "Ishaan",
     "gender": "Boy",
     "meaning": "The sun, Lord Shiva",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "ईशान",
+    "pronunciation": "/ee-shaan/",
+    "similar": [
+      "Eeshan",
+      "Shiv",
+      "Rudra"
+    ]
   },
   {
     "name": "Ishan",
@@ -12659,7 +13219,14 @@
     "name": "Ivaan",
     "gender": "Boy",
     "meaning": "Gift of God",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "इवान",
+    "pronunciation": "/ee-vaan/",
+    "similar": [
+      "Kiaan",
+      "Ishaan",
+      "Vivaan"
+    ]
   },
   {
     "name": "Iravan",
@@ -12797,13 +13364,27 @@
     "name": "Imran",
     "gender": "Boy",
     "meaning": "Prosperity, family of Imran",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "عمران",
+    "pronunciation": "/im-raan/",
+    "similar": [
+      "Irfan",
+      "Faiz",
+      "Rehan"
+    ]
   },
   {
     "name": "Irfan",
     "gender": "Boy",
     "meaning": "Knowledge, gratitude",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "عرفان",
+    "pronunciation": "/ir-faan/",
+    "similar": [
+      "Imran",
+      "Arif",
+      "Alim"
+    ]
   },
   {
     "name": "Ismail",
@@ -12815,7 +13396,14 @@
     "name": "Ibrahim",
     "gender": "Boy",
     "meaning": "Prophet Abraham",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "ابراہیم",
+    "pronunciation": "/ib-raa-heem/",
+    "similar": [
+      "Ismail",
+      "Yusuf",
+      "Hamza"
+    ]
   },
   {
     "name": "Idris",
@@ -12911,7 +13499,14 @@
     "name": "Isha",
     "gender": "Girl",
     "meaning": "Goddess, desire",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "ईशा",
+    "pronunciation": "/ee-shaa/",
+    "similar": [
+      "Ishani",
+      "Ishita",
+      "Eshana"
+    ]
   },
   {
     "name": "Indira",
@@ -13439,7 +14034,14 @@
     "name": "Jai",
     "gender": "Boy",
     "meaning": "Victory",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "जय",
+    "pronunciation": "/jay/",
+    "similar": [
+      "Jay",
+      "Vijay",
+      "Jayesh"
+    ]
   },
   {
     "name": "Jaidev",
@@ -13505,7 +14107,14 @@
     "name": "Jay",
     "gender": "Boy",
     "meaning": "Victory",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "जय",
+    "pronunciation": "/jay/",
+    "similar": [
+      "Vijay",
+      "Jayesh",
+      "Yash"
+    ]
   },
   {
     "name": "Jayant",
@@ -13841,7 +14450,14 @@
     "name": "Jasmeet",
     "gender": "Unisex",
     "meaning": "Friend of praise",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਜਸਮੀਤ",
+    "pronunciation": "/jus-meet/",
+    "similar": [
+      "Jaspreet",
+      "Manpreet",
+      "Harpreet"
+    ]
   },
   {
     "name": "Jagroop",
@@ -14171,7 +14787,14 @@
     "name": "Jiya",
     "gender": "Girl",
     "meaning": "Heart",
-    "origin": "Hindi"
+    "origin": "Hindi",
+    "script": "जिया",
+    "pronunciation": "/jee-yaa/",
+    "similar": [
+      "Riya",
+      "Siya",
+      "Hiya"
+    ]
   },
   {
     "name": "Jui",
@@ -14279,7 +14902,14 @@
     "name": "Japji",
     "gender": "Girl",
     "meaning": "A Sikh prayer",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਜਪਜੀ",
+    "pronunciation": "/jup-jee/",
+    "similar": [
+      "Sukhmani",
+      "Simran",
+      "Kirat"
+    ]
   },
   {
     "name": "Jasjeet",
@@ -14921,7 +15551,14 @@
     "name": "Kiaan",
     "gender": "Boy",
     "meaning": "Grace of God",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "कियान",
+    "pronunciation": "/kee-aan/",
+    "similar": [
+      "Ishaan",
+      "Vihaan",
+      "Ivaan"
+    ]
   },
   {
     "name": "Kirti",
@@ -14957,7 +15594,14 @@
     "name": "Krishna",
     "gender": "Boy",
     "meaning": "Dark, an avatar of Vishnu",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "कृष्ण",
+    "pronunciation": "/krish-nuh/",
+    "similar": [
+      "Madhav",
+      "Keshav",
+      "Gopal"
+    ]
   },
   {
     "name": "Krishiv",
@@ -15653,13 +16297,27 @@
     "name": "Khushi",
     "gender": "Girl",
     "meaning": "Happiness",
-    "origin": "Hindi"
+    "origin": "Hindi",
+    "script": "ख़ुशी",
+    "pronunciation": "/khoo-shee/",
+    "similar": [
+      "Anandi",
+      "Harshitha",
+      "Mudita"
+    ]
   },
   {
     "name": "Kiara",
     "gender": "Girl",
     "meaning": "Bright, clear",
-    "origin": "Modern"
+    "origin": "Modern",
+    "script": "कियारा",
+    "pronunciation": "/ki-aa-raa/",
+    "similar": [
+      "Myra",
+      "Zara",
+      "Tara"
+    ]
   },
   {
     "name": "Kirtika",
@@ -15683,7 +16341,14 @@
     "name": "Kriti",
     "gender": "Girl",
     "meaning": "Creation",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "कृति",
+    "pronunciation": "/kri-tee/",
+    "similar": [
+      "Rachna",
+      "Kavya",
+      "Kalpana"
+    ]
   },
   {
     "name": "Krittika",
@@ -15749,7 +16414,14 @@
     "name": "Kashvi",
     "gender": "Girl",
     "meaning": "Shining",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "काश्वी",
+    "pronunciation": "/kaash-vee/",
+    "similar": [
+      "Jyoti",
+      "Prabha",
+      "Diya"
+    ]
   },
   {
     "name": "Kaumudi",
@@ -16043,7 +16715,14 @@
     "name": "Kirat",
     "gender": "Girl",
     "meaning": "Honest labour",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਕਿਰਤ",
+    "pronunciation": "/ki-rut/",
+    "similar": [
+      "Simran",
+      "Sukhmani",
+      "Japji"
+    ]
   },
   {
     "name": "Kulwant",
@@ -16538,6 +17217,12 @@
     "origin": "Sanskrit"
   },
   {
+    "name": "Kanhaiya",
+    "gender": "Boy",
+    "meaning": "Lord Krishna",
+    "origin": "Hindi"
+  },
+  {
     "name": "Lakshay",
     "gender": "Boy",
     "meaning": "Aim, target",
@@ -16673,13 +17358,27 @@
     "name": "Laksh",
     "gender": "Boy",
     "meaning": "Aim",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "लक्ष",
+    "pronunciation": "/luksh/",
+    "similar": [
+      "Lakshya",
+      "Dhruv",
+      "Parth"
+    ]
   },
   {
     "name": "Lakshya",
     "gender": "Boy",
     "meaning": "Goal",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "लक्ष्य",
+    "pronunciation": "/luksh-yuh/",
+    "similar": [
+      "Laksh",
+      "Dhruv",
+      "Parth"
+    ]
   },
   {
     "name": "Lalan",
@@ -16877,7 +17576,14 @@
     "name": "Lakshmi",
     "gender": "Girl",
     "meaning": "Goddess of wealth",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "लक्ष्मी",
+    "pronunciation": "/luksh-mee/",
+    "similar": [
+      "Shreya",
+      "Padma",
+      "Kamala"
+    ]
   },
   {
     "name": "Lalita",
@@ -17705,7 +18411,14 @@
     "name": "Moksh",
     "gender": "Boy",
     "meaning": "Liberation",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "मोक्ष",
+    "pronunciation": "/moksh/",
+    "similar": [
+      "Mokshit",
+      "Moksha",
+      "Soham"
+    ]
   },
   {
     "name": "Mridang",
@@ -17861,7 +18574,14 @@
     "name": "Manpreet",
     "gender": "Unisex",
     "meaning": "Mind full of love",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਮਨਪ੍ਰੀਤ",
+    "pronunciation": "/mun-preet/",
+    "similar": [
+      "Harpreet",
+      "Gurpreet",
+      "Navneet"
+    ]
   },
   {
     "name": "Mandeep",
@@ -18083,7 +18803,14 @@
     "name": "Mahi",
     "gender": "Girl",
     "meaning": "Earth",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "माही",
+    "pronunciation": "/maa-hee/",
+    "similar": [
+      "Prithvi",
+      "Avni",
+      "Bhumi"
+    ]
   },
   {
     "name": "Mahima",
@@ -18221,7 +18948,14 @@
     "name": "Mira",
     "gender": "Girl",
     "meaning": "Devotee of Krishna",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "मीरा",
+    "pronunciation": "/mee-raa/",
+    "similar": [
+      "Meera",
+      "Myra",
+      "Radha"
+    ]
   },
   {
     "name": "Mitali",
@@ -18341,7 +19075,14 @@
     "name": "Meera",
     "gender": "Girl",
     "meaning": "Devotee of Krishna",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "मीरा",
+    "pronunciation": "/mee-raa/",
+    "similar": [
+      "Mira",
+      "Radha",
+      "Bhakti"
+    ]
   },
   {
     "name": "Meghna",
@@ -18407,7 +19148,14 @@
     "name": "Myra",
     "gender": "Girl",
     "meaning": "Sweet, beloved",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "मायरा",
+    "pronunciation": "/my-raa/",
+    "similar": [
+      "Mira",
+      "Meera",
+      "Kiara"
+    ]
   },
   {
     "name": "Madhavilatha",
@@ -18629,7 +19377,14 @@
     "name": "Mariam",
     "gender": "Girl",
     "meaning": "Mother of Jesus",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "مریم",
+    "pronunciation": "/mur-yum/",
+    "similar": [
+      "Fatima",
+      "Ayesha",
+      "Aayat"
+    ]
   },
   {
     "name": "Mehrin",
@@ -19127,7 +19882,14 @@
     "name": "Neel",
     "gender": "Boy",
     "meaning": "Blue",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "नील",
+    "pronunciation": "/neel/",
+    "similar": [
+      "Varun",
+      "Akash",
+      "Arnav"
+    ]
   },
   {
     "name": "Neelesh",
@@ -19151,7 +19913,14 @@
     "name": "Nikhil",
     "gender": "Boy",
     "meaning": "Complete, whole",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "निखिल",
+    "pronunciation": "/ni-khil/",
+    "similar": [
+      "Akhil",
+      "Ansh",
+      "Anant"
+    ]
   },
   {
     "name": "Nikunj",
@@ -19187,7 +19956,14 @@
     "name": "Nishant",
     "gender": "Boy",
     "meaning": "Dawn",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "निशांत",
+    "pronunciation": "/ni-shaant/",
+    "similar": [
+      "Uday",
+      "Arun",
+      "Prabhat"
+    ]
   },
   {
     "name": "Nishchal",
@@ -19727,7 +20503,14 @@
     "name": "Navya",
     "gender": "Girl",
     "meaning": "Young, new",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "नव्या",
+    "pronunciation": "/nuv-yaa/",
+    "similar": [
+      "Naavya",
+      "Aavya",
+      "Nitya"
+    ]
   },
   {
     "name": "Nayana",
@@ -19763,7 +20546,14 @@
     "name": "Neha",
     "gender": "Girl",
     "meaning": "Love, rain",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "नेहा",
+    "pronunciation": "/nay-haa/",
+    "similar": [
+      "Sneha",
+      "Preeti",
+      "Priya"
+    ]
   },
   {
     "name": "Nidhi",
@@ -19811,7 +20601,14 @@
     "name": "Nitya",
     "gender": "Girl",
     "meaning": "Eternal",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "नित्या",
+    "pronunciation": "/nit-yaa/",
+    "similar": [
+      "Navya",
+      "Avni",
+      "Amrita"
+    ]
   },
   {
     "name": "Nivedita",
@@ -20177,7 +20974,14 @@
     "name": "Noor",
     "gender": "Girl",
     "meaning": "Light",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "نور",
+    "pronunciation": "/noor/",
+    "similar": [
+      "Zoya",
+      "Inaya",
+      "Ruhi"
+    ]
   },
   {
     "name": "Noorjahan",
@@ -20786,10 +21590,23 @@
     "origin": "Tamil"
   },
   {
+    "name": "Nataraj",
+    "gender": "Boy",
+    "meaning": "Lord Shiva, king of dance",
+    "origin": "Sanskrit"
+  },
+  {
     "name": "Om",
     "gender": "Boy",
     "meaning": "The sacred syllable",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "ओम",
+    "pronunciation": "/om/",
+    "similar": [
+      "Pranav",
+      "Omkar",
+      "Shiv"
+    ]
   },
   {
     "name": "Omkar",
@@ -21047,7 +21864,14 @@
     "name": "Parth",
     "gender": "Boy",
     "meaning": "Arjuna",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "पार्थ",
+    "pronunciation": "/paarth/",
+    "similar": [
+      "Arjun",
+      "Krishna",
+      "Dhananjay"
+    ]
   },
   {
     "name": "Parthiv",
@@ -21155,7 +21979,14 @@
     "name": "Pranav",
     "gender": "Boy",
     "meaning": "The sacred syllable Om",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "प्रणव",
+    "pronunciation": "/pruh-nuv/",
+    "similar": [
+      "Om",
+      "Omkar",
+      "Vedant"
+    ]
   },
   {
     "name": "Pranay",
@@ -21395,7 +22226,14 @@
     "name": "Pratham",
     "gender": "Boy",
     "meaning": "First",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "प्रथम",
+    "pronunciation": "/pruh-thum/",
+    "similar": [
+      "Aadi",
+      "Pranav",
+      "Ekansh"
+    ]
   },
   {
     "name": "Pratik",
@@ -21617,7 +22455,14 @@
     "name": "Prabhjot",
     "gender": "Unisex",
     "meaning": "Light of God",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਪ੍ਰਭਜੋਤ",
+    "pronunciation": "/prubh-jot/",
+    "similar": [
+      "Harjot",
+      "Manjot",
+      "Gurnoor"
+    ]
   },
   {
     "name": "Prabhdeep",
@@ -21737,7 +22582,14 @@
     "name": "Pooja",
     "gender": "Girl",
     "meaning": "Worship",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "पूजा",
+    "pronunciation": "/poo-jaa/",
+    "similar": [
+      "Archana",
+      "Aradhana",
+      "Anjali"
+    ]
   },
   {
     "name": "Poonam",
@@ -21821,13 +22673,27 @@
     "name": "Prisha",
     "gender": "Girl",
     "meaning": "Beloved, God's gift",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "प्रिशा",
+    "pronunciation": "/pri-shaa/",
+    "similar": [
+      "Priya",
+      "Ishita",
+      "Aadhya"
+    ]
   },
   {
     "name": "Priya",
     "gender": "Girl",
     "meaning": "Beloved",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "प्रिया",
+    "pronunciation": "/pri-yaa/",
+    "similar": [
+      "Prisha",
+      "Preeti",
+      "Sneha"
+    ]
   },
   {
     "name": "Priyanka",
@@ -21899,7 +22765,14 @@
     "name": "Pihu",
     "gender": "Girl",
     "meaning": "Sweet sound of a bird",
-    "origin": "Hindi"
+    "origin": "Hindi",
+    "script": "पीहू",
+    "pronunciation": "/pee-hoo/",
+    "similar": [
+      "Pari",
+      "Kokila",
+      "Mayuri"
+    ]
   },
   {
     "name": "Poorvi",
@@ -22157,7 +23030,14 @@
     "name": "Pari",
     "gender": "Girl",
     "meaning": "Fairy",
-    "origin": "Persian"
+    "origin": "Persian",
+    "script": "परी",
+    "pronunciation": "/puh-ree/",
+    "similar": [
+      "Urvashi",
+      "Ira",
+      "Pihu"
+    ]
   },
   {
     "name": "Parisa",
@@ -22859,7 +23739,14 @@
     "name": "Raghav",
     "gender": "Boy",
     "meaning": "Descendant of Raghu, Lord Rama",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "राघव",
+    "pronunciation": "/raa-ghuv/",
+    "similar": [
+      "Ram",
+      "Bharat",
+      "Madhav"
+    ]
   },
   {
     "name": "Raghu",
@@ -22889,13 +23776,27 @@
     "name": "Rahul",
     "gender": "Boy",
     "meaning": "Efficient, son of the Buddha",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "राहुल",
+    "pronunciation": "/raa-hool/",
+    "similar": [
+      "Rohan",
+      "Anuj",
+      "Amit"
+    ]
   },
   {
     "name": "Raj",
     "gender": "Boy",
     "meaning": "King, rule",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "राज",
+    "pronunciation": "/raaj/",
+    "similar": [
+      "Yuvraj",
+      "Rajesh",
+      "Vikram"
+    ]
   },
   {
     "name": "Rajan",
@@ -22943,7 +23844,14 @@
     "name": "Ram",
     "gender": "Boy",
     "meaning": "Pleasing, Lord Rama",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "राम",
+    "pronunciation": "/raam/",
+    "similar": [
+      "Raghav",
+      "Bharat",
+      "Lakshman"
+    ]
   },
   {
     "name": "Raman",
@@ -22997,13 +23905,27 @@
     "name": "Reyansh",
     "gender": "Boy",
     "meaning": "Ray of light, part of Vishnu",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "रेयांश",
+    "pronunciation": "/ray-aansh/",
+    "similar": [
+      "Aarush",
+      "Vivaan",
+      "Shivansh"
+    ]
   },
   {
     "name": "Rishi",
     "gender": "Boy",
     "meaning": "Sage",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "ऋषि",
+    "pronunciation": "/ri-shee/",
+    "similar": [
+      "Agastya",
+      "Vedant",
+      "Atharv"
+    ]
   },
   {
     "name": "Rishikesh",
@@ -23021,13 +23943,27 @@
     "name": "Ritvik",
     "gender": "Boy",
     "meaning": "Priest",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "ऋत्विक",
+    "pronunciation": "/rit-vik/",
+    "similar": [
+      "Rishi",
+      "Vedant",
+      "Atharv"
+    ]
   },
   {
     "name": "Rohan",
     "gender": "Boy",
     "meaning": "Ascending",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "रोहन",
+    "pronunciation": "/ro-hun/",
+    "similar": [
+      "Rohit",
+      "Uday",
+      "Arun"
+    ]
   },
   {
     "name": "Rohit",
@@ -23045,7 +23981,14 @@
     "name": "Rudra",
     "gender": "Boy",
     "meaning": "Lord Shiva",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "रुद्र",
+    "pronunciation": "/rood-ruh/",
+    "similar": [
+      "Shiv",
+      "Shivansh",
+      "Mahesh"
+    ]
   },
   {
     "name": "Rudransh",
@@ -23531,7 +24474,14 @@
     "name": "Rehaan",
     "gender": "Boy",
     "meaning": "Sweet basil",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "ریحان",
+    "pronunciation": "/ray-haan/",
+    "similar": [
+      "Rehan",
+      "Ayaan",
+      "Arhaan"
+    ]
   },
   {
     "name": "Rizwan",
@@ -23603,7 +24553,14 @@
     "name": "Radha",
     "gender": "Girl",
     "meaning": "Beloved of Krishna",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "राधा",
+    "pronunciation": "/raa-dhaa/",
+    "similar": [
+      "Meera",
+      "Rukmini",
+      "Gopi"
+    ]
   },
   {
     "name": "Radhika",
@@ -23753,7 +24710,14 @@
     "name": "Riya",
     "gender": "Girl",
     "meaning": "Singer, graceful",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "रिया",
+    "pronunciation": "/ree-yaa/",
+    "similar": [
+      "Siya",
+      "Jiya",
+      "Diya"
+    ]
   },
   {
     "name": "Rishika",
@@ -23933,7 +24897,14 @@
     "name": "Ruhi",
     "gender": "Girl",
     "meaning": "Soul",
-    "origin": "Persian"
+    "origin": "Persian",
+    "script": "روحی",
+    "pronunciation": "/roo-hee/",
+    "similar": [
+      "Noor",
+      "Zoya",
+      "Hiba"
+    ]
   },
   {
     "name": "Ruchita",
@@ -24689,13 +25660,27 @@
     "name": "Sahil",
     "gender": "Boy",
     "meaning": "Guide, shore",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "साहिल",
+    "pronunciation": "/saa-hil/",
+    "similar": [
+      "Sagar",
+      "Arnav",
+      "Samar"
+    ]
   },
   {
     "name": "Sai",
     "gender": "Unisex",
     "meaning": "Divine, a saint",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "साई",
+    "pronunciation": "/saa-ee/",
+    "similar": [
+      "Om",
+      "Shiv",
+      "Hari"
+    ]
   },
   {
     "name": "Saket",
@@ -24719,13 +25704,27 @@
     "name": "Samarth",
     "gender": "Boy",
     "meaning": "Powerful, capable",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "समर्थ",
+    "pronunciation": "/suh-murth/",
+    "similar": [
+      "Shaurya",
+      "Abhay",
+      "Utkarsh"
+    ]
   },
   {
     "name": "Sameer",
     "gender": "Boy",
     "meaning": "Breeze",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "समीर",
+    "pronunciation": "/suh-meer/",
+    "similar": [
+      "Pavan",
+      "Anil",
+      "Vayu"
+    ]
   },
   {
     "name": "Samir",
@@ -24761,7 +25760,14 @@
     "name": "Sanjay",
     "gender": "Boy",
     "meaning": "Victorious",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "संजय",
+    "pronunciation": "/sun-jay/",
+    "similar": [
+      "Vijay",
+      "Jay",
+      "Jayesh"
+    ]
   },
   {
     "name": "Sanjeev",
@@ -24869,7 +25875,14 @@
     "name": "Shaurya",
     "gender": "Boy",
     "meaning": "Bravery",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "शौर्य",
+    "pronunciation": "/shour-yuh/",
+    "similar": [
+      "Veer",
+      "Vikram",
+      "Abhay"
+    ]
   },
   {
     "name": "Shekhar",
@@ -24881,7 +25894,14 @@
     "name": "Shiv",
     "gender": "Boy",
     "meaning": "Auspicious, Lord Shiva",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "शिव",
+    "pronunciation": "/shiv/",
+    "similar": [
+      "Shivansh",
+      "Rudra",
+      "Mahesh"
+    ]
   },
   {
     "name": "Shivam",
@@ -24929,7 +25949,14 @@
     "name": "Siddharth",
     "gender": "Boy",
     "meaning": "One who has achieved his goal",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "सिद्धार्थ",
+    "pronunciation": "/sid-dhaarth/",
+    "similar": [
+      "Gautam",
+      "Samarth",
+      "Mahavir"
+    ]
   },
   {
     "name": "Siddhant",
@@ -24953,7 +25980,14 @@
     "name": "Soham",
     "gender": "Boy",
     "meaning": "I am that",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "सोहम",
+    "pronunciation": "/so-hum/",
+    "similar": [
+      "Om",
+      "Advait",
+      "Chinmay"
+    ]
   },
   {
     "name": "Sparsh",
@@ -25697,7 +26731,14 @@
     "name": "Sakshi",
     "gender": "Girl",
     "meaning": "Witness",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "साक्षी",
+    "pronunciation": "/saak-shee/",
+    "similar": [
+      "Drishti",
+      "Disha",
+      "Divya"
+    ]
   },
   {
     "name": "Saloni",
@@ -25721,7 +26762,14 @@
     "name": "Samaira",
     "gender": "Girl",
     "meaning": "Enchanting",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "समायरा",
+    "pronunciation": "/suh-my-raa/",
+    "similar": [
+      "Myra",
+      "Kiara",
+      "Shanaya"
+    ]
   },
   {
     "name": "Sandhya",
@@ -25799,7 +26847,14 @@
     "name": "Shanaya",
     "gender": "Girl",
     "meaning": "Eminent",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "शनाया",
+    "pronunciation": "/shuh-naa-yaa/",
+    "similar": [
+      "Samaira",
+      "Ahana",
+      "Kiara"
+    ]
   },
   {
     "name": "Shanti",
@@ -25865,7 +26920,14 @@
     "name": "Shreya",
     "gender": "Girl",
     "meaning": "Auspicious, excellent",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "श्रेया",
+    "pronunciation": "/shray-yaa/",
+    "similar": [
+      "Shriya",
+      "Lakshmi",
+      "Siddhi"
+    ]
   },
   {
     "name": "Shrishti",
@@ -25901,13 +26963,27 @@
     "name": "Siya",
     "gender": "Girl",
     "meaning": "Goddess Sita",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "सिया",
+    "pronunciation": "/see-yaa/",
+    "similar": [
+      "Sita",
+      "Janaki",
+      "Riya"
+    ]
   },
   {
     "name": "Sita",
     "gender": "Girl",
     "meaning": "Wife of Lord Rama",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "सीता",
+    "pronunciation": "/see-taa/",
+    "similar": [
+      "Janaki",
+      "Vaidehi",
+      "Maithili"
+    ]
   },
   {
     "name": "Smita",
@@ -25925,7 +27001,14 @@
     "name": "Sneha",
     "gender": "Girl",
     "meaning": "Love, affection",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "स्नेहा",
+    "pronunciation": "/snay-haa/",
+    "similar": [
+      "Neha",
+      "Preeti",
+      "Priya"
+    ]
   },
   {
     "name": "Sonal",
@@ -26279,7 +27362,14 @@
     "name": "Sana",
     "gender": "Girl",
     "meaning": "Radiance, praise",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "ثنا",
+    "pronunciation": "/suh-naa/",
+    "similar": [
+      "Hiba",
+      "Zoya",
+      "Aayat"
+    ]
   },
   {
     "name": "Shabnam",
@@ -26339,7 +27429,14 @@
     "name": "Sukhmani",
     "gender": "Girl",
     "meaning": "Pearl of peace, a Sikh prayer",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਸੁਖਮਨੀ",
+    "pronunciation": "/sukh-muh-nee/",
+    "similar": [
+      "Simran",
+      "Japji",
+      "Kirat"
+    ]
   },
   {
     "name": "Sukhpreet",
@@ -26492,6 +27589,68 @@
     "origin": "Bengali"
   },
   {
+    "name": "Shivay",
+    "gender": "Boy",
+    "meaning": "Lord Shiva",
+    "origin": "Sanskrit",
+    "script": "शिवाय",
+    "pronunciation": "/shi-vaay/",
+    "similar": [
+      "Shiv",
+      "Shivansh",
+      "Rudra"
+    ]
+  },
+  {
+    "name": "Shriya",
+    "gender": "Girl",
+    "meaning": "Prosperity, Goddess Lakshmi",
+    "origin": "Sanskrit",
+    "script": "श्रिया",
+    "pronunciation": "/shri-yaa/",
+    "similar": [
+      "Shreya",
+      "Lakshmi",
+      "Siddhi"
+    ]
+  },
+  {
+    "name": "Sahadev",
+    "gender": "Boy",
+    "meaning": "With the gods, the youngest Pandava twin",
+    "origin": "Sanskrit"
+  },
+  {
+    "name": "Shakti",
+    "gender": "Girl",
+    "meaning": "Power, divine energy",
+    "origin": "Sanskrit"
+  },
+  {
+    "name": "Shatrughna",
+    "gender": "Boy",
+    "meaning": "Destroyer of enemies, brother of Ram",
+    "origin": "Sanskrit"
+  },
+  {
+    "name": "Sumitra",
+    "gender": "Girl",
+    "meaning": "Good friend, mother of Lakshman",
+    "origin": "Sanskrit"
+  },
+  {
+    "name": "Shambhu",
+    "gender": "Boy",
+    "meaning": "Lord Shiva, source of happiness",
+    "origin": "Sanskrit"
+  },
+  {
+    "name": "Sharada",
+    "gender": "Girl",
+    "meaning": "Goddess Saraswati",
+    "origin": "Sanskrit"
+  },
+  {
     "name": "Tanish",
     "gender": "Boy",
     "meaning": "Ambition, jewel",
@@ -26543,7 +27702,14 @@
     "name": "Tejas",
     "gender": "Boy",
     "meaning": "Brilliance",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "तेजस",
+    "pronunciation": "/tay-jus/",
+    "similar": [
+      "Tej",
+      "Ojas",
+      "Aditya"
+    ]
   },
   {
     "name": "Tejasvi",
@@ -27041,7 +28207,14 @@
     "name": "Tanvi",
     "gender": "Girl",
     "meaning": "Slender, delicate",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "तन्वी",
+    "pronunciation": "/tun-vee/",
+    "similar": [
+      "Komal",
+      "Kavya",
+      "Lavanya"
+    ]
   },
   {
     "name": "Tanya",
@@ -27077,7 +28250,14 @@
     "name": "Tara",
     "gender": "Girl",
     "meaning": "Star",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "तारा",
+    "pronunciation": "/taa-raa/",
+    "similar": [
+      "Nakshatra",
+      "Chandni",
+      "Dhruv"
+    ]
   },
   {
     "name": "Tarini",
@@ -27107,7 +28287,14 @@
     "name": "Trisha",
     "gender": "Girl",
     "meaning": "Thirst, desire",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "तृषा",
+    "pronunciation": "/tri-shaa/",
+    "similar": [
+      "Trishala",
+      "Asha",
+      "Abhilasha"
+    ]
   },
   {
     "name": "Triveni",
@@ -27605,7 +28792,14 @@
     "name": "Tanay",
     "gender": "Boy",
     "meaning": "Son",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "तनय",
+    "pronunciation": "/tuh-nay/",
+    "similar": [
+      "Anay",
+      "Tanmay",
+      "Pratham"
+    ]
   },
   {
     "name": "Tapendra",
@@ -27785,7 +28979,14 @@
     "name": "Uday",
     "gender": "Boy",
     "meaning": "Rising, dawn",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "उदय",
+    "pronunciation": "/oo-day/",
+    "similar": [
+      "Arun",
+      "Aarush",
+      "Vihaan"
+    ]
   },
   {
     "name": "Udayan",
@@ -27839,7 +29040,14 @@
     "name": "Utkarsh",
     "gender": "Boy",
     "meaning": "Prosperity, excellence",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "उत्कर्ष",
+    "pronunciation": "/ut-kursh/",
+    "similar": [
+      "Samarth",
+      "Yash",
+      "Pratham"
+    ]
   },
   {
     "name": "Uttam",
@@ -28439,7 +29647,14 @@
     "name": "Varun",
     "gender": "Boy",
     "meaning": "God of water",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "वरुण",
+    "pronunciation": "/vuh-roon/",
+    "similar": [
+      "Arnav",
+      "Sagar",
+      "Neel"
+    ]
   },
   {
     "name": "Vasant",
@@ -28469,7 +29684,14 @@
     "name": "Vedant",
     "gender": "Boy",
     "meaning": "End of the Vedas, a philosophy",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "वेदांत",
+    "pronunciation": "/vay-daant/",
+    "similar": [
+      "Atharv",
+      "Chinmay",
+      "Pranav"
+    ]
   },
   {
     "name": "Vedansh",
@@ -28535,7 +29757,14 @@
     "name": "Vihaan",
     "gender": "Boy",
     "meaning": "Dawn",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "विहान",
+    "pronunciation": "/vi-haan/",
+    "similar": [
+      "Aarush",
+      "Uday",
+      "Arun"
+    ]
   },
   {
     "name": "Vijay",
@@ -28553,7 +29782,14 @@
     "name": "Vikram",
     "gender": "Boy",
     "meaning": "Valour",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "विक्रम",
+    "pronunciation": "/vik-rum/",
+    "similar": [
+      "Shaurya",
+      "Veer",
+      "Vijay"
+    ]
   },
   {
     "name": "Vikrant",
@@ -28595,7 +29831,14 @@
     "name": "Viraj",
     "gender": "Boy",
     "meaning": "Splendour, king",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "विराज",
+    "pronunciation": "/vi-raaj/",
+    "similar": [
+      "Yuvraj",
+      "Raj",
+      "Vikram"
+    ]
   },
   {
     "name": "Virat",
@@ -28625,7 +29868,14 @@
     "name": "Vivaan",
     "gender": "Boy",
     "meaning": "Full of life",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "विवान",
+    "pronunciation": "/vi-vaan/",
+    "similar": [
+      "Vihaan",
+      "Aarush",
+      "Reyansh"
+    ]
   },
   {
     "name": "Vivek",
@@ -28787,7 +30037,14 @@
     "name": "Vihan",
     "gender": "Boy",
     "meaning": "Morning",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "विहान",
+    "pronunciation": "/vi-haan/",
+    "similar": [
+      "Vihaan",
+      "Uday",
+      "Arun"
+    ]
   },
   {
     "name": "Vijayendra",
@@ -28925,7 +30182,14 @@
     "name": "Vansh",
     "gender": "Boy",
     "meaning": "Lineage",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "वंश",
+    "pronunciation": "/vunsh/",
+    "similar": [
+      "Ansh",
+      "Reyansh",
+      "Shivansh"
+    ]
   },
   {
     "name": "Varish",
@@ -29135,7 +30399,14 @@
     "name": "Vaishnavi",
     "gender": "Girl",
     "meaning": "Goddess Durga, devotee of Vishnu",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "वैष्णवी",
+    "pronunciation": "/vaish-nuh-vee/",
+    "similar": [
+      "Lakshmi",
+      "Durga",
+      "Parvati"
+    ]
   },
   {
     "name": "Vandana",
@@ -29189,7 +30460,14 @@
     "name": "Vedika",
     "gender": "Girl",
     "meaning": "Altar",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "वेदिका",
+    "pronunciation": "/vay-di-kaa/",
+    "similar": [
+      "Veda",
+      "Vani",
+      "Saraswati"
+    ]
   },
   {
     "name": "Vedanshi",
@@ -30164,6 +31442,19 @@
     "origin": "Sanskrit"
   },
   {
+    "name": "Ved",
+    "gender": "Boy",
+    "meaning": "Sacred knowledge, the Vedas",
+    "origin": "Sanskrit",
+    "script": "वेद",
+    "pronunciation": "/vayd/",
+    "similar": [
+      "Vedant",
+      "Atharv",
+      "Rishi"
+    ]
+  },
+  {
     "name": "Wasim",
     "gender": "Boy",
     "meaning": "Handsome",
@@ -30281,7 +31572,14 @@
     "name": "Yash",
     "gender": "Boy",
     "meaning": "Fame, glory",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "यश",
+    "pronunciation": "/yush/",
+    "similar": [
+      "Vijay",
+      "Jay",
+      "Utkarsh"
+    ]
   },
   {
     "name": "Yashas",
@@ -30371,7 +31669,14 @@
     "name": "Yuvan",
     "gender": "Boy",
     "meaning": "Youthful",
-    "origin": "Sanskrit"
+    "origin": "Sanskrit",
+    "script": "युवन",
+    "pronunciation": "/yoo-vun/",
+    "similar": [
+      "Yuvraj",
+      "Tarun",
+      "Kumar"
+    ]
   },
   {
     "name": "Yuvaan",
@@ -30917,19 +32222,40 @@
     "name": "Zaid",
     "gender": "Boy",
     "meaning": "Growth, abundance",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "زید",
+    "pronunciation": "/zaid/",
+    "similar": [
+      "Zain",
+      "Zayan",
+      "Hamza"
+    ]
   },
   {
     "name": "Zain",
     "gender": "Boy",
     "meaning": "Beauty, grace",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "زین",
+    "pronunciation": "/zain/",
+    "similar": [
+      "Zayan",
+      "Zaid",
+      "Rehan"
+    ]
   },
   {
     "name": "Zayan",
     "gender": "Boy",
     "meaning": "Beautiful",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "زیان",
+    "pronunciation": "/zay-yaan/",
+    "similar": [
+      "Zain",
+      "Ayaan",
+      "Arhaan"
+    ]
   },
   {
     "name": "Zakir",
@@ -31049,7 +32375,14 @@
     "name": "Zara",
     "gender": "Girl",
     "meaning": "Princess, radiance",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "زارا",
+    "pronunciation": "/zaa-raa/",
+    "similar": [
+      "Zoya",
+      "Sara",
+      "Inaya"
+    ]
   },
   {
     "name": "Zainab",
@@ -32429,7 +33762,13 @@
     "name": "Rhea",
     "gender": "Girl",
     "meaning": "Flowing stream",
-    "origin": "Greek / Christian"
+    "origin": "Greek / Christian",
+    "pronunciation": "/ree-uh/",
+    "similar": [
+      "Riya",
+      "Siya",
+      "Mira"
+    ]
   },
   {
     "name": "Rita",
@@ -33473,7 +34812,14 @@
     "name": "Aisha",
     "gender": "Girl",
     "meaning": "Living, prosperous",
-    "origin": "Arabic / Urdu"
+    "origin": "Arabic / Urdu",
+    "script": "عائشہ",
+    "pronunciation": "/aa-ee-shaa/",
+    "similar": [
+      "Ayesha",
+      "Fatima",
+      "Zoya"
+    ]
   },
   {
     "name": "Alizeh",
@@ -34058,6 +35404,45 @@
     "origin": "Persian / Urdu"
   },
   {
+    "name": "Sara",
+    "gender": "Girl",
+    "meaning": "Princess, pure",
+    "origin": "Arabic / Urdu",
+    "script": "سارہ",
+    "pronunciation": "/saa-raa/",
+    "similar": [
+      "Zara",
+      "Mariam",
+      "Aisha"
+    ]
+  },
+  {
+    "name": "Aliya",
+    "gender": "Girl",
+    "meaning": "Exalted, noble",
+    "origin": "Arabic / Urdu",
+    "script": "عالیہ",
+    "pronunciation": "/aa-li-yaa/",
+    "similar": [
+      "Alina",
+      "Zoya",
+      "Inaya"
+    ]
+  },
+  {
+    "name": "Rayan",
+    "gender": "Boy",
+    "meaning": "Gate of heaven, well watered",
+    "origin": "Arabic / Urdu",
+    "script": "ریان",
+    "pronunciation": "/ray-yaan/",
+    "similar": [
+      "Ayaan",
+      "Zayan",
+      "Rehan"
+    ]
+  },
+  {
     "name": "Ajaypal",
     "gender": "Boy",
     "meaning": "Protector of the unconquerable",
@@ -34145,7 +35530,14 @@
     "name": "Ekam",
     "gender": "Boy",
     "meaning": "The One, oneness with God",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਏਕਮ",
+    "pronunciation": "/ay-kum/",
+    "similar": [
+      "Arjan",
+      "Fateh",
+      "Ekansh"
+    ]
   },
   {
     "name": "Ekamveer",
@@ -34421,7 +35813,14 @@
     "name": "Manjot",
     "gender": "Boy",
     "meaning": "Light in the mind",
-    "origin": "Punjabi / Sikh"
+    "origin": "Punjabi / Sikh",
+    "script": "ਮਨਜੋਤ",
+    "pronunciation": "/mun-jot/",
+    "similar": [
+      "Harjot",
+      "Prabhjot",
+      "Manpreet"
+    ]
   },
   {
     "name": "Mehar",

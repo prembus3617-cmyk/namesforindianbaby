@@ -10,7 +10,8 @@
     "seed": "npx --yes tsx --env-file=.env.local scripts/seed-names.ts",
     "seed:dry": "npx --yes tsx scripts/seed-names.ts --dry",
     "test:astro": "npx --yes tsx scripts/test-vedic.ts",
-    "build:names": "npx --yes tsx scripts/build-names.ts"
+    "build:names": "npx --yes tsx scripts/build-names.ts",
+    "build:icons": "npx --yes tsx scripts/make-icons.tsx"
   },
   "dependencies": {
     "@next/third-parties": "^16.3.6",

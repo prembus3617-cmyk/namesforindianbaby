@@ -29,6 +29,7 @@ const NameSchema = new Schema<NameRecord>(
         religions: { type: [String], default: undefined },
         regions: { type: [String], default: undefined },
         etymology: String,
+        script: String,
         numerology: { type: Number, min: 1, max: 9 },
 
         // Vedic naming astrology

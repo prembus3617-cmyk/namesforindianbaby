@@ -6,7 +6,7 @@ import {
     GENDER_SLUGS, browseDescription, browseHeading, browsePath, nameHref, nakshatraSlug, parseNamesPath, rashiSlug,
 } from '@/lib/exploreUrls';
 import { findNames, getLetterCounts, getNameBySlug } from '@/lib/names';
-import { OG_BASE } from '@/lib/site';
+import { OG_BASE, nameImage, pageImage } from '@/lib/site';
 import { NAKSHATRA_KEYS, RASHI_KEYS } from '@/lib/vedicAstrology';
 
 /**
@@ -58,8 +58,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
             title,
             description,
             alternates: { canonical: url },
-            openGraph: { ...OG_BASE, type: 'article', url, title: `${data.name} – ${data.meaning}`, description },
-            twitter: { title: `${data.name} – ${data.meaning}`, description },
+            openGraph: { ...OG_BASE, type: 'article', url, title: `${data.name} – ${data.meaning}`, description, images: nameImage(data.slug, data.name) },
+            twitter: { card: 'summary_large_image', title: `${data.name} – ${data.meaning}`, description, images: nameImage(data.slug, data.name) },
         };
     }
 
@@ -75,8 +75,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         alternates: { canonical: url },
         // A valid but empty combination (e.g. a letter with no unisex names) stays usable but out of the index
         robots: total === 0 ? { index: false, follow: true } : undefined,
-        openGraph: { ...OG_BASE, type: 'website', url, title, description },
-        twitter: { title, description },
+        openGraph: { ...OG_BASE, type: 'website', url, title, description, images: pageImage(heading, description) },
+        twitter: { card: 'summary_large_image', title, description, images: pageImage(heading, description) },
     };
 }
 

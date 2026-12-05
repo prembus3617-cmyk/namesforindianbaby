@@ -3,7 +3,7 @@ import { permanentRedirect } from 'next/navigation';
 import BrowseView from '@/components/BrowseView';
 import { browseDescription, browseHeading, browsePath, searchHref } from '@/lib/exploreUrls';
 import { findNames, parseNameFilters } from '@/lib/names';
-import { OG_BASE } from '@/lib/site';
+import { OG_BASE, pageImage } from '@/lib/site';
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -25,8 +25,8 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
         alternates: { canonical: url },
         // Only the plain /names page is indexed; searches and filter mixes would be endless near-duplicates
         robots: hasParams ? { index: false, follow: true } : undefined,
-        openGraph: { ...OG_BASE, type: 'website', url, title, description },
-        twitter: { title, description },
+        openGraph: { ...OG_BASE, type: 'website', url, title, description, images: pageImage(title, description) },
+        twitter: { card: 'summary_large_image', title, description, images: pageImage(title, description) },
     };
 }
 
