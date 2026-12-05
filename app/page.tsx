@@ -61,7 +61,7 @@ const FAQ = [
     },
     {
         q: 'How can I share my shortlist with family?',
-        a: 'Tap the heart on any name to save it to your shortlist. Open Shortlist at the top of the page and choose Share on WhatsApp to send the whole list with meanings. Your list stays in your own browser; we don’t store it.',
+        a: 'Tap the heart on any name to save it to your shortlist. Open Shortlist at the top of the page and choose Share on WhatsApp to send the whole list with meanings. To let the family vote, choose Create voting link: relatives tap 👍 or 👎 on each name, with no sign-up, and you see everyone’s votes on your shortlist page. Your list itself stays in your own browser until you start a vote.',
     },
 ];
 

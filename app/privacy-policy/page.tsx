@@ -40,6 +40,16 @@ export default function PrivacyPolicyPage() {
                 are not sent or saved.
             </p>
 
+            <h2>Family vote</h2>
+            <p>
+                If you start a family vote from your shortlist, we store the shortlisted names on our server so relatives can
+                vote on them. Each relative who votes gives a first name or nickname (such as &ldquo;Dadi&rdquo;), their
+                👍 and 👎 choices and an optional note; we store these too and show them to everyone who has the voting link.
+                Please don&apos;t enter anything you wouldn&apos;t want the family to see. Each vote is deleted automatically
+                a year after it was started. The site also remembers in your browser which vote you started and the name you
+                voted under.
+            </p>
+
             <h2>Domain check</h2>
             <p>
                 When you use the Domain &amp; Social Check, the name you type is sent from our server to the official .com

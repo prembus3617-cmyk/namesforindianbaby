@@ -26,7 +26,7 @@ export default async function AboutPage() {
             <ul>
                 <li>Search and filter names by gender, first letter, rashi, nakshatra, starting sound, ending, numerology, religion and region.</li>
                 <li>Hear how a name is pronounced and read where it comes from.</li>
-                <li>Save favourites to a shortlist and share it with family on WhatsApp.</li>
+                <li>Save favourites to a shortlist, share it with family on WhatsApp, and let the family vote on it.</li>
                 <li>
                     Use the <Link href="/tools">tools</Link> to find your baby&apos;s birth star, swipe names with your partner
                     or blend both parents&apos; names.
@@ -43,7 +43,7 @@ export default async function AboutPage() {
 
             <h2>Free to use</h2>
             <p>
-                {SITE_NAME} is free and needs no account. Your shortlist stays on your own device. Read our{' '}
+                {SITE_NAME} is free and needs no account. Your shortlist stays on your own device unless you start a family vote. Read our{' '}
                 <Link href="/privacy-policy">Privacy policy</Link> and <Link href="/disclaimer">Disclaimer</Link> for details.
             </p>
         </InfoPage>

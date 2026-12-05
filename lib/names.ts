@@ -6,6 +6,7 @@
 import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 import namesJson from '@/data/names.json';
+import scriptsJson from '@/data/scripts.json';
 import { countExtraFilters, type NameFilters } from '@/lib/exploreUrls';
 import { facetsFor, isRegion, isReligion, isRoot, isTheme, type NameFacetValues } from '@/lib/nameFacets';
 import { connectToDatabase, hasDatabase } from '@/lib/mongodb';
@@ -74,12 +75,25 @@ export function parseNameFilters(params: RawParams): NameFilters {
     return f;
 }
 
+// ------------------------------------------------------------------ written scripts
+
+/**
+ * Names in their own script (Devanagari for Sanskrit, Hindi and Marathi names) for records that don't store one,
+ * keyed by slug. Kept in data/scripts.json so the spellings show without re-seeding the database.
+ */
+const EXTRA_SCRIPTS = scriptsJson as Record<string, string>;
+function withScript<T extends { slug: string; script?: string }>(n: T): T {
+    if (n.script) return n;
+    const script = EXTRA_SCRIPTS[n.slug];
+    return script ? { ...n, script } : n;
+}
+
 // ------------------------------------------------------------------ JSON fallback
 
 let jsonCache: NameRecord[] | null = null;
 function jsonNames(): NameRecord[] {
     if (!jsonCache) {
-        jsonCache = (namesJson as unknown as NameInput[]).map(prepareNameRecord)
+        jsonCache = (namesJson as unknown as NameInput[]).map(prepareNameRecord).map(withScript)
             .sort((a, b) => (a.rank ?? 9999) - (b.rank ?? 9999) || a.name.localeCompare(b.name));
     }
     return jsonCache;
@@ -112,7 +126,7 @@ export function queryScore(n: Searchable, q: string): number {
 function clean<T extends Record<string, unknown>>(doc: T): NameRecord {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { _id, __v, createdAt, updatedAt, ...rest } = doc;
-    return rest as unknown as NameRecord;
+    return withScript(rest as unknown as NameRecord);
 }
 
 // ------------------------------------------------------------------ public API
@@ -192,7 +206,7 @@ async function getNameBySlugUncached(slug: string): Promise<NameRecord | null> {
 }
 
 /** One page of names matching the filters. Cached across requests for a day (the cache key includes the filters). */
-export const findNames = unstable_cache(findNamesUncached, ['findNames-v1'], {
+export const findNames = unstable_cache(findNamesUncached, ['findNames-v2'], {
     revalidate: CACHE_SECONDS,
     tags: [NAMES_CACHE_TAG],
 });
@@ -202,7 +216,7 @@ export const findNames = unstable_cache(findNamesUncached, ['findNames-v1'], {
  * single lookup within one render.
  */
 export const getNameBySlug = cache(
-    unstable_cache(getNameBySlugUncached, ['getNameBySlug-v1'], { revalidate: CACHE_SECONDS, tags: [NAMES_CACHE_TAG] }),
+    unstable_cache(getNameBySlugUncached, ['getNameBySlug-v2'], { revalidate: CACHE_SECONDS, tags: [NAMES_CACHE_TAG] }),
 );
 
 export interface NameSitemapEntry {
@@ -343,7 +357,8 @@ export interface NameIndexEntry extends NameFacetValues {
 type IndexSource = Pick<NameRecord, 'slug' | 'name' | 'gender' | 'meaning' | 'origin' | 'rank' | 'rashi' | 'nakshatra' | 'letter' | 'script'
     | 'vibe' | 'numerology' | 'regions' | 'religions' | 'newlyAdded'>;
 
-function toIndexEntry(n: IndexSource): NameIndexEntry {
+function toIndexEntry(raw: IndexSource): NameIndexEntry {
+    const n = withScript(raw);
     return {
         slug: n.slug, name: n.name, gender: n.gender, meaning: n.meaning, origin: n.origin,
         ...(n.rank != null && { rank: n.rank }),
@@ -365,7 +380,7 @@ async function getNameIndexUncached(): Promise<NameIndexEntry[]> {
 }
 
 /** Every name with its derived facets, most popular first. Cached for a day. */
-export const getNameIndex = unstable_cache(getNameIndexUncached, ['getNameIndex-v2'], {
+export const getNameIndex = unstable_cache(getNameIndexUncached, ['getNameIndex-v3'], {
     revalidate: CACHE_SECONDS,
     tags: [NAMES_CACHE_TAG],
 });

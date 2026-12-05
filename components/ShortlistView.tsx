@@ -6,6 +6,7 @@ import { nameHref } from '@/lib/exploreUrls';
 import { GENDER_DOT } from '@/lib/genderStyle';
 import { useShortlist } from '@/lib/shortlist';
 import { SITE_URL } from '@/lib/site';
+import FamilyVotePanel from './FamilyVotePanel';
 import { whatsAppHref } from './WhatsAppShare';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { currentShortlistDetails } from '@/app/shortlist/actions';
@@ -49,6 +50,7 @@ export default function ShortlistView() {
 
     return (
         <>
+            <FamilyVotePanel slugs={items.map((i) => i.slug)} />
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-ink-soft" aria-live="polite">{items.length} {items.length === 1 ? 'name' : 'names'} saved in this browser</p>
                 <a
