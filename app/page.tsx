@@ -195,6 +195,42 @@ export default async function Home() {
                 </ul>
             </section>
 
+            {/* The site's main promise: names matched to the baby's birth chart, each with the reason it fits */}
+            <section aria-labelledby="birth-match" className="mx-auto max-w-6xl px-4 pt-16">
+                <div className="starfield grid items-center gap-8 overflow-hidden rounded-[28px] p-6 text-white sm:p-10 md:grid-cols-[1.2fr_1fr]">
+                    <div>
+                        <p className="text-sm font-bold uppercase tracking-[0.14em] text-marigold-300">Birth chart name match</p>
+                        <h2 id="birth-match" className="mt-2 font-display text-3xl leading-tight sm:text-4xl">
+                            Names that fit your baby&apos;s stars, and the reason for each
+                        </h2>
+                        <p className="mt-3 max-w-xl text-night-100/85">
+                            Enter the date, time and place of birth. We work out the birth nakshatra, pada and lucky first syllable,
+                            then show names that suit them, with a line on why each one fits, including when its numerology number
+                            matches the birth number.
+                        </p>
+                        <ol className="mt-5 grid gap-2 text-sm text-night-100/85 sm:grid-cols-3">
+                            <li><span className="font-bold text-marigold-300">1.</span> Enter birth details</li>
+                            <li><span className="font-bold text-marigold-300">2.</span> Get the birth star</li>
+                            <li><span className="font-bold text-marigold-300">3.</span> See names and why they fit</li>
+                        </ol>
+                        <Link href="/tools/nakshatra" className="press mt-6 inline-block rounded-full bg-marigold-400 px-6 py-3 font-bold text-night-950 hover:bg-marigold-300">
+                            Find names for my baby&apos;s birth star
+                        </Link>
+                        <p className="mt-3 text-xs text-night-100/60">Worked out on your device. Birth details are not sent or saved.</p>
+                    </div>
+                    {/* A sample of what each suggested name shows */}
+                    <div aria-hidden className="rounded-[22px] bg-white p-5 text-ink shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)]">
+                        <p className="text-sm text-ink-faint">Example · born on the 14th, Ashwini pada 2</p>
+                        <p className="mt-1.5 font-display text-[1.9rem] leading-tight">Chetan</p>
+                        <p className="text-ink-soft">Consciousness</p>
+                        <p className="mt-3 flex gap-2 rounded-xl bg-marigold-50 px-3 py-2 text-sm leading-snug text-marigold-900">
+                            <span className="text-marigold-600">✦</span>
+                            <span>Starts with “Che”, the syllable of Ashwini pada 2, your baby’s own. Name number 5 matches the birth number.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
             {/* Popular names */}
             {popular.items.length > 0 && (
                 <section aria-labelledby="popular" className="mx-auto max-w-6xl px-4 pt-16">

@@ -8,6 +8,8 @@ import BirthCityField, { type BirthPlace } from '@/components/tools/BirthCityFie
 import { BIRTH_PLACES, birthStar, localToUtc, type BirthStar, type BirthStarResult } from '@/lib/birthStar';
 import { browsePath } from '@/lib/exploreUrls';
 import { scrollBehaviour } from '@/lib/motion';
+import type { NameRecord } from '@/lib/nameRecord';
+import { nameNumber } from '@/lib/numerology';
 import { getRashiInfo, syllablesForNakshatra } from '@/lib/vedicAstrology';
 
 const field = 'w-full rounded-xl border border-mist bg-white px-3 py-2.5 text-ink focus:border-marigold-400 focus:outline-none focus:ring-2 focus:ring-marigold-300';
@@ -34,6 +36,42 @@ function daySegments(date: string, zone: string): Segment[] {
 
 const INDIA: BirthPlace = { label: 'India', zone: 'Asia/Kolkata' };
 
+/** The birth number (moolank): the day of the month reduced to one digit, e.g. the 23rd → 5. */
+function birthNumber(date: string): number | null {
+    let day = Number(date.slice(8, 10));
+    if (!day) return null;
+    while (day > 9) day = String(day).split('').reduce((a, d) => a + Number(d), 0);
+    return day;
+}
+
+const plainSyllable = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+/**
+ * One line on why a name suits the baby's chart: how its first sound matches the birth star, and whether the
+ * name's numerology number is the same as the birth number. Shown on each suggested name.
+ */
+function whyItFits(n: NameRecord, star: BirthStar, moolank: number | null): string {
+    const syllables = syllablesForNakshatra(star.nakshatra);
+    let why: string;
+    if (n.nakshatra === star.nakshatra && n.pada === star.pada) {
+        why = `Starts with “${star.syllable}”, the syllable of ${star.nakshatra} pada ${star.pada}, your baby’s own`;
+    } else if (n.nakshatra === star.nakshatra && n.pada) {
+        why = `Starts with “${syllables[n.pada - 1]}”, from pada ${n.pada} of the same birth star, ${star.nakshatra}`;
+    } else if (n.nakshatra === star.nakshatra) {
+        why = `Its first sound belongs to ${star.nakshatra}, your baby’s birth star`;
+    } else {
+        // A chart entry can hold two spellings ("Ju / Khi"): try each
+        const like = syllables.flatMap((s) => s.split('/').map((x) => x.trim()))
+            .find((s) => n.name.toLowerCase().startsWith(plainSyllable(s).toLowerCase()));
+        why = like
+            ? `Sounds like “${like}”, a ${star.nakshatra} syllable`
+            : `A similar sound to ${star.nakshatra}’s syllables`;
+    }
+    const num = nameNumber(n.name, n.numerology);
+    if (moolank && num === moolank) why += `. Name number ${num} matches the birth number`;
+    return why + '.';
+}
+
 /** What an empty city box means: the visitor's own time zone when it's one we list (most visitors are in India). */
 function guessPlace(): BirthPlace {
     try {
@@ -57,6 +95,7 @@ export default function BirthStarFinder() {
     const [star, setStar] = useState<BirthStarResult | null>(null);
     const [segments, setSegments] = useState<Segment[] | null>(null);
     const [names, setNames] = useState<BoyAndGirlNames | null>(null);
+    const [birthDate, setBirthDate] = useState('');
     const [pending, startTransition] = useTransition();
     const resultRef = useRef<HTMLDivElement>(null);
 
@@ -75,6 +114,7 @@ export default function BirthStarFinder() {
         const time = String(form.get('time') ?? '');
         setError('');
         setNames(null);
+        setBirthDate(date);
         if (place && !place.zone) {
             setStar(null);
             setSegments(null);
@@ -197,9 +237,10 @@ export default function BirthStarFinder() {
                             <>
                                 <p className="mt-1 text-ink-soft">
                                     Names that start with “{star.syllable}” come first, then other {star.nakshatra} names, which many families also accept.
+                                    Each name says why it fits{birthNumber(birthDate) ? `, and whether its numerology number matches the birth number, ${birthNumber(birthDate)}` : ''}.
                                 </p>
-                                <GenderNames title="Boy names" gender="Boy" names={names.boy} star={star} />
-                                <GenderNames title="Girl names" gender="Girl" names={names.girl} star={star} />
+                                <GenderNames title="Boy names" gender="Boy" names={names.boy} star={star} moolank={birthNumber(birthDate)} />
+                                <GenderNames title="Girl names" gender="Girl" names={names.girl} star={star} moolank={birthNumber(birthDate)} />
                                 <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-medium">
                                     <Link href={browsePath({ nakshatra: star.nakshatra })!} className="text-marigold-700 underline-offset-4 hover:underline">
                                         All {star.nakshatra} names →
@@ -218,7 +259,8 @@ export default function BirthStarFinder() {
 }
 
 /** One gender's names for the birth star, with how many start with the pada's syllable and a link to the rest. */
-function GenderNames({ title, gender, names, star }: { title: string; gender: 'Boy' | 'Girl'; names: StarNames; star: BirthStar }) {
+function GenderNames({ title, gender, names, star, moolank }: { title: string; gender: 'Boy' | 'Girl'; names: StarNames; star: BirthStar; moolank: number | null }) {
+    const notes = Object.fromEntries(names.items.map((n) => [n.slug, whyItFits(n, star, moolank)]));
     return (
         <div className="mt-8">
             <h3 className="flex flex-wrap items-baseline gap-x-3 font-display text-2xl text-ink">
@@ -237,7 +279,7 @@ function GenderNames({ title, gender, names, star }: { title: string; gender: 'B
                 </p>
             )}
             {names.items.length > 0
-                ? <div className="mt-4"><NameGrid names={names.items} /></div>
+                ? <div className="mt-4"><NameGrid names={names.items} notes={notes} /></div>
                 : <p className="mt-2 text-ink-soft">No {gender.toLowerCase()} names for {star.nakshatra} yet.</p>}
             {names.total > names.items.length && (
                 <Link href={browsePath({ gender, nakshatra: star.nakshatra })!} className="mt-4 inline-block font-medium text-marigold-700 underline-offset-4 hover:underline">

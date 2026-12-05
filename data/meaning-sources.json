@@ -1,0 +1,332 @@
+{
+  "aadhya": {
+    "root": "आद्या (ādyā), \"first, original\"; an epithet of the Goddess",
+    "source": "Monier-Williams Sanskrit-English Dictionary (ādya); Devi epithet",
+    "verified": false
+  },
+  "shivansh": {
+    "root": "शिव (Śiva) + अंश (aṃśa, \"a part, share\")",
+    "source": "Monier-Williams Sanskrit-English Dictionary (aṃśa)",
+    "verified": false
+  },
+  "arjun": {
+    "root": "अर्जुन (arjuna), \"white, bright, shining\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (arjuna); Mahabharata",
+    "verified": false
+  },
+  "advait": {
+    "root": "अ (a-, \"not\") + द्वैत (dvaita, \"duality\")",
+    "source": "Monier-Williams Sanskrit-English Dictionary (advaita); Advaita Vedanta",
+    "verified": false
+  },
+  "atharv": {
+    "root": "अथर्वन् (atharvan), a Vedic fire-priest; the Atharvaveda",
+    "source": "Monier-Williams Sanskrit-English Dictionary (atharvan)",
+    "verified": false
+  },
+  "veer": {
+    "root": "वीर (vīra), \"hero, brave man\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (vīra)",
+    "verified": false
+  },
+  "yuvraj": {
+    "root": "युवन् (yuvan, \"young\") + राज (rāja, \"king\")",
+    "source": "Monier-Williams Sanskrit-English Dictionary (yuvarāja)",
+    "verified": false
+  },
+  "arya": {
+    "root": "आर्या (āryā), feminine of आर्य (ārya), \"noble\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (ārya)",
+    "verified": false
+  },
+  "madhav": {
+    "root": "माधव (mādhava), \"of Madhu\"; a name of Krishna-Vishnu",
+    "source": "Vishnu Sahasranama; Monier-Williams Sanskrit-English Dictionary (mādhava)",
+    "verified": false
+  },
+  "ira": {
+    "root": "इरा (irā), \"earth; refreshment\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (irā)",
+    "verified": false
+  },
+  "avni": {
+    "root": "अवनि (avani), \"earth\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (avani)",
+    "verified": false
+  },
+  "daksh": {
+    "root": "दक्ष (dakṣa), \"able, skilful\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (dakṣa)",
+    "verified": false
+  },
+  "jhanvi": {
+    "root": "जाह्नवी (jāhnavī), \"daughter of the sage Jahnu\", the Ganga",
+    "source": "Monier-Williams Sanskrit-English Dictionary (jāhnavī); Mahabharata/Puranas",
+    "verified": false
+  },
+  "kartik": {
+    "root": "कार्त्तिक (kārttika), \"of the Krittikas\"; Kartikeya",
+    "source": "Monier-Williams Sanskrit-English Dictionary (kārttika)",
+    "verified": false
+  },
+  "kavya": {
+    "root": "काव्य (kāvya), \"poetry; poetic\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (kāvya)",
+    "verified": false
+  },
+  "karan": {
+    "root": "कर्ण (karṇa), \"ear\"; Karna of the Mahabharata",
+    "source": "Monier-Williams Sanskrit-English Dictionary (karṇa); Mahabharata",
+    "verified": false
+  },
+  "samar": {
+    "root": "समर (samara), \"battle\"; Arabic samar, \"evening talk\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (samara); Arabic dictionary",
+    "verified": false
+  },
+  "eeshan": {
+    "root": "ईशान (īśāna), \"ruler, lord\"; a name of Shiva",
+    "source": "Monier-Williams Sanskrit-English Dictionary (īśāna)",
+    "verified": false
+  },
+  "veda": {
+    "root": "वेद (veda), \"knowledge\", from विद् (vid, \"to know\")",
+    "source": "Monier-Williams Sanskrit-English Dictionary (veda)",
+    "verified": false
+  },
+  "ojas": {
+    "root": "ओजस् (ojas), \"vigour, vitality\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (ojas)",
+    "verified": false
+  },
+  "ishita": {
+    "root": "ईशिता (īśitā), \"supremacy\", one of the eight siddhis",
+    "source": "Monier-Williams Sanskrit-English Dictionary (īśitā)",
+    "verified": false
+  },
+  "rishabh": {
+    "root": "ऋषभ (ṛṣabha), \"bull; the best, excellent\"; the first Tirthankara",
+    "source": "Monier-Williams Sanskrit-English Dictionary (ṛṣabha); Jain Kalpa Sutra",
+    "verified": false
+  },
+  "agastya": {
+    "root": "अगस्त्य (agastya), the Vedic sage",
+    "source": "Rigveda; Monier-Williams Sanskrit-English Dictionary (agastya)",
+    "verified": false
+  },
+  "lavanya": {
+    "root": "लावण्य (lāvaṇya), \"loveliness, beauty\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (lāvaṇya)",
+    "verified": false
+  },
+  "harsh": {
+    "root": "हर्ष (harṣa), \"joy, delight\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (harṣa)",
+    "verified": false
+  },
+  "mohan": {
+    "root": "मोहन (mohana), \"enchanting\"; a name of Krishna",
+    "source": "Monier-Williams Sanskrit-English Dictionary (mohana)",
+    "verified": false
+  },
+  "manav": {
+    "root": "मानव (mānava), \"descended from Manu, human\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (mānava)",
+    "verified": false
+  },
+  "ishani": {
+    "root": "ईशानी (īśānī), consort of Ishana (Shiva): Durga, Parvati",
+    "source": "Monier-Williams Sanskrit-English Dictionary (īśānī)",
+    "verified": false
+  },
+  "siddhi": {
+    "root": "सिद्धि (siddhi), \"accomplishment, attainment\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (siddhi)",
+    "verified": false
+  },
+  "nisha": {
+    "root": "निशा (niśā), \"night\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (niśā)",
+    "verified": false
+  },
+  "tanmay": {
+    "root": "तद् (tad, \"that\") + मय (maya, \"made of\"): \"absorbed in that\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (tanmaya)",
+    "verified": false
+  },
+  "akash": {
+    "root": "आकाश (ākāśa), \"sky, open space\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (ākāśa)",
+    "verified": false
+  },
+  "malavika": {
+    "root": "मालविका (mālavikā), heroine of Kalidasa's Mālavikāgnimitram",
+    "source": "Kalidasa, Mālavikāgnimitram",
+    "verified": false
+  },
+  "disha": {
+    "root": "दिशा (diśā), \"direction\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (diś, diśā)",
+    "verified": false
+  },
+  "kunal": {
+    "root": "कुणाल (kuṇāla), a bird; Ashoka's son Kunala",
+    "source": "Monier-Williams Sanskrit-English Dictionary (kuṇāla)",
+    "verified": false
+  },
+  "hardik": {
+    "root": "हार्दिक (hārdika), \"of the heart, hearty\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (hārdika)",
+    "verified": false
+  },
+  "taksh": {
+    "root": "तक्ष (takṣa), son of Bharata, founder of Takshashila",
+    "source": "Valmiki Ramayana (Uttara Kanda); Monier-Williams Sanskrit-English Dictionary (takṣa)",
+    "verified": false
+  },
+  "gaurav": {
+    "root": "गौरव (gaurava), \"weight, dignity, honour\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (gaurava)",
+    "verified": false
+  },
+  "dhriti": {
+    "root": "धृति (dhṛti), \"firmness, resolve\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (dhṛti)",
+    "verified": false
+  },
+  "jatin": {
+    "root": "यतिन् (yatin), \"ascetic, one who has restrained himself\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (yatin)",
+    "verified": false
+  },
+  "kush": {
+    "root": "कुश (kuśa), sacred grass; son of Rama and Sita",
+    "source": "Valmiki Ramayana; Monier-Williams Sanskrit-English Dictionary (kuśa)",
+    "verified": false
+  },
+  "lasya": {
+    "root": "लास्य (lāsya), \"graceful dance\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (lāsya); Natya Shastra",
+    "verified": false
+  },
+  "akshara": {
+    "root": "अक्षर (akṣara), \"imperishable; a syllable, letter\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (akṣara)",
+    "verified": false
+  },
+  "mohit": {
+    "root": "मोहित (mohita), \"enchanted\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (mohita)",
+    "verified": false
+  },
+  "chinmay": {
+    "root": "चित् (cit, \"consciousness\") + मय (maya, \"made of\")",
+    "source": "Monier-Williams Sanskrit-English Dictionary (cinmaya)",
+    "verified": false
+  },
+  "mihir": {
+    "root": "मिहिर (mihira), \"the sun\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (mihira)",
+    "verified": false
+  },
+  "nandini": {
+    "root": "नन्दिनी (nandinī), \"delighting\"; the wish-granting cow of Vasishtha",
+    "source": "Monier-Williams Sanskrit-English Dictionary (nandinī); Ramayana",
+    "verified": false
+  },
+  "tushar": {
+    "root": "तुषार (tuṣāra), \"frost, snow\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (tuṣāra)",
+    "verified": false
+  },
+  "chaitanya": {
+    "root": "चैतन्य (caitanya), \"consciousness\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (caitanya)",
+    "verified": false
+  },
+  "manan": {
+    "root": "मनन (manana), \"reflection\", from मन् (man, \"to think\")",
+    "source": "Monier-Williams Sanskrit-English Dictionary (manana)",
+    "verified": false
+  },
+  "tej": {
+    "root": "तेजस् (tejas), \"brilliance, splendour\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (tejas)",
+    "verified": false
+  },
+  "ekansh": {
+    "root": "एक (eka, \"one\") + अंश (aṃśa, \"part\")",
+    "source": "Monier-Williams Sanskrit-English Dictionary (eka, aṃśa)",
+    "verified": false
+  },
+  "harshitha": {
+    "root": "हर्षिता (harṣitā), \"delighted\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (harṣita)",
+    "verified": false
+  },
+  "charan": {
+    "root": "चरण (caraṇa), \"foot\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (caraṇa)",
+    "verified": false
+  },
+  "nirav": {
+    "root": "नीरव (nīrava), \"soundless, quiet\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (nīrava)",
+    "verified": false
+  },
+  "chhavi": {
+    "root": "छवि (chavi), \"radiance, beauty\"",
+    "source": "Monier-Williams Sanskrit-English Dictionary (chavi)",
+    "verified": false
+  },
+  "simran": {
+    "root": "ਸਿਮਰਨ, from Sanskrit स्मरण (smaraṇa), \"remembrance\"",
+    "source": "Guru Granth Sahib usage; Mahan Kosh",
+    "verified": false
+  },
+  "fateh": {
+    "root": "ਫ਼ਤਿਹ, from Arabic/Persian fatḥ, \"victory\"",
+    "source": "Mahan Kosh; Arabic dictionary",
+    "verified": false
+  },
+  "kabir": {
+    "root": "Arabic كبير (kabīr), \"great\"; Al-Kabir is among the 99 names of Allah",
+    "source": "Arabic dictionary; list of the 99 names",
+    "verified": false
+  },
+  "aman": {
+    "root": "Arabic أمان (amān), \"safety, peace\"",
+    "source": "Arabic dictionary",
+    "verified": false
+  },
+  "inaya": {
+    "root": "Arabic عناية (ʿināya), \"care, concern\"",
+    "source": "Arabic dictionary",
+    "verified": false
+  },
+  "nila": {
+    "root": "நிலா (nilā), \"moon, moonlight\"",
+    "source": "Tamil Lexicon (University of Madras)",
+    "verified": false
+  },
+  "kathir": {
+    "root": "கதிர் (katir), \"ray of light\"",
+    "source": "Tamil Lexicon (University of Madras)",
+    "verified": false
+  },
+  "yazhini": {
+    "root": "யாழ் (yāḻ), the ancient Tamil harp",
+    "source": "Tamil Lexicon (University of Madras)",
+    "verified": false
+  },
+  "ilakkiya": {
+    "root": "இலக்கியம் (ilakkiyam), \"literature\"",
+    "source": "Tamil Lexicon (University of Madras)",
+    "verified": false
+  },
+  "senthil": {
+    "root": "செந்தில் (Centil), Tiruchendur; a name of Murugan",
+    "source": "Tamil Lexicon (University of Madras)",
+    "verified": false
+  }
+}

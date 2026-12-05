@@ -11,6 +11,7 @@ import { getNakshatraInfo, getRashiInfo, syllablesForRashi } from '@/lib/vedicAs
 import Accordion from './Accordion';
 import FamilyMonogram from './FamilyMonogram';
 import ListenButton from './ListenButton';
+import MeaningSourceNote from './MeaningSourceNote';
 import ShortlistButton from './ShortlistButton';
 import { SwapNote } from './VedicBadges';
 import DomainCheck from './tools/DomainCheck';
@@ -96,6 +97,7 @@ export default function NameDetailModal({ name, onClose }: Props) {
                 </div>
 
                 <div className="px-5 pt-5 sm:px-7">
+                    <div className="mb-4 empty:hidden"><MeaningSourceNote slug={name.slug} compact /></div>
                     {hasFacts && (
                         <>
                             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-mist bg-mist">

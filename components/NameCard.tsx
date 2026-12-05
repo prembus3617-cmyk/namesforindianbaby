@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { Heart } from 'lucide-react';
+import { BadgeCheck, Heart } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { nameHref } from '@/lib/exploreUrls';
 import type { NameRecord } from '@/lib/nameRecord';
 import { GENDER_DOT } from '@/lib/genderStyle';
+import { meaningSourceFor } from '@/lib/meaningSources';
 import { numerologyFor } from '@/lib/numerology';
 import { useShortlist } from '@/lib/shortlist';
 import VedicBadges from './VedicBadges';
@@ -13,13 +14,15 @@ import VedicBadges from './VedicBadges';
 interface Props {
     name: NameRecord;
     onOpen: (name: NameRecord) => void;
+    /** Why this name was suggested, e.g. how it fits a baby's birth star. */
+    note?: string;
 }
 
 /**
  * Compact card for the Explore grid. It is a real link to the name's own page, so search engines can follow it and
  * people can open it in a new tab. A plain left click opens the quick-view popup instead.
  */
-export default function NameCard({ name, onOpen }: Props) {
+export default function NameCard({ name, onOpen, note }: Props) {
     function handleClick(e: MouseEvent<HTMLAnchorElement>) {
         // Let Ctrl/Cmd/Shift/Alt-click and middle-click behave like a normal link (new tab, new window, etc.)
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -42,9 +45,23 @@ export default function NameCard({ name, onOpen }: Props) {
                 {name.gender}, {name.origin.split('/')[0].trim()}
                 {name.newlyAdded && <span className="ml-auto rounded-full bg-marigold-100 px-2 py-0.5 text-xs font-bold text-marigold-800">Trending</span>}
             </span>
-            <span className="mt-1.5 font-display text-[1.9rem] leading-tight text-ink">{name.name}</span>
+            <span className="mt-1.5 flex items-center gap-1.5 font-display text-[1.9rem] leading-tight text-ink">
+                {name.name}
+                {meaningSourceFor(name.slug) && (
+                    <span title="Meaning verified">
+                        <BadgeCheck aria-hidden className="h-5 w-5 text-marigold-600" />
+                        <span className="sr-only">, meaning verified</span>
+                    </span>
+                )}
+            </span>
             {name.pronunciation && <span className="text-sm text-ink-faint">{name.pronunciation}</span>}
             <span className="mt-1 line-clamp-2 text-[0.95rem] leading-snug text-ink-soft">{name.meaning}</span>
+            {note && (
+                <span className="my-3 flex gap-2 rounded-xl bg-marigold-50 px-3 py-2 text-sm leading-snug text-marigold-900">
+                    <span aria-hidden className="text-marigold-600">✦</span>
+                    <span><span className="sr-only">Why it fits: </span>{note}</span>
+                </span>
+            )}
             <span className="mt-auto border-t border-black/[0.06] pt-3">
                 <span className="flex items-center justify-between gap-2">
                     <VedicBadges variant="inline" rashi={name.rashi} nakshatra={name.nakshatra} className="min-w-0" />

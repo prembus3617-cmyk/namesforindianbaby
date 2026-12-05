@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import FamilyMonogram from '@/components/FamilyMonogram';
 import ListenButton from '@/components/ListenButton';
+import MeaningSourceNote from '@/components/MeaningSourceNote';
 import NakshatraCheck from '@/components/NakshatraCheck';
 import NameFacts from '@/components/NameFacts';
 import NameStory from '@/components/NameStory';
@@ -53,6 +54,7 @@ export default function NameProfile({ data }: { data: NameRecord }) {
             <div className="mx-auto max-w-4xl space-y-10 px-4 py-12">
                 <NameStory data={data} />
                 {data.etymology && <p className="-mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">{data.etymology}</p>}
+                <MeaningSourceNote slug={data.slug} />
 
                 <section>
                     <h2 className="font-display text-2xl text-ink">Rashi and nakshatra</h2>
